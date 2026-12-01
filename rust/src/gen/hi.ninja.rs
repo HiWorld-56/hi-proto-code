@@ -1713,6 +1713,22 @@ pub struct ChatDisplay {
     #[prost(message, optional, tag = "5")]
     pub quote: ::core::option::Option<DisplayQuote>,
 }
+/// One complete local question/answer pair. Each message keeps its own real quote.
+/// Both display UUIDs identify the same local turn; neither replaces a source UUID.
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ChatReplyDisplay {
+    #[prost(message, optional, tag = "1")]
+    pub question: ::core::option::Option<ChatDisplay>,
+    #[prost(message, optional, tag = "2")]
+    pub answer: ::core::option::Option<ChatDisplay>,
+}
+/// Brain owns the waiting deadline. Only the currently displayed matching question
+/// may end its waiting state; this event never opens a window or replaces another QA.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ChatQuestionExpired {
+    #[prost(string, optional, tag = "1")]
+    pub uuid: ::core::option::Option<::prost::alloc::string::String>,
+}
 /// TTS 音频播放
 /// uuid 与对应的 ChatDisplay.uuid 一致，audio 为完整音频文件的原始字节。
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
@@ -1902,7 +1918,7 @@ pub struct BrainToFace {
     pub session: ::core::option::Option<ModuleSession>,
     #[prost(
         oneof = "brain_to_face::Cmd",
-        tags = "47, 46, 44, 45, 33, 34, 43, 42, 32, 31, 100, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 20, 12, 13, 15, 14, 16, 17, 18, 19, 21, 22, 24, 25, 26, 29, 30, 40, 41, 27"
+        tags = "47, 46, 44, 45, 33, 34, 43, 42, 32, 31, 100, 1, 2, 3, 4, 5, 6, 48, 49, 7, 8, 9, 10, 11, 20, 12, 13, 15, 14, 16, 17, 18, 19, 21, 22, 24, 25, 26, 29, 30, 40, 41, 27"
     )]
     pub cmd: ::core::option::Option<brain_to_face::Cmd>,
 }
@@ -1953,12 +1969,17 @@ pub mod brain_to_face {
         /// brain-prepared incoming chat display
         #[prost(message, tag = "4")]
         ShowImRequest(super::ChatDisplay),
-        /// prepared chat answer, including quote/media
+        /// complete question and answer, including their real quotes
         #[prost(message, tag = "5")]
-        ShowImReply(super::ChatDisplay),
-        /// prepared local answer; same content renderer
+        ShowImReply(super::ChatReplyDisplay),
+        /// same QA contract for local speech
         #[prost(message, tag = "6")]
-        ShowVoiceReply(super::ChatDisplay),
+        ShowVoiceReply(super::ChatReplyDisplay),
+        /// accepted local question, before waiting for its answer
+        #[prost(message, tag = "48")]
+        ShowVoiceRequest(super::ChatDisplay),
+        #[prost(message, tag = "49")]
+        ChatQuestionExpired(super::ChatQuestionExpired),
         /// 展示机器人 DID 二维码
         #[prost(message, tag = "7")]
         ShowQrCode(::pbjson_types::Empty),

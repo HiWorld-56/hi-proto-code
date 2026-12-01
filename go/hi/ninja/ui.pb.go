@@ -177,7 +177,7 @@ func (x VoiceTurn_Phase) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use VoiceTurn_Phase.Descriptor instead.
 func (VoiceTurn_Phase) EnumDescriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{15, 0}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{17, 0}
 }
 
 type PluginProgress_State int32
@@ -232,7 +232,7 @@ func (x PluginProgress_State) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PluginProgress_State.Descriptor instead.
 func (PluginProgress_State) EnumDescriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{30, 0}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{32, 0}
 }
 
 type UpdateAction_Action int32
@@ -290,7 +290,7 @@ func (x UpdateAction_Action) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UpdateAction_Action.Descriptor instead.
 func (UpdateAction_Action) EnumDescriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{31, 0}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{33, 0}
 }
 
 type PlaybackEvent_State int32
@@ -348,7 +348,7 @@ func (x PlaybackEvent_State) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PlaybackEvent_State.Descriptor instead.
 func (PlaybackEvent_State) EnumDescriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{32, 0}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{34, 0}
 }
 
 // 机器人初始化：自身身份 + 当前所有者
@@ -1087,6 +1087,106 @@ func (x *ChatDisplay) GetQuote() *DisplayQuote {
 	return nil
 }
 
+// One complete local question/answer pair. Each message keeps its own real quote.
+// Both display UUIDs identify the same local turn; neither replaces a source UUID.
+type ChatReplyDisplay struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Question      *ChatDisplay           `protobuf:"bytes,1,opt,name=question,proto3" json:"question,omitempty"`
+	Answer        *ChatDisplay           `protobuf:"bytes,2,opt,name=answer,proto3" json:"answer,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChatReplyDisplay) Reset() {
+	*x = ChatReplyDisplay{}
+	mi := &file_hi_ninja_ui_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChatReplyDisplay) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChatReplyDisplay) ProtoMessage() {}
+
+func (x *ChatReplyDisplay) ProtoReflect() protoreflect.Message {
+	mi := &file_hi_ninja_ui_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChatReplyDisplay.ProtoReflect.Descriptor instead.
+func (*ChatReplyDisplay) Descriptor() ([]byte, []int) {
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ChatReplyDisplay) GetQuestion() *ChatDisplay {
+	if x != nil {
+		return x.Question
+	}
+	return nil
+}
+
+func (x *ChatReplyDisplay) GetAnswer() *ChatDisplay {
+	if x != nil {
+		return x.Answer
+	}
+	return nil
+}
+
+// Brain owns the waiting deadline. Only the currently displayed matching question
+// may end its waiting state; this event never opens a window or replaces another QA.
+type ChatQuestionExpired struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Uuid          *string                `protobuf:"bytes,1,opt,name=uuid,proto3,oneof" json:"uuid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChatQuestionExpired) Reset() {
+	*x = ChatQuestionExpired{}
+	mi := &file_hi_ninja_ui_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChatQuestionExpired) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChatQuestionExpired) ProtoMessage() {}
+
+func (x *ChatQuestionExpired) ProtoReflect() protoreflect.Message {
+	mi := &file_hi_ninja_ui_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChatQuestionExpired.ProtoReflect.Descriptor instead.
+func (*ChatQuestionExpired) Descriptor() ([]byte, []int) {
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ChatQuestionExpired) GetUuid() string {
+	if x != nil && x.Uuid != nil {
+		return *x.Uuid
+	}
+	return ""
+}
+
 // TTS 音频播放
 // uuid 与对应的 ChatDisplay.uuid 一致，audio 为完整音频文件的原始字节。
 type AudioPlay struct {
@@ -1099,7 +1199,7 @@ type AudioPlay struct {
 
 func (x *AudioPlay) Reset() {
 	*x = AudioPlay{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[11]
+	mi := &file_hi_ninja_ui_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1111,7 +1211,7 @@ func (x *AudioPlay) String() string {
 func (*AudioPlay) ProtoMessage() {}
 
 func (x *AudioPlay) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[11]
+	mi := &file_hi_ninja_ui_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1124,7 +1224,7 @@ func (x *AudioPlay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioPlay.ProtoReflect.Descriptor instead.
 func (*AudioPlay) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{11}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *AudioPlay) GetUuid() string {
@@ -1152,7 +1252,7 @@ type AudioStreamPlay struct {
 
 func (x *AudioStreamPlay) Reset() {
 	*x = AudioStreamPlay{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[12]
+	mi := &file_hi_ninja_ui_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1164,7 +1264,7 @@ func (x *AudioStreamPlay) String() string {
 func (*AudioStreamPlay) ProtoMessage() {}
 
 func (x *AudioStreamPlay) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[12]
+	mi := &file_hi_ninja_ui_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1177,7 +1277,7 @@ func (x *AudioStreamPlay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioStreamPlay.ProtoReflect.Descriptor instead.
 func (*AudioStreamPlay) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{12}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AudioStreamPlay) GetUuid() string {
@@ -1204,7 +1304,7 @@ type AudioStreamCancel struct {
 
 func (x *AudioStreamCancel) Reset() {
 	*x = AudioStreamCancel{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[13]
+	mi := &file_hi_ninja_ui_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1216,7 +1316,7 @@ func (x *AudioStreamCancel) String() string {
 func (*AudioStreamCancel) ProtoMessage() {}
 
 func (x *AudioStreamCancel) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[13]
+	mi := &file_hi_ninja_ui_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1229,7 +1329,7 @@ func (x *AudioStreamCancel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioStreamCancel.ProtoReflect.Descriptor instead.
 func (*AudioStreamCancel) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{13}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *AudioStreamCancel) GetStreamId() string {
@@ -1260,7 +1360,7 @@ type AudioStreamProgress struct {
 
 func (x *AudioStreamProgress) Reset() {
 	*x = AudioStreamProgress{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[14]
+	mi := &file_hi_ninja_ui_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1272,7 +1372,7 @@ func (x *AudioStreamProgress) String() string {
 func (*AudioStreamProgress) ProtoMessage() {}
 
 func (x *AudioStreamProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[14]
+	mi := &file_hi_ninja_ui_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1285,7 +1385,7 @@ func (x *AudioStreamProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioStreamProgress.ProtoReflect.Descriptor instead.
 func (*AudioStreamProgress) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{14}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *AudioStreamProgress) GetStreamId() string {
@@ -1332,7 +1432,7 @@ type VoiceTurn struct {
 
 func (x *VoiceTurn) Reset() {
 	*x = VoiceTurn{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[15]
+	mi := &file_hi_ninja_ui_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1344,7 +1444,7 @@ func (x *VoiceTurn) String() string {
 func (*VoiceTurn) ProtoMessage() {}
 
 func (x *VoiceTurn) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[15]
+	mi := &file_hi_ninja_ui_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1357,7 +1457,7 @@ func (x *VoiceTurn) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceTurn.ProtoReflect.Descriptor instead.
 func (*VoiceTurn) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{15}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *VoiceTurn) GetTurnId() string {
@@ -1398,7 +1498,7 @@ type VoiceCue struct {
 
 func (x *VoiceCue) Reset() {
 	*x = VoiceCue{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[16]
+	mi := &file_hi_ninja_ui_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1410,7 +1510,7 @@ func (x *VoiceCue) String() string {
 func (*VoiceCue) ProtoMessage() {}
 
 func (x *VoiceCue) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[16]
+	mi := &file_hi_ninja_ui_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1423,7 +1523,7 @@ func (x *VoiceCue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceCue.ProtoReflect.Descriptor instead.
 func (*VoiceCue) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{16}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *VoiceCue) GetTurnId() string {
@@ -1494,7 +1594,7 @@ type VoiceAssets struct {
 
 func (x *VoiceAssets) Reset() {
 	*x = VoiceAssets{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[17]
+	mi := &file_hi_ninja_ui_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1506,7 +1606,7 @@ func (x *VoiceAssets) String() string {
 func (*VoiceAssets) ProtoMessage() {}
 
 func (x *VoiceAssets) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[17]
+	mi := &file_hi_ninja_ui_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1519,7 +1619,7 @@ func (x *VoiceAssets) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceAssets.ProtoReflect.Descriptor instead.
 func (*VoiceAssets) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{17}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *VoiceAssets) GetAssetIds() []string {
@@ -1550,7 +1650,7 @@ type BinanceSettings struct {
 
 func (x *BinanceSettings) Reset() {
 	*x = BinanceSettings{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[18]
+	mi := &file_hi_ninja_ui_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1562,7 +1662,7 @@ func (x *BinanceSettings) String() string {
 func (*BinanceSettings) ProtoMessage() {}
 
 func (x *BinanceSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[18]
+	mi := &file_hi_ninja_ui_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1575,7 +1675,7 @@ func (x *BinanceSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BinanceSettings.ProtoReflect.Descriptor instead.
 func (*BinanceSettings) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{18}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{20}
 }
 
 // face -> brain：替我去币安做一次。
@@ -1601,7 +1701,7 @@ type BinanceRequest struct {
 
 func (x *BinanceRequest) Reset() {
 	*x = BinanceRequest{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[19]
+	mi := &file_hi_ninja_ui_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1613,7 +1713,7 @@ func (x *BinanceRequest) String() string {
 func (*BinanceRequest) ProtoMessage() {}
 
 func (x *BinanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[19]
+	mi := &file_hi_ninja_ui_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1626,7 +1726,7 @@ func (x *BinanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BinanceRequest.ProtoReflect.Descriptor instead.
 func (*BinanceRequest) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{19}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *BinanceRequest) GetId() string {
@@ -1669,7 +1769,7 @@ type TerminalApplicationResult struct {
 
 func (x *TerminalApplicationResult) Reset() {
 	*x = TerminalApplicationResult{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[20]
+	mi := &file_hi_ninja_ui_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1681,7 +1781,7 @@ func (x *TerminalApplicationResult) String() string {
 func (*TerminalApplicationResult) ProtoMessage() {}
 
 func (x *TerminalApplicationResult) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[20]
+	mi := &file_hi_ninja_ui_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1694,7 +1794,7 @@ func (x *TerminalApplicationResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TerminalApplicationResult.ProtoReflect.Descriptor instead.
 func (*TerminalApplicationResult) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{20}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *TerminalApplicationResult) GetRequestId() string {
@@ -1728,7 +1828,7 @@ type TerminalApplicationRequest struct {
 
 func (x *TerminalApplicationRequest) Reset() {
 	*x = TerminalApplicationRequest{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[21]
+	mi := &file_hi_ninja_ui_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1740,7 +1840,7 @@ func (x *TerminalApplicationRequest) String() string {
 func (*TerminalApplicationRequest) ProtoMessage() {}
 
 func (x *TerminalApplicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[21]
+	mi := &file_hi_ninja_ui_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1753,7 +1853,7 @@ func (x *TerminalApplicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TerminalApplicationRequest.ProtoReflect.Descriptor instead.
 func (*TerminalApplicationRequest) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{21}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *TerminalApplicationRequest) GetRequestId() string {
@@ -1792,6 +1892,8 @@ type BrainToFace struct {
 	//	*BrainToFace_ShowImRequest
 	//	*BrainToFace_ShowImReply
 	//	*BrainToFace_ShowVoiceReply
+	//	*BrainToFace_ShowVoiceRequest
+	//	*BrainToFace_ChatQuestionExpired
 	//	*BrainToFace_ShowQrCode
 	//	*BrainToFace_EventRobot
 	//	*BrainToFace_EventMaster
@@ -1823,7 +1925,7 @@ type BrainToFace struct {
 
 func (x *BrainToFace) Reset() {
 	*x = BrainToFace{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[22]
+	mi := &file_hi_ninja_ui_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1835,7 +1937,7 @@ func (x *BrainToFace) String() string {
 func (*BrainToFace) ProtoMessage() {}
 
 func (x *BrainToFace) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[22]
+	mi := &file_hi_ninja_ui_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1848,7 +1950,7 @@ func (x *BrainToFace) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BrainToFace.ProtoReflect.Descriptor instead.
 func (*BrainToFace) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{22}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *BrainToFace) GetSession() *ModuleSession {
@@ -2000,7 +2102,7 @@ func (x *BrainToFace) GetShowImRequest() *ChatDisplay {
 	return nil
 }
 
-func (x *BrainToFace) GetShowImReply() *ChatDisplay {
+func (x *BrainToFace) GetShowImReply() *ChatReplyDisplay {
 	if x != nil {
 		if x, ok := x.Cmd.(*BrainToFace_ShowImReply); ok {
 			return x.ShowImReply
@@ -2009,10 +2111,28 @@ func (x *BrainToFace) GetShowImReply() *ChatDisplay {
 	return nil
 }
 
-func (x *BrainToFace) GetShowVoiceReply() *ChatDisplay {
+func (x *BrainToFace) GetShowVoiceReply() *ChatReplyDisplay {
 	if x != nil {
 		if x, ok := x.Cmd.(*BrainToFace_ShowVoiceReply); ok {
 			return x.ShowVoiceReply
+		}
+	}
+	return nil
+}
+
+func (x *BrainToFace) GetShowVoiceRequest() *ChatDisplay {
+	if x != nil {
+		if x, ok := x.Cmd.(*BrainToFace_ShowVoiceRequest); ok {
+			return x.ShowVoiceRequest
+		}
+	}
+	return nil
+}
+
+func (x *BrainToFace) GetChatQuestionExpired() *ChatQuestionExpired {
+	if x != nil {
+		if x, ok := x.Cmd.(*BrainToFace_ChatQuestionExpired); ok {
+			return x.ChatQuestionExpired
 		}
 	}
 	return nil
@@ -2302,11 +2422,19 @@ type BrainToFace_ShowImRequest struct {
 }
 
 type BrainToFace_ShowImReply struct {
-	ShowImReply *ChatDisplay `protobuf:"bytes,5,opt,name=show_im_reply,json=showImReply,proto3,oneof"` // prepared chat answer, including quote/media
+	ShowImReply *ChatReplyDisplay `protobuf:"bytes,5,opt,name=show_im_reply,json=showImReply,proto3,oneof"` // complete question and answer, including their real quotes
 }
 
 type BrainToFace_ShowVoiceReply struct {
-	ShowVoiceReply *ChatDisplay `protobuf:"bytes,6,opt,name=show_voice_reply,json=showVoiceReply,proto3,oneof"` // prepared local answer; same content renderer
+	ShowVoiceReply *ChatReplyDisplay `protobuf:"bytes,6,opt,name=show_voice_reply,json=showVoiceReply,proto3,oneof"` // same QA contract for local speech
+}
+
+type BrainToFace_ShowVoiceRequest struct {
+	ShowVoiceRequest *ChatDisplay `protobuf:"bytes,48,opt,name=show_voice_request,json=showVoiceRequest,proto3,oneof"` // accepted local question, before waiting for its answer
+}
+
+type BrainToFace_ChatQuestionExpired struct {
+	ChatQuestionExpired *ChatQuestionExpired `protobuf:"bytes,49,opt,name=chat_question_expired,json=chatQuestionExpired,proto3,oneof"`
 }
 
 type BrainToFace_ShowQrCode struct {
@@ -2459,6 +2587,10 @@ func (*BrainToFace_ShowImReply) isBrainToFace_Cmd() {}
 
 func (*BrainToFace_ShowVoiceReply) isBrainToFace_Cmd() {}
 
+func (*BrainToFace_ShowVoiceRequest) isBrainToFace_Cmd() {}
+
+func (*BrainToFace_ChatQuestionExpired) isBrainToFace_Cmd() {}
+
 func (*BrainToFace_ShowQrCode) isBrainToFace_Cmd() {}
 
 func (*BrainToFace_EventRobot) isBrainToFace_Cmd() {}
@@ -2521,7 +2653,7 @@ type VideoRequest struct {
 
 func (x *VideoRequest) Reset() {
 	*x = VideoRequest{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[23]
+	mi := &file_hi_ninja_ui_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2533,7 +2665,7 @@ func (x *VideoRequest) String() string {
 func (*VideoRequest) ProtoMessage() {}
 
 func (x *VideoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[23]
+	mi := &file_hi_ninja_ui_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2546,7 +2678,7 @@ func (x *VideoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoRequest.ProtoReflect.Descriptor instead.
 func (*VideoRequest) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{23}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *VideoRequest) GetId() string {
@@ -2576,7 +2708,7 @@ type VideoReady struct {
 
 func (x *VideoReady) Reset() {
 	*x = VideoReady{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[24]
+	mi := &file_hi_ninja_ui_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2588,7 +2720,7 @@ func (x *VideoReady) String() string {
 func (*VideoReady) ProtoMessage() {}
 
 func (x *VideoReady) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[24]
+	mi := &file_hi_ninja_ui_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2601,7 +2733,7 @@ func (x *VideoReady) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoReady.ProtoReflect.Descriptor instead.
 func (*VideoReady) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{24}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *VideoReady) GetId() string {
@@ -2644,7 +2776,7 @@ type QrCard struct {
 
 func (x *QrCard) Reset() {
 	*x = QrCard{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[25]
+	mi := &file_hi_ninja_ui_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2656,7 +2788,7 @@ func (x *QrCard) String() string {
 func (*QrCard) ProtoMessage() {}
 
 func (x *QrCard) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[25]
+	mi := &file_hi_ninja_ui_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2669,7 +2801,7 @@ func (x *QrCard) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QrCard.ProtoReflect.Descriptor instead.
 func (*QrCard) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{25}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *QrCard) GetContent() string {
@@ -2696,7 +2828,7 @@ type Tip struct {
 
 func (x *Tip) Reset() {
 	*x = Tip{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[26]
+	mi := &file_hi_ninja_ui_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2708,7 +2840,7 @@ func (x *Tip) String() string {
 func (*Tip) ProtoMessage() {}
 
 func (x *Tip) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[26]
+	mi := &file_hi_ninja_ui_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2721,7 +2853,7 @@ func (x *Tip) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Tip.ProtoReflect.Descriptor instead.
 func (*Tip) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{26}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *Tip) GetText() string {
@@ -2745,7 +2877,7 @@ type StatusEvent struct {
 
 func (x *StatusEvent) Reset() {
 	*x = StatusEvent{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[27]
+	mi := &file_hi_ninja_ui_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2757,7 +2889,7 @@ func (x *StatusEvent) String() string {
 func (*StatusEvent) ProtoMessage() {}
 
 func (x *StatusEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[27]
+	mi := &file_hi_ninja_ui_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2770,7 +2902,7 @@ func (x *StatusEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatusEvent.ProtoReflect.Descriptor instead.
 func (*StatusEvent) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{27}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *StatusEvent) GetNtp() bool {
@@ -2827,7 +2959,7 @@ type FaceToBrain struct {
 
 func (x *FaceToBrain) Reset() {
 	*x = FaceToBrain{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[28]
+	mi := &file_hi_ninja_ui_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2839,7 +2971,7 @@ func (x *FaceToBrain) String() string {
 func (*FaceToBrain) ProtoMessage() {}
 
 func (x *FaceToBrain) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[28]
+	mi := &file_hi_ninja_ui_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2852,7 +2984,7 @@ func (x *FaceToBrain) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FaceToBrain.ProtoReflect.Descriptor instead.
 func (*FaceToBrain) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{28}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *FaceToBrain) GetSession() *ModuleSession {
@@ -3201,7 +3333,7 @@ type BinanceOffers struct {
 
 func (x *BinanceOffers) Reset() {
 	*x = BinanceOffers{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[29]
+	mi := &file_hi_ninja_ui_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3213,7 +3345,7 @@ func (x *BinanceOffers) String() string {
 func (*BinanceOffers) ProtoMessage() {}
 
 func (x *BinanceOffers) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[29]
+	mi := &file_hi_ninja_ui_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3226,7 +3358,7 @@ func (x *BinanceOffers) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BinanceOffers.ProtoReflect.Descriptor instead.
 func (*BinanceOffers) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{29}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *BinanceOffers) GetList() []*binance.BinanceOffer {
@@ -3261,7 +3393,7 @@ type PluginProgress struct {
 
 func (x *PluginProgress) Reset() {
 	*x = PluginProgress{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[30]
+	mi := &file_hi_ninja_ui_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3273,7 +3405,7 @@ func (x *PluginProgress) String() string {
 func (*PluginProgress) ProtoMessage() {}
 
 func (x *PluginProgress) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[30]
+	mi := &file_hi_ninja_ui_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3286,7 +3418,7 @@ func (x *PluginProgress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PluginProgress.ProtoReflect.Descriptor instead.
 func (*PluginProgress) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{30}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *PluginProgress) GetUuid() string {
@@ -3351,7 +3483,7 @@ type UpdateAction struct {
 
 func (x *UpdateAction) Reset() {
 	*x = UpdateAction{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[31]
+	mi := &file_hi_ninja_ui_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3363,7 +3495,7 @@ func (x *UpdateAction) String() string {
 func (*UpdateAction) ProtoMessage() {}
 
 func (x *UpdateAction) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[31]
+	mi := &file_hi_ninja_ui_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3376,7 +3508,7 @@ func (x *UpdateAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAction.ProtoReflect.Descriptor instead.
 func (*UpdateAction) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{31}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *UpdateAction) GetAction() UpdateAction_Action {
@@ -3397,7 +3529,7 @@ type PlaybackEvent struct {
 
 func (x *PlaybackEvent) Reset() {
 	*x = PlaybackEvent{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[32]
+	mi := &file_hi_ninja_ui_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3409,7 +3541,7 @@ func (x *PlaybackEvent) String() string {
 func (*PlaybackEvent) ProtoMessage() {}
 
 func (x *PlaybackEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[32]
+	mi := &file_hi_ninja_ui_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3422,7 +3554,7 @@ func (x *PlaybackEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaybackEvent.ProtoReflect.Descriptor instead.
 func (*PlaybackEvent) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{32}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *PlaybackEvent) GetPlaybackId() string {
@@ -3457,7 +3589,7 @@ type PlaybackPermit struct {
 
 func (x *PlaybackPermit) Reset() {
 	*x = PlaybackPermit{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[33]
+	mi := &file_hi_ninja_ui_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3469,7 +3601,7 @@ func (x *PlaybackPermit) String() string {
 func (*PlaybackPermit) ProtoMessage() {}
 
 func (x *PlaybackPermit) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[33]
+	mi := &file_hi_ninja_ui_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3482,7 +3614,7 @@ func (x *PlaybackPermit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaybackPermit.ProtoReflect.Descriptor instead.
 func (*PlaybackPermit) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{33}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *PlaybackPermit) GetPlaybackId() string {
@@ -3515,7 +3647,7 @@ type ManualMute struct {
 
 func (x *ManualMute) Reset() {
 	*x = ManualMute{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[34]
+	mi := &file_hi_ninja_ui_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3527,7 +3659,7 @@ func (x *ManualMute) String() string {
 func (*ManualMute) ProtoMessage() {}
 
 func (x *ManualMute) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[34]
+	mi := &file_hi_ninja_ui_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3540,7 +3672,7 @@ func (x *ManualMute) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManualMute.ProtoReflect.Descriptor instead.
 func (*ManualMute) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{34}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ManualMute) GetMuted() bool {
@@ -3567,7 +3699,7 @@ type ProductAction struct {
 
 func (x *ProductAction) Reset() {
 	*x = ProductAction{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[35]
+	mi := &file_hi_ninja_ui_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3579,7 +3711,7 @@ func (x *ProductAction) String() string {
 func (*ProductAction) ProtoMessage() {}
 
 func (x *ProductAction) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[35]
+	mi := &file_hi_ninja_ui_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3592,7 +3724,7 @@ func (x *ProductAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductAction.ProtoReflect.Descriptor instead.
 func (*ProductAction) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{35}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ProductAction) GetRequestId() string {
@@ -3689,7 +3821,7 @@ type ProductActionResult struct {
 
 func (x *ProductActionResult) Reset() {
 	*x = ProductActionResult{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[36]
+	mi := &file_hi_ninja_ui_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3701,7 +3833,7 @@ func (x *ProductActionResult) String() string {
 func (*ProductActionResult) ProtoMessage() {}
 
 func (x *ProductActionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[36]
+	mi := &file_hi_ninja_ui_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3714,7 +3846,7 @@ func (x *ProductActionResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductActionResult.ProtoReflect.Descriptor instead.
 func (*ProductActionResult) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{36}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ProductActionResult) GetRequestId() string {
@@ -3806,7 +3938,7 @@ type ReceiptNotifications struct {
 
 func (x *ReceiptNotifications) Reset() {
 	*x = ReceiptNotifications{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[37]
+	mi := &file_hi_ninja_ui_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3818,7 +3950,7 @@ func (x *ReceiptNotifications) String() string {
 func (*ReceiptNotifications) ProtoMessage() {}
 
 func (x *ReceiptNotifications) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[37]
+	mi := &file_hi_ninja_ui_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3831,7 +3963,7 @@ func (x *ReceiptNotifications) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReceiptNotifications.ProtoReflect.Descriptor instead.
 func (*ReceiptNotifications) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{37}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ReceiptNotifications) GetEnabled() bool {
@@ -3851,7 +3983,7 @@ type AudioKeepAwakeSet struct {
 
 func (x *AudioKeepAwakeSet) Reset() {
 	*x = AudioKeepAwakeSet{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[38]
+	mi := &file_hi_ninja_ui_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3863,7 +3995,7 @@ func (x *AudioKeepAwakeSet) String() string {
 func (*AudioKeepAwakeSet) ProtoMessage() {}
 
 func (x *AudioKeepAwakeSet) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[38]
+	mi := &file_hi_ninja_ui_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3876,7 +4008,7 @@ func (x *AudioKeepAwakeSet) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioKeepAwakeSet.ProtoReflect.Descriptor instead.
 func (*AudioKeepAwakeSet) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{38}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *AudioKeepAwakeSet) GetRequestId() string {
@@ -3903,7 +4035,7 @@ type AudioKeepAwakeAck struct {
 
 func (x *AudioKeepAwakeAck) Reset() {
 	*x = AudioKeepAwakeAck{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[39]
+	mi := &file_hi_ninja_ui_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3915,7 +4047,7 @@ func (x *AudioKeepAwakeAck) String() string {
 func (*AudioKeepAwakeAck) ProtoMessage() {}
 
 func (x *AudioKeepAwakeAck) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[39]
+	mi := &file_hi_ninja_ui_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3928,7 +4060,7 @@ func (x *AudioKeepAwakeAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioKeepAwakeAck.ProtoReflect.Descriptor instead.
 func (*AudioKeepAwakeAck) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{39}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *AudioKeepAwakeAck) GetRequestId() string {
@@ -3956,7 +4088,7 @@ type VoiceCue_Play struct {
 
 func (x *VoiceCue_Play) Reset() {
 	*x = VoiceCue_Play{}
-	mi := &file_hi_ninja_ui_proto_msgTypes[40]
+	mi := &file_hi_ninja_ui_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3968,7 +4100,7 @@ func (x *VoiceCue_Play) String() string {
 func (*VoiceCue_Play) ProtoMessage() {}
 
 func (x *VoiceCue_Play) ProtoReflect() protoreflect.Message {
-	mi := &file_hi_ninja_ui_proto_msgTypes[40]
+	mi := &file_hi_ninja_ui_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3981,7 +4113,7 @@ func (x *VoiceCue_Play) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceCue_Play.ProtoReflect.Descriptor instead.
 func (*VoiceCue_Play) Descriptor() ([]byte, []int) {
-	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{16, 0}
+	return file_hi_ninja_ui_proto_rawDescGZIP(), []int{18, 0}
 }
 
 func (x *VoiceCue_Play) GetAssetIds() []string {
@@ -4059,6 +4191,13 @@ const file_hi_ninja_ui_proto_rawDesc = "" +
 	".hi.EntityR\x05group\x121\n" +
 	"\x04body\x18\x04 \x01(\v2\x15.hi.ninja.DisplayBodyB\x06\xbaH\x03\xc8\x01\x01R\x04body\x12,\n" +
 	"\x05quote\x18\x05 \x01(\v2\x16.hi.ninja.DisplayQuoteR\x05quoteB\a\n" +
+	"\x05_uuid\"\x84\x01\n" +
+	"\x10ChatReplyDisplay\x129\n" +
+	"\bquestion\x18\x01 \x01(\v2\x15.hi.ninja.ChatDisplayB\x06\xbaH\x03\xc8\x01\x01R\bquestion\x125\n" +
+	"\x06answer\x18\x02 \x01(\v2\x15.hi.ninja.ChatDisplayB\x06\xbaH\x03\xc8\x01\x01R\x06answer\"F\n" +
+	"\x13ChatQuestionExpired\x12&\n" +
+	"\x04uuid\x18\x01 \x01(\tB\r\xbaH\n" +
+	"\xc8\x01\x01r\x05\x10\x01\x18\x80\x01H\x00R\x04uuid\x88\x01\x01B\a\n" +
 	"\x05_uuid\"R\n" +
 	"\tAudioPlay\x12\x17\n" +
 	"\x04uuid\x18\x01 \x01(\tH\x00R\x04uuid\x88\x01\x01\x12\x19\n" +
@@ -4146,7 +4285,7 @@ const file_hi_ninja_ui_proto_rawDesc = "" +
 	"\n" +
 	"pagination\x18\x02 \x01(\v2\x0e.hi.PaginationR\n" +
 	"paginationB\r\n" +
-	"\v_request_id\"\xa3\x15\n" +
+	"\v_request_id\"\xc9\x16\n" +
 	"\vBrainToFace\x121\n" +
 	"\asession\x18c \x01(\v2\x17.hi.ninja.ModuleSessionR\asession\x12;\n" +
 	"\vreply_proxy\x18/ \x01(\v2\x18.hi.ninja.ReplyProxyViewH\x00R\n" +
@@ -4168,9 +4307,11 @@ const file_hi_ninja_ui_proto_rawDesc = "" +
 	"\vshow_listen\x18\x02 \x01(\x0e2\x15.hi.ninja.StateToggleH\x00R\n" +
 	"showListen\x126\n" +
 	"\fshow_emotion\x18\x03 \x01(\x0e2\x11.hi.ninja.EmotionH\x00R\vshowEmotion\x12?\n" +
-	"\x0fshow_im_request\x18\x04 \x01(\v2\x15.hi.ninja.ChatDisplayH\x00R\rshowImRequest\x12;\n" +
-	"\rshow_im_reply\x18\x05 \x01(\v2\x15.hi.ninja.ChatDisplayH\x00R\vshowImReply\x12A\n" +
-	"\x10show_voice_reply\x18\x06 \x01(\v2\x15.hi.ninja.ChatDisplayH\x00R\x0eshowVoiceReply\x12:\n" +
+	"\x0fshow_im_request\x18\x04 \x01(\v2\x15.hi.ninja.ChatDisplayH\x00R\rshowImRequest\x12@\n" +
+	"\rshow_im_reply\x18\x05 \x01(\v2\x1a.hi.ninja.ChatReplyDisplayH\x00R\vshowImReply\x12F\n" +
+	"\x10show_voice_reply\x18\x06 \x01(\v2\x1a.hi.ninja.ChatReplyDisplayH\x00R\x0eshowVoiceReply\x12E\n" +
+	"\x12show_voice_request\x180 \x01(\v2\x15.hi.ninja.ChatDisplayH\x00R\x10showVoiceRequest\x12S\n" +
+	"\x15chat_question_expired\x181 \x01(\v2\x1d.hi.ninja.ChatQuestionExpiredH\x00R\x13chatQuestionExpired\x12:\n" +
 	"\fshow_qr_code\x18\a \x01(\v2\x16.google.protobuf.EmptyH\x00R\n" +
 	"showQrCode\x12-\n" +
 	"\vevent_robot\x18\b \x01(\v2\n" +
@@ -4383,7 +4524,7 @@ func file_hi_ninja_ui_proto_rawDescGZIP() []byte {
 }
 
 var file_hi_ninja_ui_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_hi_ninja_ui_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
+var file_hi_ninja_ui_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
 var file_hi_ninja_ui_proto_goTypes = []any{
 	(StateToggle)(0),                          // 0: hi.ninja.StateToggle
 	(Emotion)(0),                              // 1: hi.ninja.Emotion
@@ -4402,166 +4543,172 @@ var file_hi_ninja_ui_proto_goTypes = []any{
 	(*DisplayBody)(nil),                       // 14: hi.ninja.DisplayBody
 	(*DisplayQuote)(nil),                      // 15: hi.ninja.DisplayQuote
 	(*ChatDisplay)(nil),                       // 16: hi.ninja.ChatDisplay
-	(*AudioPlay)(nil),                         // 17: hi.ninja.AudioPlay
-	(*AudioStreamPlay)(nil),                   // 18: hi.ninja.AudioStreamPlay
-	(*AudioStreamCancel)(nil),                 // 19: hi.ninja.AudioStreamCancel
-	(*AudioStreamProgress)(nil),               // 20: hi.ninja.AudioStreamProgress
-	(*VoiceTurn)(nil),                         // 21: hi.ninja.VoiceTurn
-	(*VoiceCue)(nil),                          // 22: hi.ninja.VoiceCue
-	(*VoiceAssets)(nil),                       // 23: hi.ninja.VoiceAssets
-	(*BinanceSettings)(nil),                   // 24: hi.ninja.BinanceSettings
-	(*BinanceRequest)(nil),                    // 25: hi.ninja.BinanceRequest
-	(*TerminalApplicationResult)(nil),         // 26: hi.ninja.TerminalApplicationResult
-	(*TerminalApplicationRequest)(nil),        // 27: hi.ninja.TerminalApplicationRequest
-	(*BrainToFace)(nil),                       // 28: hi.ninja.BrainToFace
-	(*VideoRequest)(nil),                      // 29: hi.ninja.VideoRequest
-	(*VideoReady)(nil),                        // 30: hi.ninja.VideoReady
-	(*QrCard)(nil),                            // 31: hi.ninja.QrCard
-	(*Tip)(nil),                               // 32: hi.ninja.Tip
-	(*StatusEvent)(nil),                       // 33: hi.ninja.StatusEvent
-	(*FaceToBrain)(nil),                       // 34: hi.ninja.FaceToBrain
-	(*BinanceOffers)(nil),                     // 35: hi.ninja.BinanceOffers
-	(*PluginProgress)(nil),                    // 36: hi.ninja.PluginProgress
-	(*UpdateAction)(nil),                      // 37: hi.ninja.UpdateAction
-	(*PlaybackEvent)(nil),                     // 38: hi.ninja.PlaybackEvent
-	(*PlaybackPermit)(nil),                    // 39: hi.ninja.PlaybackPermit
-	(*ManualMute)(nil),                        // 40: hi.ninja.ManualMute
-	(*ProductAction)(nil),                     // 41: hi.ninja.ProductAction
-	(*ProductActionResult)(nil),               // 42: hi.ninja.ProductActionResult
-	(*ReceiptNotifications)(nil),              // 43: hi.ninja.ReceiptNotifications
-	(*AudioKeepAwakeSet)(nil),                 // 44: hi.ninja.AudioKeepAwakeSet
-	(*AudioKeepAwakeAck)(nil),                 // 45: hi.ninja.AudioKeepAwakeAck
-	(*VoiceCue_Play)(nil),                     // 46: hi.ninja.VoiceCue.Play
-	(*hi.Entity)(nil),                         // 47: hi.Entity
-	(*club.GroupInfo)(nil),                    // 48: hi.club.GroupInfo
-	(*hi.AudioStreamEvent)(nil),               // 49: hi.AudioStreamEvent
-	(*emptypb.Empty)(nil),                     // 50: google.protobuf.Empty
-	(*club.ListTerminalApplicationsResp)(nil), // 51: hi.club.ListTerminalApplicationsResp
-	(*hi.Pagination)(nil),                     // 52: hi.Pagination
-	(*ModuleSession)(nil),                     // 53: hi.ninja.ModuleSession
-	(*BrainToModuleControl)(nil),              // 54: hi.ninja.BrainToModuleControl
-	(*ai.PluginView)(nil),                     // 55: hi.ai.PluginView
-	(*did.Transaction)(nil),                   // 56: hi.did.Transaction
-	(*UpdateStatus)(nil),                      // 57: hi.ninja.UpdateStatus
-	(*binance.BinanceResult)(nil),             // 58: hi.binance.BinanceResult
-	(*club.ProductInventoryItem)(nil),         // 59: hi.club.ProductInventoryItem
-	(*club.ProductAnnouncement)(nil),          // 60: hi.club.ProductAnnouncement
-	(*club.ProductPurchaseOrder)(nil),         // 61: hi.club.ProductPurchaseOrder
-	(*ModuleToBrainControl)(nil),              // 62: hi.ninja.ModuleToBrainControl
-	(*binance.BinanceOfferReply)(nil),         // 63: hi.binance.BinanceOfferReply
-	(*binance.BinanceOffer)(nil),              // 64: hi.binance.BinanceOffer
-	(*club.GetProductReq)(nil),                // 65: hi.club.GetProductReq
-	(*club.ProductPurchaseQuery)(nil),         // 66: hi.club.ProductPurchaseQuery
-	(*club.ProductDistributionAgreement)(nil), // 67: hi.club.ProductDistributionAgreement
-	(*club.ProductDetail)(nil),                // 68: hi.club.ProductDetail
-	(*hi.AudioKeepAwakePolicy)(nil),           // 69: hi.AudioKeepAwakePolicy
-	(*hi.AudioKeepAwakeState)(nil),            // 70: hi.AudioKeepAwakeState
+	(*ChatReplyDisplay)(nil),                  // 17: hi.ninja.ChatReplyDisplay
+	(*ChatQuestionExpired)(nil),               // 18: hi.ninja.ChatQuestionExpired
+	(*AudioPlay)(nil),                         // 19: hi.ninja.AudioPlay
+	(*AudioStreamPlay)(nil),                   // 20: hi.ninja.AudioStreamPlay
+	(*AudioStreamCancel)(nil),                 // 21: hi.ninja.AudioStreamCancel
+	(*AudioStreamProgress)(nil),               // 22: hi.ninja.AudioStreamProgress
+	(*VoiceTurn)(nil),                         // 23: hi.ninja.VoiceTurn
+	(*VoiceCue)(nil),                          // 24: hi.ninja.VoiceCue
+	(*VoiceAssets)(nil),                       // 25: hi.ninja.VoiceAssets
+	(*BinanceSettings)(nil),                   // 26: hi.ninja.BinanceSettings
+	(*BinanceRequest)(nil),                    // 27: hi.ninja.BinanceRequest
+	(*TerminalApplicationResult)(nil),         // 28: hi.ninja.TerminalApplicationResult
+	(*TerminalApplicationRequest)(nil),        // 29: hi.ninja.TerminalApplicationRequest
+	(*BrainToFace)(nil),                       // 30: hi.ninja.BrainToFace
+	(*VideoRequest)(nil),                      // 31: hi.ninja.VideoRequest
+	(*VideoReady)(nil),                        // 32: hi.ninja.VideoReady
+	(*QrCard)(nil),                            // 33: hi.ninja.QrCard
+	(*Tip)(nil),                               // 34: hi.ninja.Tip
+	(*StatusEvent)(nil),                       // 35: hi.ninja.StatusEvent
+	(*FaceToBrain)(nil),                       // 36: hi.ninja.FaceToBrain
+	(*BinanceOffers)(nil),                     // 37: hi.ninja.BinanceOffers
+	(*PluginProgress)(nil),                    // 38: hi.ninja.PluginProgress
+	(*UpdateAction)(nil),                      // 39: hi.ninja.UpdateAction
+	(*PlaybackEvent)(nil),                     // 40: hi.ninja.PlaybackEvent
+	(*PlaybackPermit)(nil),                    // 41: hi.ninja.PlaybackPermit
+	(*ManualMute)(nil),                        // 42: hi.ninja.ManualMute
+	(*ProductAction)(nil),                     // 43: hi.ninja.ProductAction
+	(*ProductActionResult)(nil),               // 44: hi.ninja.ProductActionResult
+	(*ReceiptNotifications)(nil),              // 45: hi.ninja.ReceiptNotifications
+	(*AudioKeepAwakeSet)(nil),                 // 46: hi.ninja.AudioKeepAwakeSet
+	(*AudioKeepAwakeAck)(nil),                 // 47: hi.ninja.AudioKeepAwakeAck
+	(*VoiceCue_Play)(nil),                     // 48: hi.ninja.VoiceCue.Play
+	(*hi.Entity)(nil),                         // 49: hi.Entity
+	(*club.GroupInfo)(nil),                    // 50: hi.club.GroupInfo
+	(*hi.AudioStreamEvent)(nil),               // 51: hi.AudioStreamEvent
+	(*emptypb.Empty)(nil),                     // 52: google.protobuf.Empty
+	(*club.ListTerminalApplicationsResp)(nil), // 53: hi.club.ListTerminalApplicationsResp
+	(*hi.Pagination)(nil),                     // 54: hi.Pagination
+	(*ModuleSession)(nil),                     // 55: hi.ninja.ModuleSession
+	(*BrainToModuleControl)(nil),              // 56: hi.ninja.BrainToModuleControl
+	(*ai.PluginView)(nil),                     // 57: hi.ai.PluginView
+	(*did.Transaction)(nil),                   // 58: hi.did.Transaction
+	(*UpdateStatus)(nil),                      // 59: hi.ninja.UpdateStatus
+	(*binance.BinanceResult)(nil),             // 60: hi.binance.BinanceResult
+	(*club.ProductInventoryItem)(nil),         // 61: hi.club.ProductInventoryItem
+	(*club.ProductAnnouncement)(nil),          // 62: hi.club.ProductAnnouncement
+	(*club.ProductPurchaseOrder)(nil),         // 63: hi.club.ProductPurchaseOrder
+	(*ModuleToBrainControl)(nil),              // 64: hi.ninja.ModuleToBrainControl
+	(*binance.BinanceOfferReply)(nil),         // 65: hi.binance.BinanceOfferReply
+	(*binance.BinanceOffer)(nil),              // 66: hi.binance.BinanceOffer
+	(*club.GetProductReq)(nil),                // 67: hi.club.GetProductReq
+	(*club.ProductPurchaseQuery)(nil),         // 68: hi.club.ProductPurchaseQuery
+	(*club.ProductDistributionAgreement)(nil), // 69: hi.club.ProductDistributionAgreement
+	(*club.ProductDetail)(nil),                // 70: hi.club.ProductDetail
+	(*hi.AudioKeepAwakePolicy)(nil),           // 71: hi.AudioKeepAwakePolicy
+	(*hi.AudioKeepAwakeState)(nil),            // 72: hi.AudioKeepAwakeState
 }
 var file_hi_ninja_ui_proto_depIdxs = []int32{
-	47, // 0: hi.ninja.RobotInit.robot:type_name -> hi.Entity
-	47, // 1: hi.ninja.RobotInit.master:type_name -> hi.Entity
-	47, // 2: hi.ninja.ReplyProxyView.agent:type_name -> hi.Entity
-	47, // 3: hi.ninja.FriendList.list:type_name -> hi.Entity
-	48, // 4: hi.ninja.GroupInfoList.list:type_name -> hi.club.GroupInfo
-	47, // 5: hi.ninja.MasterEvent.master:type_name -> hi.Entity
-	49, // 6: hi.ninja.DisplayAudio.stream:type_name -> hi.AudioStreamEvent
-	11, // 7: hi.ninja.DisplayPart.image:type_name -> hi.ninja.DisplayMedia
-	11, // 8: hi.ninja.DisplayPart.video:type_name -> hi.ninja.DisplayMedia
-	12, // 9: hi.ninja.DisplayPart.audio:type_name -> hi.ninja.DisplayAudio
-	13, // 10: hi.ninja.DisplayBody.parts:type_name -> hi.ninja.DisplayPart
-	47, // 11: hi.ninja.DisplayQuote.author:type_name -> hi.Entity
-	14, // 12: hi.ninja.DisplayQuote.body:type_name -> hi.ninja.DisplayBody
-	47, // 13: hi.ninja.ChatDisplay.author:type_name -> hi.Entity
-	47, // 14: hi.ninja.ChatDisplay.group:type_name -> hi.Entity
-	14, // 15: hi.ninja.ChatDisplay.body:type_name -> hi.ninja.DisplayBody
-	15, // 16: hi.ninja.ChatDisplay.quote:type_name -> hi.ninja.DisplayQuote
-	49, // 17: hi.ninja.AudioStreamPlay.event:type_name -> hi.AudioStreamEvent
-	2,  // 18: hi.ninja.VoiceTurn.phase:type_name -> hi.ninja.VoiceTurn.Phase
-	46, // 19: hi.ninja.VoiceCue.play:type_name -> hi.ninja.VoiceCue.Play
-	50, // 20: hi.ninja.VoiceCue.cancel:type_name -> google.protobuf.Empty
-	51, // 21: hi.ninja.TerminalApplicationResult.applications:type_name -> hi.club.ListTerminalApplicationsResp
-	52, // 22: hi.ninja.TerminalApplicationRequest.pagination:type_name -> hi.Pagination
-	53, // 23: hi.ninja.BrainToFace.session:type_name -> hi.ninja.ModuleSession
-	7,  // 24: hi.ninja.BrainToFace.reply_proxy:type_name -> hi.ninja.ReplyProxyView
-	44, // 25: hi.ninja.BrainToFace.audio_keep_awake:type_name -> hi.ninja.AudioKeepAwakeSet
-	21, // 26: hi.ninja.BrainToFace.voice_turn:type_name -> hi.ninja.VoiceTurn
-	22, // 27: hi.ninja.BrainToFace.voice_cue:type_name -> hi.ninja.VoiceCue
-	18, // 28: hi.ninja.BrainToFace.audio_stream:type_name -> hi.ninja.AudioStreamPlay
-	19, // 29: hi.ninja.BrainToFace.audio_stream_cancel:type_name -> hi.ninja.AudioStreamCancel
-	26, // 30: hi.ninja.BrainToFace.terminal_applications:type_name -> hi.ninja.TerminalApplicationResult
-	43, // 31: hi.ninja.BrainToFace.receipt_notifications:type_name -> hi.ninja.ReceiptNotifications
-	40, // 32: hi.ninja.BrainToFace.manual_mute:type_name -> hi.ninja.ManualMute
-	39, // 33: hi.ninja.BrainToFace.playback_permit:type_name -> hi.ninja.PlaybackPermit
-	54, // 34: hi.ninja.BrainToFace.control:type_name -> hi.ninja.BrainToModuleControl
-	6,  // 35: hi.ninja.BrainToFace.init_robot:type_name -> hi.ninja.RobotInit
-	0,  // 36: hi.ninja.BrainToFace.show_listen:type_name -> hi.ninja.StateToggle
-	1,  // 37: hi.ninja.BrainToFace.show_emotion:type_name -> hi.ninja.Emotion
-	16, // 38: hi.ninja.BrainToFace.show_im_request:type_name -> hi.ninja.ChatDisplay
-	16, // 39: hi.ninja.BrainToFace.show_im_reply:type_name -> hi.ninja.ChatDisplay
-	16, // 40: hi.ninja.BrainToFace.show_voice_reply:type_name -> hi.ninja.ChatDisplay
-	50, // 41: hi.ninja.BrainToFace.show_qr_code:type_name -> google.protobuf.Empty
-	47, // 42: hi.ninja.BrainToFace.event_robot:type_name -> hi.Entity
-	10, // 43: hi.ninja.BrainToFace.event_master:type_name -> hi.ninja.MasterEvent
-	48, // 44: hi.ninja.BrainToFace.event_members:type_name -> hi.club.GroupInfo
-	55, // 45: hi.ninja.BrainToFace.event_plugin:type_name -> hi.ai.PluginView
-	36, // 46: hi.ninja.BrainToFace.event_plugin_progress:type_name -> hi.ninja.PluginProgress
-	56, // 47: hi.ninja.BrainToFace.event_transaction:type_name -> hi.did.Transaction
-	17, // 48: hi.ninja.BrainToFace.play_audio:type_name -> hi.ninja.AudioPlay
-	8,  // 49: hi.ninja.BrainToFace.event_friends:type_name -> hi.ninja.FriendList
-	47, // 50: hi.ninja.BrainToFace.event_friend_delete:type_name -> hi.Entity
-	47, // 51: hi.ninja.BrainToFace.event_friend_add:type_name -> hi.Entity
-	9,  // 52: hi.ninja.BrainToFace.members_init:type_name -> hi.ninja.GroupInfoList
-	33, // 53: hi.ninja.BrainToFace.event_status:type_name -> hi.ninja.StatusEvent
-	57, // 54: hi.ninja.BrainToFace.event_update:type_name -> hi.ninja.UpdateStatus
-	24, // 55: hi.ninja.BrainToFace.event_binance_settings:type_name -> hi.ninja.BinanceSettings
-	58, // 56: hi.ninja.BrainToFace.binance_result:type_name -> hi.binance.BinanceResult
-	32, // 57: hi.ninja.BrainToFace.show_tip:type_name -> hi.ninja.Tip
-	31, // 58: hi.ninja.BrainToFace.show_qr:type_name -> hi.ninja.QrCard
-	35, // 59: hi.ninja.BrainToFace.binance_offers:type_name -> hi.ninja.BinanceOffers
-	59, // 60: hi.ninja.BrainToFace.event_product_uploaded:type_name -> hi.club.ProductInventoryItem
-	60, // 61: hi.ninja.BrainToFace.event_product_listed:type_name -> hi.club.ProductAnnouncement
-	61, // 62: hi.ninja.BrainToFace.event_product_order:type_name -> hi.club.ProductPurchaseOrder
-	42, // 63: hi.ninja.BrainToFace.product_action_result:type_name -> hi.ninja.ProductActionResult
-	30, // 64: hi.ninja.BrainToFace.video_ready:type_name -> hi.ninja.VideoReady
-	53, // 65: hi.ninja.FaceToBrain.session:type_name -> hi.ninja.ModuleSession
-	47, // 66: hi.ninja.FaceToBrain.select_reply_proxy:type_name -> hi.Entity
-	50, // 67: hi.ninja.FaceToBrain.clear_reply_proxy:type_name -> google.protobuf.Empty
-	45, // 68: hi.ninja.FaceToBrain.audio_keep_awake:type_name -> hi.ninja.AudioKeepAwakeAck
-	23, // 69: hi.ninja.FaceToBrain.voice_assets:type_name -> hi.ninja.VoiceAssets
-	21, // 70: hi.ninja.FaceToBrain.voice_turn:type_name -> hi.ninja.VoiceTurn
-	27, // 71: hi.ninja.FaceToBrain.terminal_applications:type_name -> hi.ninja.TerminalApplicationRequest
-	20, // 72: hi.ninja.FaceToBrain.audio_stream_progress:type_name -> hi.ninja.AudioStreamProgress
-	41, // 73: hi.ninja.FaceToBrain.product_action:type_name -> hi.ninja.ProductAction
-	38, // 74: hi.ninja.FaceToBrain.playback_event:type_name -> hi.ninja.PlaybackEvent
-	43, // 75: hi.ninja.FaceToBrain.receipt_notifications:type_name -> hi.ninja.ReceiptNotifications
-	40, // 76: hi.ninja.FaceToBrain.manual_mute:type_name -> hi.ninja.ManualMute
-	62, // 77: hi.ninja.FaceToBrain.control:type_name -> hi.ninja.ModuleToBrainControl
-	0,  // 78: hi.ninja.FaceToBrain.voice_state:type_name -> hi.ninja.StateToggle
-	37, // 79: hi.ninja.FaceToBrain.update_action:type_name -> hi.ninja.UpdateAction
-	50, // 80: hi.ninja.FaceToBrain.get_binance_settings:type_name -> google.protobuf.Empty
-	50, // 81: hi.ninja.FaceToBrain.request_init:type_name -> google.protobuf.Empty
-	25, // 82: hi.ninja.FaceToBrain.binance_request:type_name -> hi.ninja.BinanceRequest
-	63, // 83: hi.ninja.FaceToBrain.binance_offer_reply:type_name -> hi.binance.BinanceOfferReply
-	50, // 84: hi.ninja.FaceToBrain.get_binance_offers:type_name -> google.protobuf.Empty
-	29, // 85: hi.ninja.FaceToBrain.video_request:type_name -> hi.ninja.VideoRequest
-	64, // 86: hi.ninja.BinanceOffers.list:type_name -> hi.binance.BinanceOffer
-	3,  // 87: hi.ninja.PluginProgress.state:type_name -> hi.ninja.PluginProgress.State
-	4,  // 88: hi.ninja.UpdateAction.action:type_name -> hi.ninja.UpdateAction.Action
-	5,  // 89: hi.ninja.PlaybackEvent.state:type_name -> hi.ninja.PlaybackEvent.State
-	65, // 90: hi.ninja.ProductAction.join_product:type_name -> hi.club.GetProductReq
-	65, // 91: hi.ninja.ProductAction.get_detail:type_name -> hi.club.GetProductReq
-	66, // 92: hi.ninja.ProductAction.confirm_purchase:type_name -> hi.club.ProductPurchaseQuery
-	66, // 93: hi.ninja.ProductAction.get_order:type_name -> hi.club.ProductPurchaseQuery
-	67, // 94: hi.ninja.ProductActionResult.joined:type_name -> hi.club.ProductDistributionAgreement
-	68, // 95: hi.ninja.ProductActionResult.detail:type_name -> hi.club.ProductDetail
-	61, // 96: hi.ninja.ProductActionResult.order:type_name -> hi.club.ProductPurchaseOrder
-	69, // 97: hi.ninja.AudioKeepAwakeSet.policy:type_name -> hi.AudioKeepAwakePolicy
-	70, // 98: hi.ninja.AudioKeepAwakeAck.state:type_name -> hi.AudioKeepAwakeState
-	99, // [99:99] is the sub-list for method output_type
-	99, // [99:99] is the sub-list for method input_type
-	99, // [99:99] is the sub-list for extension type_name
-	99, // [99:99] is the sub-list for extension extendee
-	0,  // [0:99] is the sub-list for field type_name
+	49,  // 0: hi.ninja.RobotInit.robot:type_name -> hi.Entity
+	49,  // 1: hi.ninja.RobotInit.master:type_name -> hi.Entity
+	49,  // 2: hi.ninja.ReplyProxyView.agent:type_name -> hi.Entity
+	49,  // 3: hi.ninja.FriendList.list:type_name -> hi.Entity
+	50,  // 4: hi.ninja.GroupInfoList.list:type_name -> hi.club.GroupInfo
+	49,  // 5: hi.ninja.MasterEvent.master:type_name -> hi.Entity
+	51,  // 6: hi.ninja.DisplayAudio.stream:type_name -> hi.AudioStreamEvent
+	11,  // 7: hi.ninja.DisplayPart.image:type_name -> hi.ninja.DisplayMedia
+	11,  // 8: hi.ninja.DisplayPart.video:type_name -> hi.ninja.DisplayMedia
+	12,  // 9: hi.ninja.DisplayPart.audio:type_name -> hi.ninja.DisplayAudio
+	13,  // 10: hi.ninja.DisplayBody.parts:type_name -> hi.ninja.DisplayPart
+	49,  // 11: hi.ninja.DisplayQuote.author:type_name -> hi.Entity
+	14,  // 12: hi.ninja.DisplayQuote.body:type_name -> hi.ninja.DisplayBody
+	49,  // 13: hi.ninja.ChatDisplay.author:type_name -> hi.Entity
+	49,  // 14: hi.ninja.ChatDisplay.group:type_name -> hi.Entity
+	14,  // 15: hi.ninja.ChatDisplay.body:type_name -> hi.ninja.DisplayBody
+	15,  // 16: hi.ninja.ChatDisplay.quote:type_name -> hi.ninja.DisplayQuote
+	16,  // 17: hi.ninja.ChatReplyDisplay.question:type_name -> hi.ninja.ChatDisplay
+	16,  // 18: hi.ninja.ChatReplyDisplay.answer:type_name -> hi.ninja.ChatDisplay
+	51,  // 19: hi.ninja.AudioStreamPlay.event:type_name -> hi.AudioStreamEvent
+	2,   // 20: hi.ninja.VoiceTurn.phase:type_name -> hi.ninja.VoiceTurn.Phase
+	48,  // 21: hi.ninja.VoiceCue.play:type_name -> hi.ninja.VoiceCue.Play
+	52,  // 22: hi.ninja.VoiceCue.cancel:type_name -> google.protobuf.Empty
+	53,  // 23: hi.ninja.TerminalApplicationResult.applications:type_name -> hi.club.ListTerminalApplicationsResp
+	54,  // 24: hi.ninja.TerminalApplicationRequest.pagination:type_name -> hi.Pagination
+	55,  // 25: hi.ninja.BrainToFace.session:type_name -> hi.ninja.ModuleSession
+	7,   // 26: hi.ninja.BrainToFace.reply_proxy:type_name -> hi.ninja.ReplyProxyView
+	46,  // 27: hi.ninja.BrainToFace.audio_keep_awake:type_name -> hi.ninja.AudioKeepAwakeSet
+	23,  // 28: hi.ninja.BrainToFace.voice_turn:type_name -> hi.ninja.VoiceTurn
+	24,  // 29: hi.ninja.BrainToFace.voice_cue:type_name -> hi.ninja.VoiceCue
+	20,  // 30: hi.ninja.BrainToFace.audio_stream:type_name -> hi.ninja.AudioStreamPlay
+	21,  // 31: hi.ninja.BrainToFace.audio_stream_cancel:type_name -> hi.ninja.AudioStreamCancel
+	28,  // 32: hi.ninja.BrainToFace.terminal_applications:type_name -> hi.ninja.TerminalApplicationResult
+	45,  // 33: hi.ninja.BrainToFace.receipt_notifications:type_name -> hi.ninja.ReceiptNotifications
+	42,  // 34: hi.ninja.BrainToFace.manual_mute:type_name -> hi.ninja.ManualMute
+	41,  // 35: hi.ninja.BrainToFace.playback_permit:type_name -> hi.ninja.PlaybackPermit
+	56,  // 36: hi.ninja.BrainToFace.control:type_name -> hi.ninja.BrainToModuleControl
+	6,   // 37: hi.ninja.BrainToFace.init_robot:type_name -> hi.ninja.RobotInit
+	0,   // 38: hi.ninja.BrainToFace.show_listen:type_name -> hi.ninja.StateToggle
+	1,   // 39: hi.ninja.BrainToFace.show_emotion:type_name -> hi.ninja.Emotion
+	16,  // 40: hi.ninja.BrainToFace.show_im_request:type_name -> hi.ninja.ChatDisplay
+	17,  // 41: hi.ninja.BrainToFace.show_im_reply:type_name -> hi.ninja.ChatReplyDisplay
+	17,  // 42: hi.ninja.BrainToFace.show_voice_reply:type_name -> hi.ninja.ChatReplyDisplay
+	16,  // 43: hi.ninja.BrainToFace.show_voice_request:type_name -> hi.ninja.ChatDisplay
+	18,  // 44: hi.ninja.BrainToFace.chat_question_expired:type_name -> hi.ninja.ChatQuestionExpired
+	52,  // 45: hi.ninja.BrainToFace.show_qr_code:type_name -> google.protobuf.Empty
+	49,  // 46: hi.ninja.BrainToFace.event_robot:type_name -> hi.Entity
+	10,  // 47: hi.ninja.BrainToFace.event_master:type_name -> hi.ninja.MasterEvent
+	50,  // 48: hi.ninja.BrainToFace.event_members:type_name -> hi.club.GroupInfo
+	57,  // 49: hi.ninja.BrainToFace.event_plugin:type_name -> hi.ai.PluginView
+	38,  // 50: hi.ninja.BrainToFace.event_plugin_progress:type_name -> hi.ninja.PluginProgress
+	58,  // 51: hi.ninja.BrainToFace.event_transaction:type_name -> hi.did.Transaction
+	19,  // 52: hi.ninja.BrainToFace.play_audio:type_name -> hi.ninja.AudioPlay
+	8,   // 53: hi.ninja.BrainToFace.event_friends:type_name -> hi.ninja.FriendList
+	49,  // 54: hi.ninja.BrainToFace.event_friend_delete:type_name -> hi.Entity
+	49,  // 55: hi.ninja.BrainToFace.event_friend_add:type_name -> hi.Entity
+	9,   // 56: hi.ninja.BrainToFace.members_init:type_name -> hi.ninja.GroupInfoList
+	35,  // 57: hi.ninja.BrainToFace.event_status:type_name -> hi.ninja.StatusEvent
+	59,  // 58: hi.ninja.BrainToFace.event_update:type_name -> hi.ninja.UpdateStatus
+	26,  // 59: hi.ninja.BrainToFace.event_binance_settings:type_name -> hi.ninja.BinanceSettings
+	60,  // 60: hi.ninja.BrainToFace.binance_result:type_name -> hi.binance.BinanceResult
+	34,  // 61: hi.ninja.BrainToFace.show_tip:type_name -> hi.ninja.Tip
+	33,  // 62: hi.ninja.BrainToFace.show_qr:type_name -> hi.ninja.QrCard
+	37,  // 63: hi.ninja.BrainToFace.binance_offers:type_name -> hi.ninja.BinanceOffers
+	61,  // 64: hi.ninja.BrainToFace.event_product_uploaded:type_name -> hi.club.ProductInventoryItem
+	62,  // 65: hi.ninja.BrainToFace.event_product_listed:type_name -> hi.club.ProductAnnouncement
+	63,  // 66: hi.ninja.BrainToFace.event_product_order:type_name -> hi.club.ProductPurchaseOrder
+	44,  // 67: hi.ninja.BrainToFace.product_action_result:type_name -> hi.ninja.ProductActionResult
+	32,  // 68: hi.ninja.BrainToFace.video_ready:type_name -> hi.ninja.VideoReady
+	55,  // 69: hi.ninja.FaceToBrain.session:type_name -> hi.ninja.ModuleSession
+	49,  // 70: hi.ninja.FaceToBrain.select_reply_proxy:type_name -> hi.Entity
+	52,  // 71: hi.ninja.FaceToBrain.clear_reply_proxy:type_name -> google.protobuf.Empty
+	47,  // 72: hi.ninja.FaceToBrain.audio_keep_awake:type_name -> hi.ninja.AudioKeepAwakeAck
+	25,  // 73: hi.ninja.FaceToBrain.voice_assets:type_name -> hi.ninja.VoiceAssets
+	23,  // 74: hi.ninja.FaceToBrain.voice_turn:type_name -> hi.ninja.VoiceTurn
+	29,  // 75: hi.ninja.FaceToBrain.terminal_applications:type_name -> hi.ninja.TerminalApplicationRequest
+	22,  // 76: hi.ninja.FaceToBrain.audio_stream_progress:type_name -> hi.ninja.AudioStreamProgress
+	43,  // 77: hi.ninja.FaceToBrain.product_action:type_name -> hi.ninja.ProductAction
+	40,  // 78: hi.ninja.FaceToBrain.playback_event:type_name -> hi.ninja.PlaybackEvent
+	45,  // 79: hi.ninja.FaceToBrain.receipt_notifications:type_name -> hi.ninja.ReceiptNotifications
+	42,  // 80: hi.ninja.FaceToBrain.manual_mute:type_name -> hi.ninja.ManualMute
+	64,  // 81: hi.ninja.FaceToBrain.control:type_name -> hi.ninja.ModuleToBrainControl
+	0,   // 82: hi.ninja.FaceToBrain.voice_state:type_name -> hi.ninja.StateToggle
+	39,  // 83: hi.ninja.FaceToBrain.update_action:type_name -> hi.ninja.UpdateAction
+	52,  // 84: hi.ninja.FaceToBrain.get_binance_settings:type_name -> google.protobuf.Empty
+	52,  // 85: hi.ninja.FaceToBrain.request_init:type_name -> google.protobuf.Empty
+	27,  // 86: hi.ninja.FaceToBrain.binance_request:type_name -> hi.ninja.BinanceRequest
+	65,  // 87: hi.ninja.FaceToBrain.binance_offer_reply:type_name -> hi.binance.BinanceOfferReply
+	52,  // 88: hi.ninja.FaceToBrain.get_binance_offers:type_name -> google.protobuf.Empty
+	31,  // 89: hi.ninja.FaceToBrain.video_request:type_name -> hi.ninja.VideoRequest
+	66,  // 90: hi.ninja.BinanceOffers.list:type_name -> hi.binance.BinanceOffer
+	3,   // 91: hi.ninja.PluginProgress.state:type_name -> hi.ninja.PluginProgress.State
+	4,   // 92: hi.ninja.UpdateAction.action:type_name -> hi.ninja.UpdateAction.Action
+	5,   // 93: hi.ninja.PlaybackEvent.state:type_name -> hi.ninja.PlaybackEvent.State
+	67,  // 94: hi.ninja.ProductAction.join_product:type_name -> hi.club.GetProductReq
+	67,  // 95: hi.ninja.ProductAction.get_detail:type_name -> hi.club.GetProductReq
+	68,  // 96: hi.ninja.ProductAction.confirm_purchase:type_name -> hi.club.ProductPurchaseQuery
+	68,  // 97: hi.ninja.ProductAction.get_order:type_name -> hi.club.ProductPurchaseQuery
+	69,  // 98: hi.ninja.ProductActionResult.joined:type_name -> hi.club.ProductDistributionAgreement
+	70,  // 99: hi.ninja.ProductActionResult.detail:type_name -> hi.club.ProductDetail
+	63,  // 100: hi.ninja.ProductActionResult.order:type_name -> hi.club.ProductPurchaseOrder
+	71,  // 101: hi.ninja.AudioKeepAwakeSet.policy:type_name -> hi.AudioKeepAwakePolicy
+	72,  // 102: hi.ninja.AudioKeepAwakeAck.state:type_name -> hi.AudioKeepAwakeState
+	103, // [103:103] is the sub-list for method output_type
+	103, // [103:103] is the sub-list for method input_type
+	103, // [103:103] is the sub-list for extension type_name
+	103, // [103:103] is the sub-list for extension extendee
+	0,   // [0:103] is the sub-list for field type_name
 }
 
 func init() { file_hi_ninja_ui_proto_init() }
@@ -4585,20 +4732,21 @@ func file_hi_ninja_ui_proto_init() {
 		(*DisplayPart_Placeholder)(nil),
 	}
 	file_hi_ninja_ui_proto_msgTypes[10].OneofWrappers = []any{}
-	file_hi_ninja_ui_proto_msgTypes[11].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[12].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[13].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[14].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[15].OneofWrappers = []any{}
-	file_hi_ninja_ui_proto_msgTypes[16].OneofWrappers = []any{
+	file_hi_ninja_ui_proto_msgTypes[16].OneofWrappers = []any{}
+	file_hi_ninja_ui_proto_msgTypes[17].OneofWrappers = []any{}
+	file_hi_ninja_ui_proto_msgTypes[18].OneofWrappers = []any{
 		(*VoiceCue_Play_)(nil),
 		(*VoiceCue_Cancel)(nil),
 	}
-	file_hi_ninja_ui_proto_msgTypes[17].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[19].OneofWrappers = []any{}
-	file_hi_ninja_ui_proto_msgTypes[20].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[21].OneofWrappers = []any{}
-	file_hi_ninja_ui_proto_msgTypes[22].OneofWrappers = []any{
+	file_hi_ninja_ui_proto_msgTypes[22].OneofWrappers = []any{}
+	file_hi_ninja_ui_proto_msgTypes[23].OneofWrappers = []any{}
+	file_hi_ninja_ui_proto_msgTypes[24].OneofWrappers = []any{
 		(*BrainToFace_ReplyProxy)(nil),
 		(*BrainToFace_AudioKeepAwake)(nil),
 		(*BrainToFace_VoiceTurn)(nil),
@@ -4616,6 +4764,8 @@ func file_hi_ninja_ui_proto_init() {
 		(*BrainToFace_ShowImRequest)(nil),
 		(*BrainToFace_ShowImReply)(nil),
 		(*BrainToFace_ShowVoiceReply)(nil),
+		(*BrainToFace_ShowVoiceRequest)(nil),
+		(*BrainToFace_ChatQuestionExpired)(nil),
 		(*BrainToFace_ShowQrCode)(nil),
 		(*BrainToFace_EventRobot)(nil),
 		(*BrainToFace_EventMaster)(nil),
@@ -4641,12 +4791,12 @@ func file_hi_ninja_ui_proto_init() {
 		(*BrainToFace_ProductActionResult)(nil),
 		(*BrainToFace_VideoReady)(nil),
 	}
-	file_hi_ninja_ui_proto_msgTypes[23].OneofWrappers = []any{}
-	file_hi_ninja_ui_proto_msgTypes[24].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[25].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[26].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[27].OneofWrappers = []any{}
-	file_hi_ninja_ui_proto_msgTypes[28].OneofWrappers = []any{
+	file_hi_ninja_ui_proto_msgTypes[28].OneofWrappers = []any{}
+	file_hi_ninja_ui_proto_msgTypes[29].OneofWrappers = []any{}
+	file_hi_ninja_ui_proto_msgTypes[30].OneofWrappers = []any{
 		(*FaceToBrain_SelectReplyProxy)(nil),
 		(*FaceToBrain_ClearReplyProxy)(nil),
 		(*FaceToBrain_AudioKeepAwake)(nil),
@@ -4668,33 +4818,33 @@ func file_hi_ninja_ui_proto_init() {
 		(*FaceToBrain_GetBinanceOffers)(nil),
 		(*FaceToBrain_VideoRequest)(nil),
 	}
-	file_hi_ninja_ui_proto_msgTypes[30].OneofWrappers = []any{}
-	file_hi_ninja_ui_proto_msgTypes[31].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[32].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[33].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[34].OneofWrappers = []any{}
-	file_hi_ninja_ui_proto_msgTypes[35].OneofWrappers = []any{
+	file_hi_ninja_ui_proto_msgTypes[35].OneofWrappers = []any{}
+	file_hi_ninja_ui_proto_msgTypes[36].OneofWrappers = []any{}
+	file_hi_ninja_ui_proto_msgTypes[37].OneofWrappers = []any{
 		(*ProductAction_JoinProduct)(nil),
 		(*ProductAction_GetDetail)(nil),
 		(*ProductAction_ConfirmPurchase)(nil),
 		(*ProductAction_GetOrder)(nil),
 	}
-	file_hi_ninja_ui_proto_msgTypes[36].OneofWrappers = []any{
+	file_hi_ninja_ui_proto_msgTypes[38].OneofWrappers = []any{
 		(*ProductActionResult_Joined)(nil),
 		(*ProductActionResult_Detail)(nil),
 		(*ProductActionResult_Order)(nil),
 		(*ProductActionResult_Error)(nil),
 	}
-	file_hi_ninja_ui_proto_msgTypes[37].OneofWrappers = []any{}
-	file_hi_ninja_ui_proto_msgTypes[38].OneofWrappers = []any{}
 	file_hi_ninja_ui_proto_msgTypes[39].OneofWrappers = []any{}
+	file_hi_ninja_ui_proto_msgTypes[40].OneofWrappers = []any{}
+	file_hi_ninja_ui_proto_msgTypes[41].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_hi_ninja_ui_proto_rawDesc), len(file_hi_ninja_ui_proto_rawDesc)),
 			NumEnums:      6,
-			NumMessages:   41,
+			NumMessages:   43,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

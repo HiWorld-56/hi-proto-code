@@ -933,6 +933,136 @@ class ChatDisplay extends $pb.GeneratedMessage {
   DisplayQuote ensureQuote() => $_ensure(4);
 }
 
+/// One complete local question/answer pair. Each message keeps its own real quote.
+/// Both display UUIDs identify the same local turn; neither replaces a source UUID.
+class ChatReplyDisplay extends $pb.GeneratedMessage {
+  factory ChatReplyDisplay({
+    ChatDisplay? question,
+    ChatDisplay? answer,
+  }) {
+    final result = create();
+    if (question != null) result.question = question;
+    if (answer != null) result.answer = answer;
+    return result;
+  }
+
+  ChatReplyDisplay._();
+
+  factory ChatReplyDisplay.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ChatReplyDisplay.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ChatReplyDisplay',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'hi.ninja'),
+      createEmptyInstance: create)
+    ..aOM<ChatDisplay>(1, _omitFieldNames ? '' : 'question',
+        subBuilder: ChatDisplay.create)
+    ..aOM<ChatDisplay>(2, _omitFieldNames ? '' : 'answer',
+        subBuilder: ChatDisplay.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ChatReplyDisplay clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ChatReplyDisplay copyWith(void Function(ChatReplyDisplay) updates) =>
+      super.copyWith((message) => updates(message as ChatReplyDisplay))
+          as ChatReplyDisplay;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ChatReplyDisplay create() => ChatReplyDisplay._();
+  @$core.override
+  ChatReplyDisplay createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ChatReplyDisplay getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ChatReplyDisplay>(create);
+  static ChatReplyDisplay? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ChatDisplay get question => $_getN(0);
+  @$pb.TagNumber(1)
+  set question(ChatDisplay value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasQuestion() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearQuestion() => $_clearField(1);
+  @$pb.TagNumber(1)
+  ChatDisplay ensureQuestion() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  ChatDisplay get answer => $_getN(1);
+  @$pb.TagNumber(2)
+  set answer(ChatDisplay value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAnswer() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAnswer() => $_clearField(2);
+  @$pb.TagNumber(2)
+  ChatDisplay ensureAnswer() => $_ensure(1);
+}
+
+/// Brain owns the waiting deadline. Only the currently displayed matching question
+/// may end its waiting state; this event never opens a window or replaces another QA.
+class ChatQuestionExpired extends $pb.GeneratedMessage {
+  factory ChatQuestionExpired({
+    $core.String? uuid,
+  }) {
+    final result = create();
+    if (uuid != null) result.uuid = uuid;
+    return result;
+  }
+
+  ChatQuestionExpired._();
+
+  factory ChatQuestionExpired.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ChatQuestionExpired.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ChatQuestionExpired',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'hi.ninja'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'uuid')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ChatQuestionExpired clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ChatQuestionExpired copyWith(void Function(ChatQuestionExpired) updates) =>
+      super.copyWith((message) => updates(message as ChatQuestionExpired))
+          as ChatQuestionExpired;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ChatQuestionExpired create() => ChatQuestionExpired._();
+  @$core.override
+  ChatQuestionExpired createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ChatQuestionExpired getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ChatQuestionExpired>(create);
+  static ChatQuestionExpired? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get uuid => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set uuid($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasUuid() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearUuid() => $_clearField(1);
+}
+
 /// TTS 音频播放
 /// uuid 与对应的 ChatDisplay.uuid 一致，audio 为完整音频文件的原始字节。
 class AudioPlay extends $pb.GeneratedMessage {
@@ -1882,6 +2012,8 @@ enum BrainToFace_Cmd {
   voiceCue,
   audioKeepAwake,
   replyProxy,
+  showVoiceRequest,
+  chatQuestionExpired,
   control,
   notSet
 }
@@ -1892,8 +2024,8 @@ class BrainToFace extends $pb.GeneratedMessage {
     StateToggle? showListen,
     Emotion? showEmotion,
     ChatDisplay? showImRequest,
-    ChatDisplay? showImReply,
-    ChatDisplay? showVoiceReply,
+    ChatReplyDisplay? showImReply,
+    ChatReplyDisplay? showVoiceReply,
     $3.Empty? showQrCode,
     $0.Entity? eventRobot,
     MasterEvent? eventMaster,
@@ -1928,6 +2060,8 @@ class BrainToFace extends $pb.GeneratedMessage {
     VoiceCue? voiceCue,
     AudioKeepAwakeSet? audioKeepAwake,
     ReplyProxyView? replyProxy,
+    ChatDisplay? showVoiceRequest,
+    ChatQuestionExpired? chatQuestionExpired,
     $11.ModuleSession? session,
     $11.BrainToModuleControl? control,
   }) {
@@ -1979,6 +2113,9 @@ class BrainToFace extends $pb.GeneratedMessage {
     if (voiceCue != null) result.voiceCue = voiceCue;
     if (audioKeepAwake != null) result.audioKeepAwake = audioKeepAwake;
     if (replyProxy != null) result.replyProxy = replyProxy;
+    if (showVoiceRequest != null) result.showVoiceRequest = showVoiceRequest;
+    if (chatQuestionExpired != null)
+      result.chatQuestionExpired = chatQuestionExpired;
     if (session != null) result.session = session;
     if (control != null) result.control = control;
     return result;
@@ -2034,6 +2171,8 @@ class BrainToFace extends $pb.GeneratedMessage {
     45: BrainToFace_Cmd.voiceCue,
     46: BrainToFace_Cmd.audioKeepAwake,
     47: BrainToFace_Cmd.replyProxy,
+    48: BrainToFace_Cmd.showVoiceRequest,
+    49: BrainToFace_Cmd.chatQuestionExpired,
     100: BrainToFace_Cmd.control,
     0: BrainToFace_Cmd.notSet
   };
@@ -2082,6 +2221,8 @@ class BrainToFace extends $pb.GeneratedMessage {
       45,
       46,
       47,
+      48,
+      49,
       100
     ])
     ..aOM<RobotInit>(1, _omitFieldNames ? '' : 'initRobot',
@@ -2092,10 +2233,10 @@ class BrainToFace extends $pb.GeneratedMessage {
         enumValues: Emotion.values)
     ..aOM<ChatDisplay>(4, _omitFieldNames ? '' : 'showImRequest',
         subBuilder: ChatDisplay.create)
-    ..aOM<ChatDisplay>(5, _omitFieldNames ? '' : 'showImReply',
-        subBuilder: ChatDisplay.create)
-    ..aOM<ChatDisplay>(6, _omitFieldNames ? '' : 'showVoiceReply',
-        subBuilder: ChatDisplay.create)
+    ..aOM<ChatReplyDisplay>(5, _omitFieldNames ? '' : 'showImReply',
+        subBuilder: ChatReplyDisplay.create)
+    ..aOM<ChatReplyDisplay>(6, _omitFieldNames ? '' : 'showVoiceReply',
+        subBuilder: ChatReplyDisplay.create)
     ..aOM<$3.Empty>(7, _omitFieldNames ? '' : 'showQrCode',
         subBuilder: $3.Empty.create)
     ..aOM<$0.Entity>(8, _omitFieldNames ? '' : 'eventRobot',
@@ -2168,6 +2309,10 @@ class BrainToFace extends $pb.GeneratedMessage {
         subBuilder: AudioKeepAwakeSet.create)
     ..aOM<ReplyProxyView>(47, _omitFieldNames ? '' : 'replyProxy',
         subBuilder: ReplyProxyView.create)
+    ..aOM<ChatDisplay>(48, _omitFieldNames ? '' : 'showVoiceRequest',
+        subBuilder: ChatDisplay.create)
+    ..aOM<ChatQuestionExpired>(49, _omitFieldNames ? '' : 'chatQuestionExpired',
+        subBuilder: ChatQuestionExpired.create)
     ..aOM<$11.ModuleSession>(99, _omitFieldNames ? '' : 'session',
         subBuilder: $11.ModuleSession.create)
     ..aOM<$11.BrainToModuleControl>(100, _omitFieldNames ? '' : 'control',
@@ -2233,6 +2378,8 @@ class BrainToFace extends $pb.GeneratedMessage {
   @$pb.TagNumber(45)
   @$pb.TagNumber(46)
   @$pb.TagNumber(47)
+  @$pb.TagNumber(48)
+  @$pb.TagNumber(49)
   @$pb.TagNumber(100)
   BrainToFace_Cmd whichCmd() => _BrainToFace_CmdByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(1)
@@ -2275,6 +2422,8 @@ class BrainToFace extends $pb.GeneratedMessage {
   @$pb.TagNumber(45)
   @$pb.TagNumber(46)
   @$pb.TagNumber(47)
+  @$pb.TagNumber(48)
+  @$pb.TagNumber(49)
   @$pb.TagNumber(100)
   void clearCmd() => $_clearField($_whichOneof(0));
 
@@ -2322,26 +2471,26 @@ class BrainToFace extends $pb.GeneratedMessage {
   ChatDisplay ensureShowImRequest() => $_ensure(3);
 
   @$pb.TagNumber(5)
-  ChatDisplay get showImReply => $_getN(4);
+  ChatReplyDisplay get showImReply => $_getN(4);
   @$pb.TagNumber(5)
-  set showImReply(ChatDisplay value) => $_setField(5, value);
+  set showImReply(ChatReplyDisplay value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasShowImReply() => $_has(4);
   @$pb.TagNumber(5)
   void clearShowImReply() => $_clearField(5);
   @$pb.TagNumber(5)
-  ChatDisplay ensureShowImReply() => $_ensure(4);
+  ChatReplyDisplay ensureShowImReply() => $_ensure(4);
 
   @$pb.TagNumber(6)
-  ChatDisplay get showVoiceReply => $_getN(5);
+  ChatReplyDisplay get showVoiceReply => $_getN(5);
   @$pb.TagNumber(6)
-  set showVoiceReply(ChatDisplay value) => $_setField(6, value);
+  set showVoiceReply(ChatReplyDisplay value) => $_setField(6, value);
   @$pb.TagNumber(6)
   $core.bool hasShowVoiceReply() => $_has(5);
   @$pb.TagNumber(6)
   void clearShowVoiceReply() => $_clearField(6);
   @$pb.TagNumber(6)
-  ChatDisplay ensureShowVoiceReply() => $_ensure(5);
+  ChatReplyDisplay ensureShowVoiceReply() => $_ensure(5);
 
   @$pb.TagNumber(7)
   $3.Empty get showQrCode => $_getN(6);
@@ -2740,27 +2889,49 @@ class BrainToFace extends $pb.GeneratedMessage {
   @$pb.TagNumber(47)
   ReplyProxyView ensureReplyProxy() => $_ensure(39);
 
+  @$pb.TagNumber(48)
+  ChatDisplay get showVoiceRequest => $_getN(40);
+  @$pb.TagNumber(48)
+  set showVoiceRequest(ChatDisplay value) => $_setField(48, value);
+  @$pb.TagNumber(48)
+  $core.bool hasShowVoiceRequest() => $_has(40);
+  @$pb.TagNumber(48)
+  void clearShowVoiceRequest() => $_clearField(48);
+  @$pb.TagNumber(48)
+  ChatDisplay ensureShowVoiceRequest() => $_ensure(40);
+
+  @$pb.TagNumber(49)
+  ChatQuestionExpired get chatQuestionExpired => $_getN(41);
+  @$pb.TagNumber(49)
+  set chatQuestionExpired(ChatQuestionExpired value) => $_setField(49, value);
+  @$pb.TagNumber(49)
+  $core.bool hasChatQuestionExpired() => $_has(41);
+  @$pb.TagNumber(49)
+  void clearChatQuestionExpired() => $_clearField(49);
+  @$pb.TagNumber(49)
+  ChatQuestionExpired ensureChatQuestionExpired() => $_ensure(41);
+
   @$pb.TagNumber(99)
-  $11.ModuleSession get session => $_getN(40);
+  $11.ModuleSession get session => $_getN(42);
   @$pb.TagNumber(99)
   set session($11.ModuleSession value) => $_setField(99, value);
   @$pb.TagNumber(99)
-  $core.bool hasSession() => $_has(40);
+  $core.bool hasSession() => $_has(42);
   @$pb.TagNumber(99)
   void clearSession() => $_clearField(99);
   @$pb.TagNumber(99)
-  $11.ModuleSession ensureSession() => $_ensure(40);
+  $11.ModuleSession ensureSession() => $_ensure(42);
 
   @$pb.TagNumber(100)
-  $11.BrainToModuleControl get control => $_getN(41);
+  $11.BrainToModuleControl get control => $_getN(43);
   @$pb.TagNumber(100)
   set control($11.BrainToModuleControl value) => $_setField(100, value);
   @$pb.TagNumber(100)
-  $core.bool hasControl() => $_has(41);
+  $core.bool hasControl() => $_has(43);
   @$pb.TagNumber(100)
   void clearControl() => $_clearField(100);
   @$pb.TagNumber(100)
-  $11.BrainToModuleControl ensureControl() => $_ensure(41);
+  $11.BrainToModuleControl ensureControl() => $_ensure(43);
 }
 
 /// face -> brain:要一份屏幕放得了的视频。

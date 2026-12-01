@@ -1077,6 +1077,12 @@ impl serde::Serialize for BrainToFace {
                 brain_to_face::Cmd::ShowVoiceReply(v) => {
                     struct_ser.serialize_field("showVoiceReply", v)?;
                 }
+                brain_to_face::Cmd::ShowVoiceRequest(v) => {
+                    struct_ser.serialize_field("showVoiceRequest", v)?;
+                }
+                brain_to_face::Cmd::ChatQuestionExpired(v) => {
+                    struct_ser.serialize_field("chatQuestionExpired", v)?;
+                }
                 brain_to_face::Cmd::ShowQrCode(v) => {
                     struct_ser.serialize_field("showQrCode", v)?;
                 }
@@ -1195,6 +1201,10 @@ impl<'de> serde::Deserialize<'de> for BrainToFace {
             "showImReply",
             "show_voice_reply",
             "showVoiceReply",
+            "show_voice_request",
+            "showVoiceRequest",
+            "chat_question_expired",
+            "chatQuestionExpired",
             "show_qr_code",
             "showQrCode",
             "event_robot",
@@ -1265,6 +1275,8 @@ impl<'de> serde::Deserialize<'de> for BrainToFace {
             ShowImRequest,
             ShowImReply,
             ShowVoiceReply,
+            ShowVoiceRequest,
+            ChatQuestionExpired,
             ShowQrCode,
             EventRobot,
             EventMaster,
@@ -1328,6 +1340,8 @@ impl<'de> serde::Deserialize<'de> for BrainToFace {
                             "showImRequest" | "show_im_request" => Ok(GeneratedField::ShowImRequest),
                             "showImReply" | "show_im_reply" => Ok(GeneratedField::ShowImReply),
                             "showVoiceReply" | "show_voice_reply" => Ok(GeneratedField::ShowVoiceReply),
+                            "showVoiceRequest" | "show_voice_request" => Ok(GeneratedField::ShowVoiceRequest),
+                            "chatQuestionExpired" | "chat_question_expired" => Ok(GeneratedField::ChatQuestionExpired),
                             "showQrCode" | "show_qr_code" => Ok(GeneratedField::ShowQrCode),
                             "eventRobot" | "event_robot" => Ok(GeneratedField::EventRobot),
                             "eventMaster" | "event_master" => Ok(GeneratedField::EventMaster),
@@ -1496,6 +1510,20 @@ impl<'de> serde::Deserialize<'de> for BrainToFace {
                                 return Err(serde::de::Error::duplicate_field("showVoiceReply"));
                             }
                             cmd__ = map_.next_value::<::std::option::Option<_>>()?.map(brain_to_face::Cmd::ShowVoiceReply)
+;
+                        }
+                        GeneratedField::ShowVoiceRequest => {
+                            if cmd__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("showVoiceRequest"));
+                            }
+                            cmd__ = map_.next_value::<::std::option::Option<_>>()?.map(brain_to_face::Cmd::ShowVoiceRequest)
+;
+                        }
+                        GeneratedField::ChatQuestionExpired => {
+                            if cmd__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("chatQuestionExpired"));
+                            }
+                            cmd__ = map_.next_value::<::std::option::Option<_>>()?.map(brain_to_face::Cmd::ChatQuestionExpired)
 ;
                         }
                         GeneratedField::ShowQrCode => {
@@ -2602,6 +2630,205 @@ impl<'de> serde::Deserialize<'de> for ChatDisplay {
             }
         }
         deserializer.deserialize_struct("hi.ninja.ChatDisplay", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for ChatQuestionExpired {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.uuid.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("hi.ninja.ChatQuestionExpired", len)?;
+        if let Some(v) = self.uuid.as_ref() {
+            struct_ser.serialize_field("uuid", v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for ChatQuestionExpired {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "uuid",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Uuid,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl serde::de::Visitor<'_> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "uuid" => Ok(GeneratedField::Uuid),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = ChatQuestionExpired;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct hi.ninja.ChatQuestionExpired")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<ChatQuestionExpired, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut uuid__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Uuid => {
+                            if uuid__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("uuid"));
+                            }
+                            uuid__ = map_.next_value()?;
+                        }
+                    }
+                }
+                Ok(ChatQuestionExpired {
+                    uuid: uuid__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("hi.ninja.ChatQuestionExpired", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for ChatReplyDisplay {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.question.is_some() {
+            len += 1;
+        }
+        if self.answer.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("hi.ninja.ChatReplyDisplay", len)?;
+        if let Some(v) = self.question.as_ref() {
+            struct_ser.serialize_field("question", v)?;
+        }
+        if let Some(v) = self.answer.as_ref() {
+            struct_ser.serialize_field("answer", v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for ChatReplyDisplay {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "question",
+            "answer",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Question,
+            Answer,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl serde::de::Visitor<'_> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "question" => Ok(GeneratedField::Question),
+                            "answer" => Ok(GeneratedField::Answer),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = ChatReplyDisplay;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct hi.ninja.ChatReplyDisplay")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<ChatReplyDisplay, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut question__ = None;
+                let mut answer__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Question => {
+                            if question__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("question"));
+                            }
+                            question__ = map_.next_value()?;
+                        }
+                        GeneratedField::Answer => {
+                            if answer__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("answer"));
+                            }
+                            answer__ = map_.next_value()?;
+                        }
+                    }
+                }
+                Ok(ChatReplyDisplay {
+                    question: question__,
+                    answer: answer__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("hi.ninja.ChatReplyDisplay", FIELDS, GeneratedVisitor)
     }
 }
 impl serde::Serialize for Check {
