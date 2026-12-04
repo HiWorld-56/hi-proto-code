@@ -191,7 +191,7 @@ func (x *LlmModelListResp) GetModels() []*LlmModel {
 	return nil
 }
 
-// 通用模型列表(LLM/Embedding/TTS 共用 —— 都只是一串模型名)。
+// 通用模型列表(TTS 使用 —— 都只是一串模型名)。
 type ModelListResp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Models        []string               `protobuf:"bytes,1,rep,name=models,proto3" json:"models,omitempty"`
@@ -314,10 +314,9 @@ const file_hi_ai_model_proto_rawDesc = "" +
 	"\x16REASONING_LEVEL_MEDIUM\x10\x03\x12\x18\n" +
 	"\x14REASONING_LEVEL_HIGH\x10\x04\x12\x19\n" +
 	"\x15REASONING_LEVEL_XHIGH\x10\x05\x12\x17\n" +
-	"\x13REASONING_LEVEL_MAX\x10\x062\x91\x02\n" +
+	"\x13REASONING_LEVEL_MAX\x10\x062\xca\x01\n" +
 	"\x05Model\x12B\n" +
-	"\bListLlms\x12\x16.google.protobuf.Empty\x1a\x17.hi.ai.LlmModelListResp\"\x05\x8a\xb5\x18\x01\x03\x12E\n" +
-	"\x0eListEmbeddings\x12\x16.google.protobuf.Empty\x1a\x14.hi.ai.ModelListResp\"\x05\x8a\xb5\x18\x01\x03\x12=\n" +
+	"\bListLlms\x12\x16.google.protobuf.Empty\x1a\x17.hi.ai.LlmModelListResp\"\x05\x8a\xb5\x18\x01\x03\x12=\n" +
 	"\bListStts\x12\x16.google.protobuf.Empty\x1a\x12.hi.ai.ListSTTResp\"\x05\x8a\xb5\x18\x01\x03\x12>\n" +
 	"\aListTts\x12\x16.google.protobuf.Empty\x1a\x14.hi.ai.ModelListResp\"\x05\x8a\xb5\x18\x01\x03Bu\n" +
 	"\tcom.hi.aiB\n" +
@@ -350,15 +349,13 @@ var file_hi_ai_model_proto_depIdxs = []int32{
 	0, // 1: hi.ai.LlmModel.default_reasoning_level:type_name -> hi.ai.ReasoningLevel
 	1, // 2: hi.ai.LlmModelListResp.models:type_name -> hi.ai.LlmModel
 	5, // 3: hi.ai.Model.ListLlms:input_type -> google.protobuf.Empty
-	5, // 4: hi.ai.Model.ListEmbeddings:input_type -> google.protobuf.Empty
-	5, // 5: hi.ai.Model.ListStts:input_type -> google.protobuf.Empty
-	5, // 6: hi.ai.Model.ListTts:input_type -> google.protobuf.Empty
-	2, // 7: hi.ai.Model.ListLlms:output_type -> hi.ai.LlmModelListResp
-	3, // 8: hi.ai.Model.ListEmbeddings:output_type -> hi.ai.ModelListResp
-	4, // 9: hi.ai.Model.ListStts:output_type -> hi.ai.ListSTTResp
-	3, // 10: hi.ai.Model.ListTts:output_type -> hi.ai.ModelListResp
-	7, // [7:11] is the sub-list for method output_type
-	3, // [3:7] is the sub-list for method input_type
+	5, // 4: hi.ai.Model.ListStts:input_type -> google.protobuf.Empty
+	5, // 5: hi.ai.Model.ListTts:input_type -> google.protobuf.Empty
+	2, // 6: hi.ai.Model.ListLlms:output_type -> hi.ai.LlmModelListResp
+	4, // 7: hi.ai.Model.ListStts:output_type -> hi.ai.ListSTTResp
+	3, // 8: hi.ai.Model.ListTts:output_type -> hi.ai.ModelListResp
+	6, // [6:9] is the sub-list for method output_type
+	3, // [3:6] is the sub-list for method input_type
 	3, // [3:3] is the sub-list for extension type_name
 	3, // [3:3] is the sub-list for extension extendee
 	0, // [0:3] is the sub-list for field type_name

@@ -4,7 +4,6 @@ import grpc
 
 from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
 from hi.ai import plugin_pb2 as hi_dot_ai_dot_plugin__pb2
-from hi.ai import training_pb2 as hi_dot_ai_dot_training__pb2
 from hi import common_pb2 as hi_dot_common__pb2
 
 
@@ -13,7 +12,7 @@ class SourceStub(object):
     分法见 hi/club/source.proto 的说明:按资源类别,不按实体。
 
     hi.ai 的资源分两类:
-    1. **商户私产**(插件脚本、训练资料):落 hiai 私有桶,不公开读,取用经 Download 带归属校验;
+    1. **商户私产**(插件脚本):落 hiai 私有桶,不公开读,取用经 Download 带归属校验;
     2. **临时媒体**(聊天/AI 产出的图等):落共享 temp 桶,14 天自动过期、公开读,与 hiclub 同桶。
     桶/目录/命名是 handler 内部封装,对 hi-source 只用其原子 Put(不外泄 hi-source 的接口)。
     """
@@ -39,11 +38,6 @@ class SourceStub(object):
                 request_serializer=hi_dot_ai_dot_plugin__pb2.DownloadScriptReq.SerializeToString,
                 response_deserializer=hi_dot_ai_dot_plugin__pb2.DownloadScriptResp.FromString,
                 _registered_method=True)
-        self.UploadTrainingFile = channel.unary_unary(
-                '/hi.ai.Source/UploadTrainingFile',
-                request_serializer=hi_dot_ai_dot_training__pb2.UploadFileReq.SerializeToString,
-                response_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
-                _registered_method=True)
         self.UploadLogo = channel.unary_unary(
                 '/hi.ai.Source/UploadLogo',
                 request_serializer=hi_dot_common__pb2.UploadReq.SerializeToString,
@@ -53,11 +47,6 @@ class SourceStub(object):
                 '/hi.ai.Source/UploadSummary',
                 request_serializer=hi_dot_common__pb2.UploadReq.SerializeToString,
                 response_deserializer=hi_dot_common__pb2.UploadResp.FromString,
-                _registered_method=True)
-        self.DownloadTrainingFile = channel.unary_unary(
-                '/hi.ai.Source/DownloadTrainingFile',
-                request_serializer=hi_dot_ai_dot_training__pb2.DownloadFileReq.SerializeToString,
-                response_deserializer=hi_dot_ai_dot_training__pb2.DownloadFileResp.FromString,
                 _registered_method=True)
         self.UploadTemp = channel.unary_unary(
                 '/hi.ai.Source/UploadTemp',
@@ -76,7 +65,7 @@ class SourceServicer(object):
     分法见 hi/club/source.proto 的说明:按资源类别,不按实体。
 
     hi.ai 的资源分两类:
-    1. **商户私产**(插件脚本、训练资料):落 hiai 私有桶,不公开读,取用经 Download 带归属校验;
+    1. **商户私产**(插件脚本):落 hiai 私有桶,不公开读,取用经 Download 带归属校验;
     2. **临时媒体**(聊天/AI 产出的图等):落共享 temp 桶,14 天自动过期、公开读,与 hiclub 同桶。
     桶/目录/命名是 handler 内部封装,对 hi-source 只用其原子 Put(不外泄 hi-source 的接口)。
     """
@@ -100,12 +89,6 @@ class SourceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def UploadTrainingFile(self, request, context):
-        """Missing associated documentation comment in .proto file."""
-        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
-        context.set_details('Method not implemented!')
-        raise NotImplementedError('Method not implemented!')
-
     def UploadLogo(self, request, context):
         """── 插件的**展示资源** → hiai/pub/,**公开读** ────────────────────────────
         图标和简介图是网页上 <img src> 直接加载的,不公开读就是 403。它们**不是商户私产**,
@@ -118,12 +101,6 @@ class SourceServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def UploadSummary(self, request, context):
-        """Missing associated documentation comment in .proto file."""
-        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
-        context.set_details('Method not implemented!')
-        raise NotImplementedError('Method not implemented!')
-
-    def DownloadTrainingFile(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -168,11 +145,6 @@ def add_SourceServicer_to_server(servicer, server):
                     request_deserializer=hi_dot_ai_dot_plugin__pb2.DownloadScriptReq.FromString,
                     response_serializer=hi_dot_ai_dot_plugin__pb2.DownloadScriptResp.SerializeToString,
             ),
-            'UploadTrainingFile': grpc.unary_unary_rpc_method_handler(
-                    servicer.UploadTrainingFile,
-                    request_deserializer=hi_dot_ai_dot_training__pb2.UploadFileReq.FromString,
-                    response_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
-            ),
             'UploadLogo': grpc.unary_unary_rpc_method_handler(
                     servicer.UploadLogo,
                     request_deserializer=hi_dot_common__pb2.UploadReq.FromString,
@@ -182,11 +154,6 @@ def add_SourceServicer_to_server(servicer, server):
                     servicer.UploadSummary,
                     request_deserializer=hi_dot_common__pb2.UploadReq.FromString,
                     response_serializer=hi_dot_common__pb2.UploadResp.SerializeToString,
-            ),
-            'DownloadTrainingFile': grpc.unary_unary_rpc_method_handler(
-                    servicer.DownloadTrainingFile,
-                    request_deserializer=hi_dot_ai_dot_training__pb2.DownloadFileReq.FromString,
-                    response_serializer=hi_dot_ai_dot_training__pb2.DownloadFileResp.SerializeToString,
             ),
             'UploadTemp': grpc.unary_unary_rpc_method_handler(
                     servicer.UploadTemp,
@@ -211,7 +178,7 @@ class Source(object):
     分法见 hi/club/source.proto 的说明:按资源类别,不按实体。
 
     hi.ai 的资源分两类:
-    1. **商户私产**(插件脚本、训练资料):落 hiai 私有桶,不公开读,取用经 Download 带归属校验;
+    1. **商户私产**(插件脚本):落 hiai 私有桶,不公开读,取用经 Download 带归属校验;
     2. **临时媒体**(聊天/AI 产出的图等):落共享 temp 桶,14 天自动过期、公开读,与 hiclub 同桶。
     桶/目录/命名是 handler 内部封装,对 hi-source 只用其原子 Put(不外泄 hi-source 的接口)。
     """
@@ -298,33 +265,6 @@ class Source(object):
             _registered_method=True)
 
     @staticmethod
-    def UploadTrainingFile(request,
-            target,
-            options=(),
-            channel_credentials=None,
-            call_credentials=None,
-            insecure=False,
-            compression=None,
-            wait_for_ready=None,
-            timeout=None,
-            metadata=None):
-        return grpc.experimental.unary_unary(
-            request,
-            target,
-            '/hi.ai.Source/UploadTrainingFile',
-            hi_dot_ai_dot_training__pb2.UploadFileReq.SerializeToString,
-            google_dot_protobuf_dot_empty__pb2.Empty.FromString,
-            options,
-            channel_credentials,
-            insecure,
-            call_credentials,
-            compression,
-            wait_for_ready,
-            timeout,
-            metadata,
-            _registered_method=True)
-
-    @staticmethod
     def UploadLogo(request,
             target,
             options=(),
@@ -368,33 +308,6 @@ class Source(object):
             '/hi.ai.Source/UploadSummary',
             hi_dot_common__pb2.UploadReq.SerializeToString,
             hi_dot_common__pb2.UploadResp.FromString,
-            options,
-            channel_credentials,
-            insecure,
-            call_credentials,
-            compression,
-            wait_for_ready,
-            timeout,
-            metadata,
-            _registered_method=True)
-
-    @staticmethod
-    def DownloadTrainingFile(request,
-            target,
-            options=(),
-            channel_credentials=None,
-            call_credentials=None,
-            insecure=False,
-            compression=None,
-            wait_for_ready=None,
-            timeout=None,
-            metadata=None):
-        return grpc.experimental.unary_unary(
-            request,
-            target,
-            '/hi.ai.Source/DownloadTrainingFile',
-            hi_dot_ai_dot_training__pb2.DownloadFileReq.SerializeToString,
-            hi_dot_ai_dot_training__pb2.DownloadFileResp.FromString,
             options,
             channel_credentials,
             insecure,

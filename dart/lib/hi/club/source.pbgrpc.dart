@@ -15,10 +15,9 @@ import 'dart:core' as $core;
 
 import 'package:grpc/service_api.dart' as $grpc;
 import 'package:protobuf/protobuf.dart' as $pb;
-import 'package:protobuf/well_known_types/google/protobuf/empty.pb.dart' as $5;
+import 'package:protobuf/well_known_types/google/protobuf/empty.pb.dart' as $4;
 
 import '../ai/plugin.pb.dart' as $3;
-import '../ai/training.pb.dart' as $4;
 import '../common.pb.dart' as $0;
 import '../source/source.pb.dart' as $2;
 import 'source.pb.dart' as $1;
@@ -97,7 +96,7 @@ class SourceClient extends $grpc.Client {
   /// ⚠️ **只放公开桶**(temp/hiclub/hidid):hi-source 的 Download 带 minio 凭据、
   ///    能读私有桶,若在这里无条件转发,任意用户拿个 hiai/… 的脚本 url 就绕过了
   ///    DownloadScript 的 ORIGINAL 门禁。私有资源一律走 DownloadScript /
-  ///    DownloadTrainingFile,那里有归属校验。这不是"靠校验保安全",是划定方法边界:
+  ///    DownloadScript，那里有归属校验。这不是"靠校验保安全",是划定方法边界:
   ///    本方法只对"本就人人可匿名 GET"的对象开放,grpc 只是省掉设备端的 http 栈。
   $grpc.ResponseFuture<$1.DownloadResourceResp> download(
     $1.DownloadResourceReq request, {
@@ -108,7 +107,7 @@ class SourceClient extends $grpc.Client {
 
   /// DownloadStream 流式取**公开桶**媒体,带 offset/limit 支持 range/断点续传 ——
   /// 语音、视频这类边下边播、可拖动的场景用它,别用 Download 把整包读进内存。
-  /// 桶边界与 Download 一致(只放 temp/hiclub/hidid 公开桶),私有资源仍走 DownloadScript / DownloadTrainingFile。
+  /// 桶边界与 Download 一致(只放 temp/hiclub/hidid 公开桶),私有资源仍走 DownloadScript。
   /// 透传 hi-source 的 File.DownloadStream。
   $grpc.ResponseStream<$2.DownloadStreamResp> downloadStream(
     $2.DownloadStreamReq request, {
@@ -190,20 +189,6 @@ class SourceClient extends $grpc.Client {
     return $createUnaryCall(_$downloadScript, request, options: options);
   }
 
-  $grpc.ResponseFuture<$5.Empty> uploadTrainingFile(
-    $4.UploadFileReq request, {
-    $grpc.CallOptions? options,
-  }) {
-    return $createUnaryCall(_$uploadTrainingFile, request, options: options);
-  }
-
-  $grpc.ResponseFuture<$4.DownloadFileResp> downloadTrainingFile(
-    $4.DownloadFileReq request, {
-    $grpc.CallOptions? options,
-  }) {
-    return $createUnaryCall(_$downloadTrainingFile, request, options: options);
-  }
-
   /// ── 插件的**展示资源** → hiai/pub/,**公开读**(透传 hi.ai.Source 的同名方法)──
   /// 图标/简介图是网页 <img src> 直接加载的,不公开读就是 403;它们**不是商户私产**。
   /// 曾与脚本 zip 混在 hiai/plugin/ 一个前缀,而那个桶不能整个开公开(开了白送源码),故单开 pub/。
@@ -230,7 +215,7 @@ class SourceClient extends $grpc.Client {
   ///
   /// ⚠️ 不做归属校验,和上传对称 —— url 是 32 位随机名,知道 url 本身就是凭据。
   ///    这也意味着**它删得掉任何你知道 url 的对象**,别把 url 泄漏出去。
-  $grpc.ResponseFuture<$5.Empty> delete(
+  $grpc.ResponseFuture<$4.Empty> delete(
     $0.DeleteResourceReq request, {
     $grpc.CallOptions? options,
   }) {
@@ -305,16 +290,6 @@ class SourceClient extends $grpc.Client {
           '/hi.club.Source/DownloadScript',
           ($3.DownloadScriptReq value) => value.writeToBuffer(),
           $3.DownloadScriptResp.fromBuffer);
-  static final _$uploadTrainingFile =
-      $grpc.ClientMethod<$4.UploadFileReq, $5.Empty>(
-          '/hi.club.Source/UploadTrainingFile',
-          ($4.UploadFileReq value) => value.writeToBuffer(),
-          $5.Empty.fromBuffer);
-  static final _$downloadTrainingFile =
-      $grpc.ClientMethod<$4.DownloadFileReq, $4.DownloadFileResp>(
-          '/hi.club.Source/DownloadTrainingFile',
-          ($4.DownloadFileReq value) => value.writeToBuffer(),
-          $4.DownloadFileResp.fromBuffer);
   static final _$uploadLogo = $grpc.ClientMethod<$0.UploadReq, $0.UploadResp>(
       '/hi.club.Source/UploadLogo',
       ($0.UploadReq value) => value.writeToBuffer(),
@@ -324,10 +299,10 @@ class SourceClient extends $grpc.Client {
           '/hi.club.Source/UploadSummary',
           ($0.UploadReq value) => value.writeToBuffer(),
           $0.UploadResp.fromBuffer);
-  static final _$delete = $grpc.ClientMethod<$0.DeleteResourceReq, $5.Empty>(
+  static final _$delete = $grpc.ClientMethod<$0.DeleteResourceReq, $4.Empty>(
       '/hi.club.Source/Delete',
       ($0.DeleteResourceReq value) => value.writeToBuffer(),
-      $5.Empty.fromBuffer);
+      $4.Empty.fromBuffer);
 }
 
 @$pb.GrpcServiceName('hi.club.Source')
@@ -437,20 +412,6 @@ abstract class SourceServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $3.DownloadScriptReq.fromBuffer(value),
         ($3.DownloadScriptResp value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$4.UploadFileReq, $5.Empty>(
-        'UploadTrainingFile',
-        uploadTrainingFile_Pre,
-        false,
-        false,
-        ($core.List<$core.int> value) => $4.UploadFileReq.fromBuffer(value),
-        ($5.Empty value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$4.DownloadFileReq, $4.DownloadFileResp>(
-        'DownloadTrainingFile',
-        downloadTrainingFile_Pre,
-        false,
-        false,
-        ($core.List<$core.int> value) => $4.DownloadFileReq.fromBuffer(value),
-        ($4.DownloadFileResp value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.UploadReq, $0.UploadResp>(
         'UploadLogo',
         uploadLogo_Pre,
@@ -465,13 +426,13 @@ abstract class SourceServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.UploadReq.fromBuffer(value),
         ($0.UploadResp value) => value.writeToBuffer()));
-    $addMethod($grpc.ServiceMethod<$0.DeleteResourceReq, $5.Empty>(
+    $addMethod($grpc.ServiceMethod<$0.DeleteResourceReq, $4.Empty>(
         'Delete',
         delete_Pre,
         false,
         false,
         ($core.List<$core.int> value) => $0.DeleteResourceReq.fromBuffer(value),
-        ($5.Empty value) => value.writeToBuffer()));
+        ($4.Empty value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.UploadResp> uploadProductImage_Pre(
@@ -579,23 +540,6 @@ abstract class SourceServiceBase extends $grpc.Service {
   $async.Future<$3.DownloadScriptResp> downloadScript(
       $grpc.ServiceCall call, $3.DownloadScriptReq request);
 
-  $async.Future<$5.Empty> uploadTrainingFile_Pre(
-      $grpc.ServiceCall $call, $async.Future<$4.UploadFileReq> $request) async {
-    return uploadTrainingFile($call, await $request);
-  }
-
-  $async.Future<$5.Empty> uploadTrainingFile(
-      $grpc.ServiceCall call, $4.UploadFileReq request);
-
-  $async.Future<$4.DownloadFileResp> downloadTrainingFile_Pre(
-      $grpc.ServiceCall $call,
-      $async.Future<$4.DownloadFileReq> $request) async {
-    return downloadTrainingFile($call, await $request);
-  }
-
-  $async.Future<$4.DownloadFileResp> downloadTrainingFile(
-      $grpc.ServiceCall call, $4.DownloadFileReq request);
-
   $async.Future<$0.UploadResp> uploadLogo_Pre(
       $grpc.ServiceCall $call, $async.Future<$0.UploadReq> $request) async {
     return uploadLogo($call, await $request);
@@ -612,11 +556,11 @@ abstract class SourceServiceBase extends $grpc.Service {
   $async.Future<$0.UploadResp> uploadSummary(
       $grpc.ServiceCall call, $0.UploadReq request);
 
-  $async.Future<$5.Empty> delete_Pre($grpc.ServiceCall $call,
+  $async.Future<$4.Empty> delete_Pre($grpc.ServiceCall $call,
       $async.Future<$0.DeleteResourceReq> $request) async {
     return delete($call, await $request);
   }
 
-  $async.Future<$5.Empty> delete(
+  $async.Future<$4.Empty> delete(
       $grpc.ServiceCall call, $0.DeleteResourceReq request);
 }

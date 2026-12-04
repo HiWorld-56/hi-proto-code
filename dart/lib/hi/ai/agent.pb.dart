@@ -93,15 +93,11 @@ class ModelSet extends $pb.GeneratedMessage {
     $core.String? llm,
     $core.String? stt,
     $core.String? tts,
-    $core.String? embedding,
-    $core.String? memModel,
   }) {
     final result = create();
     if (llm != null) result.llm = llm;
     if (stt != null) result.stt = stt;
     if (tts != null) result.tts = tts;
-    if (embedding != null) result.embedding = embedding;
-    if (memModel != null) result.memModel = memModel;
     return result;
   }
 
@@ -121,8 +117,6 @@ class ModelSet extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'llm')
     ..aOS(2, _omitFieldNames ? '' : 'stt')
     ..aOS(3, _omitFieldNames ? '' : 'tts')
-    ..aOS(4, _omitFieldNames ? '' : 'embedding')
-    ..aOS(5, _omitFieldNames ? '' : 'memModel')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -169,37 +163,17 @@ class ModelSet extends $pb.GeneratedMessage {
   $core.bool hasTts() => $_has(2);
   @$pb.TagNumber(3)
   void clearTts() => $_clearField(3);
-
-  @$pb.TagNumber(4)
-  $core.String get embedding => $_getSZ(3);
-  @$pb.TagNumber(4)
-  set embedding($core.String value) => $_setString(3, value);
-  @$pb.TagNumber(4)
-  $core.bool hasEmbedding() => $_has(3);
-  @$pb.TagNumber(4)
-  void clearEmbedding() => $_clearField(4);
-
-  @$pb.TagNumber(5)
-  $core.String get memModel => $_getSZ(4);
-  @$pb.TagNumber(5)
-  set memModel($core.String value) => $_setString(4, value);
-  @$pb.TagNumber(5)
-  $core.bool hasMemModel() => $_has(4);
-  @$pb.TagNumber(5)
-  void clearMemModel() => $_clearField(5);
 }
 
 /// 智能体配置。
 ///
 /// ⚠️ **插件没有总开关**:有 plugin 权限 = 插件模块就是开的;是否生效由每个脚本自己的 enabled 决定
-///    (原 use_plugin 已删)。故这里只剩 use_mem 一个总开关 —— 记忆模块待重构,重构前暂留。
 class AgentConfig extends $pb.GeneratedMessage {
   factory AgentConfig({
     Prompt? prompt,
     $core.double? freedom,
     ModelSet? model,
     $core.int? qaNum,
-    $core.bool? useMem,
     $3.ReasoningLevel? reasoningLevel,
   }) {
     final result = create();
@@ -207,7 +181,6 @@ class AgentConfig extends $pb.GeneratedMessage {
     if (freedom != null) result.freedom = freedom;
     if (model != null) result.model = model;
     if (qaNum != null) result.qaNum = qaNum;
-    if (useMem != null) result.useMem = useMem;
     if (reasoningLevel != null) result.reasoningLevel = reasoningLevel;
     return result;
   }
@@ -230,7 +203,6 @@ class AgentConfig extends $pb.GeneratedMessage {
     ..aOM<ModelSet>(3, _omitFieldNames ? '' : 'model',
         subBuilder: ModelSet.create)
     ..aI(4, _omitFieldNames ? '' : 'qaNum')
-    ..aOB(5, _omitFieldNames ? '' : 'useMem')
     ..aE<$3.ReasoningLevel>(6, _omitFieldNames ? '' : 'reasoningLevel',
         enumValues: $3.ReasoningLevel.values)
     ..hasRequiredFields = false;
@@ -294,23 +266,13 @@ class AgentConfig extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearQaNum() => $_clearField(4);
 
-  @$pb.TagNumber(5)
-  $core.bool get useMem => $_getBF(4);
-  @$pb.TagNumber(5)
-  set useMem($core.bool value) => $_setBool(4, value);
-  @$pb.TagNumber(5)
-  $core.bool hasUseMem() => $_has(4);
-  @$pb.TagNumber(5)
-  void clearUseMem() => $_clearField(5);
-
-  /// 启用需 mem 权限(use-side 判);记忆开关的唯一写入口就是 Agent.Edit(原 SetSwitches 已移除)。
   /// 不传=不改；NONE 表示明确关闭。模型允许哪些等级由 Model.ListLlms 返回，不能用 UNSPECIFIED 代替未传。
   @$pb.TagNumber(6)
-  $3.ReasoningLevel get reasoningLevel => $_getN(5);
+  $3.ReasoningLevel get reasoningLevel => $_getN(4);
   @$pb.TagNumber(6)
   set reasoningLevel($3.ReasoningLevel value) => $_setField(6, value);
   @$pb.TagNumber(6)
-  $core.bool hasReasoningLevel() => $_has(5);
+  $core.bool hasReasoningLevel() => $_has(4);
   @$pb.TagNumber(6)
   void clearReasoningLevel() => $_clearField(6);
 }
@@ -320,12 +282,10 @@ class TokenUsage extends $pb.GeneratedMessage {
   factory TokenUsage({
     $core.int? output,
     $core.int? input,
-    $core.int? mem,
   }) {
     final result = create();
     if (output != null) result.output = output;
     if (input != null) result.input = input;
-    if (mem != null) result.mem = mem;
     return result;
   }
 
@@ -344,7 +304,6 @@ class TokenUsage extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aI(1, _omitFieldNames ? '' : 'output')
     ..aI(2, _omitFieldNames ? '' : 'input')
-    ..aI(3, _omitFieldNames ? '' : 'mem')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -382,15 +341,6 @@ class TokenUsage extends $pb.GeneratedMessage {
   $core.bool hasInput() => $_has(1);
   @$pb.TagNumber(2)
   void clearInput() => $_clearField(2);
-
-  @$pb.TagNumber(3)
-  $core.int get mem => $_getIZ(2);
-  @$pb.TagNumber(3)
-  set mem($core.int value) => $_setSignedInt32(2, value);
-  @$pb.TagNumber(3)
-  $core.bool hasMem() => $_has(2);
-  @$pb.TagNumber(3)
-  void clearMem() => $_clearField(3);
 }
 
 /// 机器人本身的信息。
