@@ -2898,6 +2898,9 @@ impl serde::Serialize for ChatReq {
         if self.echo_tool_calls.is_some() {
             len += 1;
         }
+        if self.echo_memory.is_some() {
+            len += 1;
+        }
         if self.echo_context.is_some() {
             len += 1;
         }
@@ -2935,6 +2938,9 @@ impl serde::Serialize for ChatReq {
         if let Some(v) = self.echo_tool_calls.as_ref() {
             struct_ser.serialize_field("echoToolCalls", v)?;
         }
+        if let Some(v) = self.echo_memory.as_ref() {
+            struct_ser.serialize_field("echoMemory", v)?;
+        }
         if let Some(v) = self.echo_context.as_ref() {
             struct_ser.serialize_field("echoContext", v)?;
         }
@@ -2965,6 +2971,8 @@ impl<'de> serde::Deserialize<'de> for ChatReq {
             "style",
             "echo_tool_calls",
             "echoToolCalls",
+            "echo_memory",
+            "echoMemory",
             "echo_context",
             "echoContext",
             "asker",
@@ -2982,6 +2990,7 @@ impl<'de> serde::Deserialize<'de> for ChatReq {
             State,
             Style,
             EchoToolCalls,
+            EchoMemory,
             EchoContext,
             Asker,
             Uuid,
@@ -3015,6 +3024,7 @@ impl<'de> serde::Deserialize<'de> for ChatReq {
                             "state" => Ok(GeneratedField::State),
                             "style" => Ok(GeneratedField::Style),
                             "echoToolCalls" | "echo_tool_calls" => Ok(GeneratedField::EchoToolCalls),
+                            "echoMemory" | "echo_memory" => Ok(GeneratedField::EchoMemory),
                             "echoContext" | "echo_context" => Ok(GeneratedField::EchoContext),
                             "asker" => Ok(GeneratedField::Asker),
                             "uuid" => Ok(GeneratedField::Uuid),
@@ -3046,6 +3056,7 @@ impl<'de> serde::Deserialize<'de> for ChatReq {
                 let mut state__ = None;
                 let mut style__ = None;
                 let mut echo_tool_calls__ = None;
+                let mut echo_memory__ = None;
                 let mut echo_context__ = None;
                 let mut asker__ = None;
                 let mut uuid__ = None;
@@ -3105,6 +3116,12 @@ impl<'de> serde::Deserialize<'de> for ChatReq {
                             }
                             echo_tool_calls__ = map_.next_value()?;
                         }
+                        GeneratedField::EchoMemory => {
+                            if echo_memory__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("echoMemory"));
+                            }
+                            echo_memory__ = map_.next_value()?;
+                        }
                         GeneratedField::EchoContext => {
                             if echo_context__.is_some() {
                                 return Err(serde::de::Error::duplicate_field("echoContext"));
@@ -3135,6 +3152,7 @@ impl<'de> serde::Deserialize<'de> for ChatReq {
                     state: state__,
                     style: style__,
                     echo_tool_calls: echo_tool_calls__,
+                    echo_memory: echo_memory__,
                     echo_context: echo_context__,
                     asker: asker__,
                     uuid: uuid__,
@@ -25092,6 +25110,7 @@ impl serde::Serialize for PermissionType {
             Self::PermissionUnspecified => "PERMISSION_UNSPECIFIED",
             Self::PermissionNormal => "PERMISSION_NORMAL",
             Self::PermissionAdvanced => "PERMISSION_ADVANCED",
+            Self::PermissionMem => "PERMISSION_MEM",
             Self::PermissionPlugin => "PERMISSION_PLUGIN",
         };
         serializer.serialize_str(variant)
@@ -25107,6 +25126,7 @@ impl<'de> serde::Deserialize<'de> for PermissionType {
             "PERMISSION_UNSPECIFIED",
             "PERMISSION_NORMAL",
             "PERMISSION_ADVANCED",
+            "PERMISSION_MEM",
             "PERMISSION_PLUGIN",
         ];
 
@@ -25151,6 +25171,7 @@ impl<'de> serde::Deserialize<'de> for PermissionType {
                     "PERMISSION_UNSPECIFIED" => Ok(PermissionType::PermissionUnspecified),
                     "PERMISSION_NORMAL" => Ok(PermissionType::PermissionNormal),
                     "PERMISSION_ADVANCED" => Ok(PermissionType::PermissionAdvanced),
+                    "PERMISSION_MEM" => Ok(PermissionType::PermissionMem),
                     "PERMISSION_PLUGIN" => Ok(PermissionType::PermissionPlugin),
                     _ => Err(serde::de::Error::unknown_variant(value, FIELDS)),
                 }

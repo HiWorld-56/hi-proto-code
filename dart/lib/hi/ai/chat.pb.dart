@@ -257,7 +257,7 @@ class NewSessionResp extends $pb.GeneratedMessage {
 ///   · 不满足 → **NotFound**「会话不存在」(不替人确认别人的会话存在)。
 ///
 /// ⚠️ `caller` / `master` 是**商户替用户说的话**,hi-ai 信商户、不信用户 —— 所以 hi.club 的同名入参
-///    **故意没有**此字段(club 用自己的 Req 类型,由服务端按登录主体与 masterOf 现填)。
+///    **故意没有**这两个字段(club 用自己的 Req 类型,由服务端按登录主体与 masterOf 现填)。
 /// 清空时 caller 不传表示商户操作：机器人格式 cid 只校验该机器人属于本商户。
 /// 商户负责自己的用户/群权限；传 caller 仍按上述本人/主人判据，普通 cid 仍校验归属。
 /// 此授权仅用于清空，不放宽读取、追加、生成或续跑。
@@ -662,12 +662,14 @@ class ChatReq extends $pb.GeneratedMessage {
     $core.String? state,
     $core.String? style,
     $core.bool? echoToolCalls,
+    $core.bool? echoMemory,
     $core.bool? echoContext,
     $core.String? asker,
     $core.String? master,
     $core.String? caller,
     $core.Iterable<Attachment>? attachments,
     $core.bool? allowPlugins,
+    $core.bool? allowMem,
   }) {
     final result = create();
     if (agent != null) result.agent = agent;
@@ -679,12 +681,14 @@ class ChatReq extends $pb.GeneratedMessage {
     if (state != null) result.state = state;
     if (style != null) result.style = style;
     if (echoToolCalls != null) result.echoToolCalls = echoToolCalls;
+    if (echoMemory != null) result.echoMemory = echoMemory;
     if (echoContext != null) result.echoContext = echoContext;
     if (asker != null) result.asker = asker;
     if (master != null) result.master = master;
     if (caller != null) result.caller = caller;
     if (attachments != null) result.attachments.addAll(attachments);
     if (allowPlugins != null) result.allowPlugins = allowPlugins;
+    if (allowMem != null) result.allowMem = allowMem;
     return result;
   }
 
@@ -712,6 +716,7 @@ class ChatReq extends $pb.GeneratedMessage {
     ..aOS(7, _omitFieldNames ? '' : 'state')
     ..aOS(8, _omitFieldNames ? '' : 'style')
     ..aOB(9, _omitFieldNames ? '' : 'echoToolCalls')
+    ..aOB(10, _omitFieldNames ? '' : 'echoMemory')
     ..aOB(11, _omitFieldNames ? '' : 'echoContext')
     ..aOS(12, _omitFieldNames ? '' : 'asker')
     ..aOS(13, _omitFieldNames ? '' : 'master')
@@ -719,6 +724,7 @@ class ChatReq extends $pb.GeneratedMessage {
     ..pPM<Attachment>(15, _omitFieldNames ? '' : 'attachments',
         subBuilder: Attachment.create)
     ..aOB(16, _omitFieldNames ? '' : 'allowPlugins')
+    ..aOB(17, _omitFieldNames ? '' : 'allowMem')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -825,15 +831,24 @@ class ChatReq extends $pb.GeneratedMessage {
   @$pb.TagNumber(9)
   void clearEchoToolCalls() => $_clearField(9);
 
+  @$pb.TagNumber(10)
+  $core.bool get echoMemory => $_getBF(9);
+  @$pb.TagNumber(10)
+  set echoMemory($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasEchoMemory() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearEchoMemory() => $_clearField(10);
+
   /// 发 type="echoContext" 帧:**这次真正喂给模型的那份上下文**(系统提示词,已含【插件】段 +
   /// 按 qa_num 截出的历史;**不含本轮提问**),即 GetCompleteMessage 产物里本轮提问之前的那部分。调不准的时候要看的就是它 ——
   /// 光看历史列表看不出实际截了几轮、系统提示词长什么样、记忆片段拼没拼进去。
   @$pb.TagNumber(11)
-  $core.bool get echoContext => $_getBF(9);
+  $core.bool get echoContext => $_getBF(10);
   @$pb.TagNumber(11)
-  set echoContext($core.bool value) => $_setBool(9, value);
+  set echoContext($core.bool value) => $_setBool(10, value);
   @$pb.TagNumber(11)
-  $core.bool hasEchoContext() => $_has(9);
+  $core.bool hasEchoContext() => $_has(10);
   @$pb.TagNumber(11)
   void clearEchoContext() => $_clearField(11);
 
@@ -843,11 +858,11 @@ class ChatReq extends $pb.GeneratedMessage {
   ///
   /// 🔴 它是**消息事实,不是权限凭据**。判权限用下面的 `master` 比对,别单独拿它当依据。
   @$pb.TagNumber(12)
-  $core.String get asker => $_getSZ(10);
+  $core.String get asker => $_getSZ(11);
   @$pb.TagNumber(12)
-  set asker($core.String value) => $_setString(10, value);
+  set asker($core.String value) => $_setString(11, value);
   @$pb.TagNumber(12)
-  $core.bool hasAsker() => $_has(10);
+  $core.bool hasAsker() => $_has(11);
   @$pb.TagNumber(12)
   void clearAsker() => $_clearField(12);
 
@@ -861,11 +876,11 @@ class ChatReq extends $pb.GeneratedMessage {
   ///  null != null 不成立,但**仍然必须先判 master 有值**,别只写相等。)
   /// **动钱一律打给 `master`,不打给 `asker`**(NATIVE 内置插件的 withdraw 就是这么写的)。
   @$pb.TagNumber(13)
-  $core.String get master => $_getSZ(11);
+  $core.String get master => $_getSZ(12);
   @$pb.TagNumber(13)
-  set master($core.String value) => $_setString(11, value);
+  set master($core.String value) => $_setString(12, value);
   @$pb.TagNumber(13)
-  $core.bool hasMaster() => $_has(11);
+  $core.bool hasMaster() => $_has(12);
   @$pb.TagNumber(13)
   void clearMaster() => $_clearField(13);
 
@@ -875,33 +890,42 @@ class ChatReq extends $pb.GeneratedMessage {
   /// 判据见上面 Get/Clear/AppendContext 那段:机器人格式的 cid 只认机器人本人与它的主人(`master`),
   /// 且 cid 里的机器人必须就是 `agent`;其它 cid 第一个用它的人就是主人。不满足 → NotFound。
   @$pb.TagNumber(14)
-  $core.String get caller => $_getSZ(12);
+  $core.String get caller => $_getSZ(13);
   @$pb.TagNumber(14)
-  set caller($core.String value) => $_setString(12, value);
+  set caller($core.String value) => $_setString(13, value);
   @$pb.TagNumber(14)
-  $core.bool hasCaller() => $_has(12);
+  $core.bool hasCaller() => $_has(13);
   @$pb.TagNumber(14)
   void clearCaller() => $_clearField(14);
 
   /// 用户这句话里的附件(问题侧),hi.ai 拼成「【附件】」附在 Q 后面、随问答存进上下文(见 `Attachment`)。
   /// 由调用方整理:club 从那条消息的内容段整理好填这里(hiclub 的前端不直接填)。不给 = 没有附件。
   @$pb.TagNumber(15)
-  $pb.PbList<Attachment> get attachments => $_getList(13);
+  $pb.PbList<Attachment> get attachments => $_getList(14);
 
   /// ── 这一轮能用哪些能力(**调用方定**;hi.ai 没有权限概念,照做不判)──────────────
   ///
   /// 权限是商户自己的规则(多个商户各管各的),hi.ai 只是机器人容器。club 按它自己存的机器人权限,
-  /// **每一条 ChatReq 都显式填**此字段(见 hi/club/permission.proto)。
+  /// **每一条 ChatReq 都显式填**这两个字段(见 hi/club/permission.proto)。
   /// **不传 = 允许**:商户直接调 hi.ai 时,机器人就是它自己的,用不用由它自己决定。
   /// 只管这一轮;续跑(Resume)沿用发起那一轮的结论。
   @$pb.TagNumber(16)
-  $core.bool get allowPlugins => $_getBF(14);
+  $core.bool get allowPlugins => $_getBF(15);
   @$pb.TagNumber(16)
-  set allowPlugins($core.bool value) => $_setBool(14, value);
+  set allowPlugins($core.bool value) => $_setBool(15, value);
   @$pb.TagNumber(16)
-  $core.bool hasAllowPlugins() => $_has(14);
+  $core.bool hasAllowPlugins() => $_has(15);
   @$pb.TagNumber(16)
   void clearAllowPlugins() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.bool get allowMem => $_getBF(16);
+  @$pb.TagNumber(17)
+  set allowMem($core.bool value) => $_setBool(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasAllowMem() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearAllowMem() => $_clearField(17);
 }
 
 class ToolCallResult extends $pb.GeneratedMessage {
@@ -1450,6 +1474,7 @@ class ChatResp extends $pb.GeneratedMessage {
 ///   event         —— 进度提示("正在执行插件..."),给人看的,别拿它做流程判断
 ///   toolCalls     —— **指令**:轮到客户端执行工具了。见下,不可关
 ///   echoToolCalls —— 回显:模型调了哪个函数、传了什么参数、工具返回什么(由 echo_tool_calls 打开)
+///   echoMemory    —— 回显:本轮命中的记忆片段(由 echo_memory 打开)
 ///   echoContext   —— 回显:这次真正喂给模型的上下文(系统提示词含【插件】段 + 截出的历史,不含本轮提问;由 echo_context 打开)
 ///
 /// ⚠️ **`msg` 里是完整答复,不是 token 分片。** 服务端跑完整个循环、Finish 之后

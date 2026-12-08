@@ -22,6 +22,7 @@ const PermissionType$json = {
     {'1': 'PERMISSION_UNSPECIFIED', '2': 0},
     {'1': 'PERMISSION_NORMAL', '2': 1},
     {'1': 'PERMISSION_ADVANCED', '2': 2},
+    {'1': 'PERMISSION_MEM', '2': 3},
     {'1': 'PERMISSION_PLUGIN', '2': 4},
   ],
 };
@@ -29,8 +30,8 @@ const PermissionType$json = {
 /// Descriptor for `PermissionType`. Decode as a `google.protobuf.EnumDescriptorProto`.
 final $typed_data.Uint8List permissionTypeDescriptor = $convert.base64Decode(
     'Cg5QZXJtaXNzaW9uVHlwZRIaChZQRVJNSVNTSU9OX1VOU1BFQ0lGSUVEEAASFQoRUEVSTUlTU0'
-    'lPTl9OT1JNQUwQARIXChNQRVJNSVNTSU9OX0FEVkFOQ0VEEAISFQoRUEVSTUlTU0lPTl9QTFVH'
-    'SU4QBA==');
+    'lPTl9OT1JNQUwQARIXChNQRVJNSVNTSU9OX0FEVkFOQ0VEEAISEgoOUEVSTUlTU0lPTl9NRU0Q'
+    'AxIVChFQRVJNSVNTSU9OX1BMVUdJThAE');
 
 @$core.Deprecated('Use permissionInfoDescriptor instead')
 const PermissionInfo$json = {

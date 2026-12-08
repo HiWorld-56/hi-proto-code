@@ -24,6 +24,8 @@ class PermissionType extends $pb.ProtobufEnum {
       PermissionType._(1, _omitEnumNames ? '' : 'PERMISSION_NORMAL');
   static const PermissionType PERMISSION_ADVANCED =
       PermissionType._(2, _omitEnumNames ? '' : 'PERMISSION_ADVANCED');
+  static const PermissionType PERMISSION_MEM =
+      PermissionType._(3, _omitEnumNames ? '' : 'PERMISSION_MEM');
   static const PermissionType PERMISSION_PLUGIN =
       PermissionType._(4, _omitEnumNames ? '' : 'PERMISSION_PLUGIN');
 
@@ -31,6 +33,7 @@ class PermissionType extends $pb.ProtobufEnum {
     PERMISSION_UNSPECIFIED,
     PERMISSION_NORMAL,
     PERMISSION_ADVANCED,
+    PERMISSION_MEM,
     PERMISSION_PLUGIN,
   ];
 

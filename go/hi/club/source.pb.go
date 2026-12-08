@@ -337,7 +337,7 @@ var File_hi_club_source_proto protoreflect.FileDescriptor
 
 const file_hi_club_source_proto_rawDesc = "" +
 	"\n" +
-	"\x14hi/club/source.proto\x12\ahi.club\x1a\x1bgoogle/protobuf/empty.proto\x1a\x12hi/ai/plugin.proto\x1a\x1bbuf/validate/validate.proto\x1a\x0fhi/common.proto\x1a\x16hi/source/source.proto\x1a\x10hi/options.proto\"?\n" +
+	"\x14hi/club/source.proto\x12\ahi.club\x1a\x1bgoogle/protobuf/empty.proto\x1a\x12hi/ai/plugin.proto\x1a\x14hi/ai/training.proto\x1a\x1bbuf/validate/validate.proto\x1a\x0fhi/common.proto\x1a\x16hi/source/source.proto\x1a\x10hi/options.proto\"?\n" +
 	"\rProbeVideoReq\x12&\n" +
 	"\x03url\x18\x01 \x01(\tB\x0f\xbaH\f\xc8\x01\x01r\a2\x05^\\S+$H\x00R\x03url\x88\x01\x01B\x06\n" +
 	"\x04_url\"\xf6\x01\n" +
@@ -367,7 +367,7 @@ const file_hi_club_source_proto_rawDesc = "" +
 	"\x14DownloadResourceResp\x12#\n" +
 	"\acontent\x18\x01 \x01(\fB\x04\x90\xb5\x18\x01H\x00R\acontent\x88\x01\x01:\x04\x98\xb5\x18\x01B\n" +
 	"\n" +
-	"\b_content2\xd9\b\n" +
+	"\b_content2\xf4\t\n" +
 	"\x06Source\x12:\n" +
 	"\x12UploadProductImage\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x02\x124\n" +
 	"\fUploadAvatar\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x02\x129\n" +
@@ -384,7 +384,9 @@ const file_hi_club_source_proto_rawDesc = "" +
 	"\tUploadLog\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x02\x124\n" +
 	"\fUploadScript\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x02\x12B\n" +
 	"\x12UploadScriptStream\x12\x13.hi.UploadStreamReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x02(\x01\x12L\n" +
-	"\x0eDownloadScript\x12\x18.hi.ai.DownloadScriptReq\x1a\x19.hi.ai.DownloadScriptResp\"\x05\x8a\xb5\x18\x01\x02\x122\n" +
+	"\x0eDownloadScript\x12\x18.hi.ai.DownloadScriptReq\x1a\x19.hi.ai.DownloadScriptResp\"\x05\x8a\xb5\x18\x01\x02\x12I\n" +
+	"\x12UploadTrainingFile\x12\x14.hi.ai.UploadFileReq\x1a\x16.google.protobuf.Empty\"\x05\x8a\xb5\x18\x01\x02\x12N\n" +
+	"\x14DownloadTrainingFile\x12\x16.hi.ai.DownloadFileReq\x1a\x17.hi.ai.DownloadFileResp\"\x05\x8a\xb5\x18\x01\x02\x122\n" +
 	"\n" +
 	"UploadLogo\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x02\x125\n" +
 	"\rUploadSummary\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x02\x12>\n" +
@@ -415,11 +417,14 @@ var file_hi_club_source_proto_goTypes = []any{
 	(*source.DownloadStreamReq)(nil),  // 7: hi.source.DownloadStreamReq
 	(*hi.UploadStreamReq)(nil),        // 8: hi.UploadStreamReq
 	(*ai.DownloadScriptReq)(nil),      // 9: hi.ai.DownloadScriptReq
-	(*hi.DeleteResourceReq)(nil),      // 10: hi.DeleteResourceReq
-	(*hi.UploadResp)(nil),             // 11: hi.UploadResp
-	(*source.DownloadStreamResp)(nil), // 12: hi.source.DownloadStreamResp
-	(*ai.DownloadScriptResp)(nil),     // 13: hi.ai.DownloadScriptResp
-	(*emptypb.Empty)(nil),             // 14: google.protobuf.Empty
+	(*ai.UploadFileReq)(nil),          // 10: hi.ai.UploadFileReq
+	(*ai.DownloadFileReq)(nil),        // 11: hi.ai.DownloadFileReq
+	(*hi.DeleteResourceReq)(nil),      // 12: hi.DeleteResourceReq
+	(*hi.UploadResp)(nil),             // 13: hi.UploadResp
+	(*source.DownloadStreamResp)(nil), // 14: hi.source.DownloadStreamResp
+	(*ai.DownloadScriptResp)(nil),     // 15: hi.ai.DownloadScriptResp
+	(*emptypb.Empty)(nil),             // 16: google.protobuf.Empty
+	(*ai.DownloadFileResp)(nil),       // 17: hi.ai.DownloadFileResp
 }
 var file_hi_club_source_proto_depIdxs = []int32{
 	6,  // 0: hi.club.Source.UploadProductImage:input_type -> hi.UploadReq
@@ -436,28 +441,32 @@ var file_hi_club_source_proto_depIdxs = []int32{
 	6,  // 11: hi.club.Source.UploadScript:input_type -> hi.UploadReq
 	8,  // 12: hi.club.Source.UploadScriptStream:input_type -> hi.UploadStreamReq
 	9,  // 13: hi.club.Source.DownloadScript:input_type -> hi.ai.DownloadScriptReq
-	6,  // 14: hi.club.Source.UploadLogo:input_type -> hi.UploadReq
-	6,  // 15: hi.club.Source.UploadSummary:input_type -> hi.UploadReq
-	10, // 16: hi.club.Source.Delete:input_type -> hi.DeleteResourceReq
-	11, // 17: hi.club.Source.UploadProductImage:output_type -> hi.UploadResp
-	11, // 18: hi.club.Source.UploadAvatar:output_type -> hi.UploadResp
-	11, // 19: hi.club.Source.UploadGroupAvatar:output_type -> hi.UploadResp
-	11, // 20: hi.club.Source.UploadGroupBackground:output_type -> hi.UploadResp
-	5,  // 21: hi.club.Source.Download:output_type -> hi.club.DownloadResourceResp
-	12, // 22: hi.club.Source.DownloadStream:output_type -> hi.source.DownloadStreamResp
-	1,  // 23: hi.club.Source.ProbeVideo:output_type -> hi.club.ProbeVideoResp
-	3,  // 24: hi.club.Source.TranscodeForRobot:output_type -> hi.club.TranscodeForRobotResp
-	11, // 25: hi.club.Source.UploadTemp:output_type -> hi.UploadResp
-	11, // 26: hi.club.Source.UploadTempStream:output_type -> hi.UploadResp
-	11, // 27: hi.club.Source.UploadLog:output_type -> hi.UploadResp
-	11, // 28: hi.club.Source.UploadScript:output_type -> hi.UploadResp
-	11, // 29: hi.club.Source.UploadScriptStream:output_type -> hi.UploadResp
-	13, // 30: hi.club.Source.DownloadScript:output_type -> hi.ai.DownloadScriptResp
-	11, // 31: hi.club.Source.UploadLogo:output_type -> hi.UploadResp
-	11, // 32: hi.club.Source.UploadSummary:output_type -> hi.UploadResp
-	14, // 33: hi.club.Source.Delete:output_type -> google.protobuf.Empty
-	17, // [17:34] is the sub-list for method output_type
-	0,  // [0:17] is the sub-list for method input_type
+	10, // 14: hi.club.Source.UploadTrainingFile:input_type -> hi.ai.UploadFileReq
+	11, // 15: hi.club.Source.DownloadTrainingFile:input_type -> hi.ai.DownloadFileReq
+	6,  // 16: hi.club.Source.UploadLogo:input_type -> hi.UploadReq
+	6,  // 17: hi.club.Source.UploadSummary:input_type -> hi.UploadReq
+	12, // 18: hi.club.Source.Delete:input_type -> hi.DeleteResourceReq
+	13, // 19: hi.club.Source.UploadProductImage:output_type -> hi.UploadResp
+	13, // 20: hi.club.Source.UploadAvatar:output_type -> hi.UploadResp
+	13, // 21: hi.club.Source.UploadGroupAvatar:output_type -> hi.UploadResp
+	13, // 22: hi.club.Source.UploadGroupBackground:output_type -> hi.UploadResp
+	5,  // 23: hi.club.Source.Download:output_type -> hi.club.DownloadResourceResp
+	14, // 24: hi.club.Source.DownloadStream:output_type -> hi.source.DownloadStreamResp
+	1,  // 25: hi.club.Source.ProbeVideo:output_type -> hi.club.ProbeVideoResp
+	3,  // 26: hi.club.Source.TranscodeForRobot:output_type -> hi.club.TranscodeForRobotResp
+	13, // 27: hi.club.Source.UploadTemp:output_type -> hi.UploadResp
+	13, // 28: hi.club.Source.UploadTempStream:output_type -> hi.UploadResp
+	13, // 29: hi.club.Source.UploadLog:output_type -> hi.UploadResp
+	13, // 30: hi.club.Source.UploadScript:output_type -> hi.UploadResp
+	13, // 31: hi.club.Source.UploadScriptStream:output_type -> hi.UploadResp
+	15, // 32: hi.club.Source.DownloadScript:output_type -> hi.ai.DownloadScriptResp
+	16, // 33: hi.club.Source.UploadTrainingFile:output_type -> google.protobuf.Empty
+	17, // 34: hi.club.Source.DownloadTrainingFile:output_type -> hi.ai.DownloadFileResp
+	13, // 35: hi.club.Source.UploadLogo:output_type -> hi.UploadResp
+	13, // 36: hi.club.Source.UploadSummary:output_type -> hi.UploadResp
+	16, // 37: hi.club.Source.Delete:output_type -> google.protobuf.Empty
+	19, // [19:38] is the sub-list for method output_type
+	0,  // [0:19] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

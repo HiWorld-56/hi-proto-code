@@ -295,21 +295,30 @@ const ChatReq$json = {
       '17': true
     },
     {
+      '1': 'echo_memory',
+      '3': 10,
+      '4': 1,
+      '5': 8,
+      '9': 7,
+      '10': 'echoMemory',
+      '17': true
+    },
+    {
       '1': 'echo_context',
       '3': 11,
       '4': 1,
       '5': 8,
-      '9': 7,
+      '9': 8,
       '10': 'echoContext',
       '17': true
     },
-    {'1': 'asker', '3': 12, '4': 1, '5': 9, '9': 8, '10': 'asker', '17': true},
+    {'1': 'asker', '3': 12, '4': 1, '5': 9, '9': 9, '10': 'asker', '17': true},
     {
       '1': 'master',
       '3': 13,
       '4': 1,
       '5': 9,
-      '9': 9,
+      '9': 10,
       '10': 'master',
       '17': true
     },
@@ -318,7 +327,7 @@ const ChatReq$json = {
       '3': 14,
       '4': 1,
       '5': 9,
-      '9': 10,
+      '9': 11,
       '10': 'caller',
       '17': true
     },
@@ -335,8 +344,17 @@ const ChatReq$json = {
       '3': 16,
       '4': 1,
       '5': 8,
-      '9': 11,
+      '9': 12,
       '10': 'allowPlugins',
+      '17': true
+    },
+    {
+      '1': 'allow_mem',
+      '3': 17,
+      '4': 1,
+      '5': 8,
+      '9': 13,
+      '10': 'allowMem',
       '17': true
     },
   ],
@@ -348,11 +366,13 @@ const ChatReq$json = {
     {'1': '_state'},
     {'1': '_style'},
     {'1': '_echo_tool_calls'},
+    {'1': '_echo_memory'},
     {'1': '_echo_context'},
     {'1': '_asker'},
     {'1': '_master'},
     {'1': '_caller'},
     {'1': '_allow_plugins'},
+    {'1': '_allow_mem'},
   ],
 };
 
@@ -363,14 +383,16 @@ final $typed_data.Uint8List chatReqDescriptor = $convert.base64Decode(
     'CzIRLmhpLmFpLlRvb2xTdXBwbHlSBXRvb2xzEiQKC3Rvb2xfY2hvaWNlGAUgASgJSAJSCnRvb2'
     'xDaG9pY2WIAQESGwoGY3VzdG9tGAYgASgJSANSBmN1c3RvbYgBARIZCgVzdGF0ZRgHIAEoCUgE'
     'UgVzdGF0ZYgBARIZCgVzdHlsZRgIIAEoCUgFUgVzdHlsZYgBARIrCg9lY2hvX3Rvb2xfY2FsbH'
-    'MYCSABKAhIBlINZWNob1Rvb2xDYWxsc4gBARImCgxlY2hvX2NvbnRleHQYCyABKAhIB1ILZWNo'
-    'b0NvbnRleHSIAQESGQoFYXNrZXIYDCABKAlICFIFYXNrZXKIAQESGwoGbWFzdGVyGA0gASgJSA'
-    'lSBm1hc3RlcogBARIbCgZjYWxsZXIYDiABKAlIClIGY2FsbGVyiAEBEjMKC2F0dGFjaG1lbnRz'
-    'GA8gAygLMhEuaGkuYWkuQXR0YWNobWVudFILYXR0YWNobWVudHMSKAoNYWxsb3dfcGx1Z2lucx'
-    'gQIAEoCEgLUgxhbGxvd1BsdWdpbnOIAQFCCAoGX2FnZW50QgYKBF9jaWRCDgoMX3Rvb2xfY2hv'
-    'aWNlQgkKB19jdXN0b21CCAoGX3N0YXRlQggKBl9zdHlsZUISChBfZWNob190b29sX2NhbGxzQg'
-    '8KDV9lY2hvX2NvbnRleHRCCAoGX2Fza2VyQgkKB19tYXN0ZXJCCQoHX2NhbGxlckIQCg5fYWxs'
-    'b3dfcGx1Z2lucw==');
+    'MYCSABKAhIBlINZWNob1Rvb2xDYWxsc4gBARIkCgtlY2hvX21lbW9yeRgKIAEoCEgHUgplY2hv'
+    'TWVtb3J5iAEBEiYKDGVjaG9fY29udGV4dBgLIAEoCEgIUgtlY2hvQ29udGV4dIgBARIZCgVhc2'
+    'tlchgMIAEoCUgJUgVhc2tlcogBARIbCgZtYXN0ZXIYDSABKAlIClIGbWFzdGVyiAEBEhsKBmNh'
+    'bGxlchgOIAEoCUgLUgZjYWxsZXKIAQESMwoLYXR0YWNobWVudHMYDyADKAsyES5oaS5haS5BdH'
+    'RhY2htZW50UgthdHRhY2htZW50cxIoCg1hbGxvd19wbHVnaW5zGBAgASgISAxSDGFsbG93UGx1'
+    'Z2luc4gBARIgCglhbGxvd19tZW0YESABKAhIDVIIYWxsb3dNZW2IAQFCCAoGX2FnZW50QgYKBF'
+    '9jaWRCDgoMX3Rvb2xfY2hvaWNlQgkKB19jdXN0b21CCAoGX3N0YXRlQggKBl9zdHlsZUISChBf'
+    'ZWNob190b29sX2NhbGxzQg4KDF9lY2hvX21lbW9yeUIPCg1fZWNob19jb250ZXh0QggKBl9hc2'
+    'tlckIJCgdfbWFzdGVyQgkKB19jYWxsZXJCEAoOX2FsbG93X3BsdWdpbnNCDAoKX2FsbG93X21l'
+    'bQ==');
 
 @$core.Deprecated('Use toolCallResultDescriptor instead')
 const ToolCallResult$json = {

@@ -23,6 +23,11 @@ class ModelStub(object):
                 request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
                 response_deserializer=hi_dot_ai_dot_model__pb2.LlmModelListResp.FromString,
                 _registered_method=True)
+        self.ListEmbeddings = channel.unary_unary(
+                '/hi.ai.Model/ListEmbeddings',
+                request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+                response_deserializer=hi_dot_ai_dot_model__pb2.ModelListResp.FromString,
+                _registered_method=True)
         self.ListStts = channel.unary_unary(
                 '/hi.ai.Model/ListStts',
                 request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
@@ -47,6 +52,12 @@ class ModelServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListEmbeddings(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ListStts(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -66,6 +77,11 @@ def add_ModelServicer_to_server(servicer, server):
                     servicer.ListLlms,
                     request_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
                     response_serializer=hi_dot_ai_dot_model__pb2.LlmModelListResp.SerializeToString,
+            ),
+            'ListEmbeddings': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListEmbeddings,
+                    request_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                    response_serializer=hi_dot_ai_dot_model__pb2.ModelListResp.SerializeToString,
             ),
             'ListStts': grpc.unary_unary_rpc_method_handler(
                     servicer.ListStts,
@@ -108,6 +124,33 @@ class Model(object):
             '/hi.ai.Model/ListLlms',
             google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
             hi_dot_ai_dot_model__pb2.LlmModelListResp.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListEmbeddings(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hi.ai.Model/ListEmbeddings',
+            google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+            hi_dot_ai_dot_model__pb2.ModelListResp.FromString,
             options,
             channel_credentials,
             insecure,

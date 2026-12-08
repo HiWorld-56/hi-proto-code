@@ -343,6 +343,7 @@ class ChatReq extends $pb.GeneratedMessage {
     $core.String? state,
     $core.String? style,
     $core.bool? echoToolCalls,
+    $core.bool? echoMemory,
     $core.bool? echoContext,
     $core.String? asker,
     $core.String? uuid,
@@ -357,6 +358,7 @@ class ChatReq extends $pb.GeneratedMessage {
     if (state != null) result.state = state;
     if (style != null) result.style = style;
     if (echoToolCalls != null) result.echoToolCalls = echoToolCalls;
+    if (echoMemory != null) result.echoMemory = echoMemory;
     if (echoContext != null) result.echoContext = echoContext;
     if (asker != null) result.asker = asker;
     if (uuid != null) result.uuid = uuid;
@@ -387,6 +389,7 @@ class ChatReq extends $pb.GeneratedMessage {
     ..aOS(7, _omitFieldNames ? '' : 'state')
     ..aOS(8, _omitFieldNames ? '' : 'style')
     ..aOB(9, _omitFieldNames ? '' : 'echoToolCalls')
+    ..aOB(10, _omitFieldNames ? '' : 'echoMemory')
     ..aOB(11, _omitFieldNames ? '' : 'echoContext')
     ..aOS(12, _omitFieldNames ? '' : 'asker')
     ..aOS(13, _omitFieldNames ? '' : 'uuid')
@@ -494,12 +497,21 @@ class ChatReq extends $pb.GeneratedMessage {
   @$pb.TagNumber(9)
   void clearEchoToolCalls() => $_clearField(9);
 
+  @$pb.TagNumber(10)
+  $core.bool get echoMemory => $_getBF(9);
+  @$pb.TagNumber(10)
+  set echoMemory($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasEchoMemory() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearEchoMemory() => $_clearField(10);
+
   @$pb.TagNumber(11)
-  $core.bool get echoContext => $_getBF(9);
+  $core.bool get echoContext => $_getBF(10);
   @$pb.TagNumber(11)
-  set echoContext($core.bool value) => $_setBool(9, value);
+  set echoContext($core.bool value) => $_setBool(10, value);
   @$pb.TagNumber(11)
-  $core.bool hasEchoContext() => $_has(9);
+  $core.bool hasEchoContext() => $_has(10);
   @$pb.TagNumber(11)
   void clearEchoContext() => $_clearField(11);
 
@@ -518,11 +530,11 @@ class ChatReq extends $pb.GeneratedMessage {
   ///
   /// ⚠️ 人自己在 app/web 里直接跟助手聊时可以不传,服务端按登录主体推导。
   @$pb.TagNumber(12)
-  $core.String get asker => $_getSZ(10);
+  $core.String get asker => $_getSZ(11);
   @$pb.TagNumber(12)
-  set asker($core.String value) => $_setString(10, value);
+  set asker($core.String value) => $_setString(11, value);
   @$pb.TagNumber(12)
-  $core.bool hasAsker() => $_has(10);
+  $core.bool hasAsker() => $_has(11);
   @$pb.TagNumber(12)
   void clearAsker() => $_clearField(12);
 
@@ -530,11 +542,11 @@ class ChatReq extends $pb.GeneratedMessage {
   /// club 据此给聊天记录这类原样内嵌的内容写引用 `<uuid 末 8 位>#<段 id>`(附件列表,见 hi/ai/chat.proto `Attachment`)。
   /// **语音路不用传**:那一轮的 uuid 由 club 在调 hi.ai 之前生成,写进语音聊天记录时用的是同一个。
   @$pb.TagNumber(13)
-  $core.String get uuid => $_getSZ(11);
+  $core.String get uuid => $_getSZ(12);
   @$pb.TagNumber(13)
-  set uuid($core.String value) => $_setString(11, value);
+  set uuid($core.String value) => $_setString(12, value);
   @$pb.TagNumber(13)
-  $core.bool hasUuid() => $_has(11);
+  $core.bool hasUuid() => $_has(12);
   @$pb.TagNumber(13)
   void clearUuid() => $_clearField(13);
 }

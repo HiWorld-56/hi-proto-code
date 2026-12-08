@@ -147,7 +147,7 @@ class LlmModelListResp extends $pb.GeneratedMessage {
   $pb.PbList<LlmModel> get models => $_getList(0);
 }
 
-/// 通用模型列表(TTS 使用 —— 都只是一串模型名)。
+/// 通用模型列表(LLM/Embedding/TTS 共用 —— 都只是一串模型名)。
 class ModelListResp extends $pb.GeneratedMessage {
   factory ModelListResp({
     $core.Iterable<$core.String>? models,

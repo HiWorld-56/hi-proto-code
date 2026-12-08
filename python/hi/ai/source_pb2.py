@@ -24,11 +24,12 @@ _sym_db = _symbol_database.Default()
 
 from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
 from hi.ai import plugin_pb2 as hi_dot_ai_dot_plugin__pb2
+from hi.ai import training_pb2 as hi_dot_ai_dot_training__pb2
 from hi import common_pb2 as hi_dot_common__pb2
 from hi import options_pb2 as hi_dot_options__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x12hi/ai/source.proto\x12\x05hi.ai\x1a\x1bgoogle/protobuf/empty.proto\x1a\x12hi/ai/plugin.proto\x1a\x0fhi/common.proto\x1a\x10hi/options.proto2\xaf\x03\n\x06Source\x12\x34\n\x0cUploadScript\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12\x42\n\x12UploadScriptStream\x12\x13.hi.UploadStreamReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03(\x01\x12L\n\x0e\x44ownloadScript\x12\x18.hi.ai.DownloadScriptReq\x1a\x19.hi.ai.DownloadScriptResp\"\x05\x8a\xb5\x18\x01\x03\x12\x32\n\nUploadLogo\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12\x35\n\rUploadSummary\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12\x32\n\nUploadTemp\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12>\n\x06\x44\x65lete\x12\x15.hi.DeleteResourceReq\x1a\x16.google.protobuf.Empty\"\x05\x8a\xb5\x18\x01\x03\x42)Z\'github.com/HiWorld-56/hi-proto/go/hi/aib\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x12hi/ai/source.proto\x12\x05hi.ai\x1a\x1bgoogle/protobuf/empty.proto\x1a\x12hi/ai/plugin.proto\x1a\x14hi/ai/training.proto\x1a\x0fhi/common.proto\x1a\x10hi/options.proto2\xca\x04\n\x06Source\x12\x34\n\x0cUploadScript\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12\x42\n\x12UploadScriptStream\x12\x13.hi.UploadStreamReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03(\x01\x12L\n\x0e\x44ownloadScript\x12\x18.hi.ai.DownloadScriptReq\x1a\x19.hi.ai.DownloadScriptResp\"\x05\x8a\xb5\x18\x01\x03\x12I\n\x12UploadTrainingFile\x12\x14.hi.ai.UploadFileReq\x1a\x16.google.protobuf.Empty\"\x05\x8a\xb5\x18\x01\x03\x12\x32\n\nUploadLogo\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12\x35\n\rUploadSummary\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12N\n\x14\x44ownloadTrainingFile\x12\x16.hi.ai.DownloadFileReq\x1a\x17.hi.ai.DownloadFileResp\"\x05\x8a\xb5\x18\x01\x03\x12\x32\n\nUploadTemp\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12>\n\x06\x44\x65lete\x12\x15.hi.DeleteResourceReq\x1a\x16.google.protobuf.Empty\"\x05\x8a\xb5\x18\x01\x03\x42)Z\'github.com/HiWorld-56/hi-proto/go/hi/aib\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -42,14 +43,18 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_SOURCE'].methods_by_name['UploadScriptStream']._serialized_options = b'\212\265\030\001\003'
   _globals['_SOURCE'].methods_by_name['DownloadScript']._loaded_options = None
   _globals['_SOURCE'].methods_by_name['DownloadScript']._serialized_options = b'\212\265\030\001\003'
+  _globals['_SOURCE'].methods_by_name['UploadTrainingFile']._loaded_options = None
+  _globals['_SOURCE'].methods_by_name['UploadTrainingFile']._serialized_options = b'\212\265\030\001\003'
   _globals['_SOURCE'].methods_by_name['UploadLogo']._loaded_options = None
   _globals['_SOURCE'].methods_by_name['UploadLogo']._serialized_options = b'\212\265\030\001\003'
   _globals['_SOURCE'].methods_by_name['UploadSummary']._loaded_options = None
   _globals['_SOURCE'].methods_by_name['UploadSummary']._serialized_options = b'\212\265\030\001\003'
+  _globals['_SOURCE'].methods_by_name['DownloadTrainingFile']._loaded_options = None
+  _globals['_SOURCE'].methods_by_name['DownloadTrainingFile']._serialized_options = b'\212\265\030\001\003'
   _globals['_SOURCE'].methods_by_name['UploadTemp']._loaded_options = None
   _globals['_SOURCE'].methods_by_name['UploadTemp']._serialized_options = b'\212\265\030\001\003'
   _globals['_SOURCE'].methods_by_name['Delete']._loaded_options = None
   _globals['_SOURCE'].methods_by_name['Delete']._serialized_options = b'\212\265\030\001\003'
-  _globals['_SOURCE']._serialized_start=114
-  _globals['_SOURCE']._serialized_end=545
+  _globals['_SOURCE']._serialized_start=136
+  _globals['_SOURCE']._serialized_end=722
 # @@protoc_insertion_point(module_scope)

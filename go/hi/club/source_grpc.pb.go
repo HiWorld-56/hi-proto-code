@@ -37,6 +37,8 @@ const (
 	Source_UploadScript_FullMethodName          = "/hi.club.Source/UploadScript"
 	Source_UploadScriptStream_FullMethodName    = "/hi.club.Source/UploadScriptStream"
 	Source_DownloadScript_FullMethodName        = "/hi.club.Source/DownloadScript"
+	Source_UploadTrainingFile_FullMethodName    = "/hi.club.Source/UploadTrainingFile"
+	Source_DownloadTrainingFile_FullMethodName  = "/hi.club.Source/DownloadTrainingFile"
 	Source_UploadLogo_FullMethodName            = "/hi.club.Source/UploadLogo"
 	Source_UploadSummary_FullMethodName         = "/hi.club.Source/UploadSummary"
 	Source_Delete_FullMethodName                = "/hi.club.Source/Delete"
@@ -86,12 +88,12 @@ type SourceClient interface {
 	//
 	//	能读私有桶,若在这里无条件转发,任意用户拿个 hiai/… 的脚本 url 就绕过了
 	//	DownloadScript 的 ORIGINAL 门禁。私有资源一律走 DownloadScript /
-	//	DownloadScript，那里有归属校验。这不是"靠校验保安全",是划定方法边界:
+	//	DownloadTrainingFile,那里有归属校验。这不是"靠校验保安全",是划定方法边界:
 	//	本方法只对"本就人人可匿名 GET"的对象开放,grpc 只是省掉设备端的 http 栈。
 	Download(ctx context.Context, in *DownloadResourceReq, opts ...grpc.CallOption) (*DownloadResourceResp, error)
 	// DownloadStream 流式取**公开桶**媒体,带 offset/limit 支持 range/断点续传 ——
 	// 语音、视频这类边下边播、可拖动的场景用它,别用 Download 把整包读进内存。
-	// 桶边界与 Download 一致(只放 temp/hiclub/hidid 公开桶),私有资源仍走 DownloadScript。
+	// 桶边界与 Download 一致(只放 temp/hiclub/hidid 公开桶),私有资源仍走 DownloadScript / DownloadTrainingFile。
 	// 透传 hi-source 的 File.DownloadStream。
 	DownloadStream(ctx context.Context, in *source.DownloadStreamReq, opts ...grpc.CallOption) (grpc.ServerStreamingClient[source.DownloadStreamResp], error)
 	// ── 视频。两个方法都只认**公开桶**的 url(桶边界同 Download),产物落 temp 桶(14 天过期,与视频本身一样)──
@@ -116,6 +118,8 @@ type SourceClient interface {
 	UploadScript(ctx context.Context, in *hi.UploadReq, opts ...grpc.CallOption) (*hi.UploadResp, error)
 	UploadScriptStream(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[hi.UploadStreamReq, hi.UploadResp], error)
 	DownloadScript(ctx context.Context, in *ai.DownloadScriptReq, opts ...grpc.CallOption) (*ai.DownloadScriptResp, error)
+	UploadTrainingFile(ctx context.Context, in *ai.UploadFileReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	DownloadTrainingFile(ctx context.Context, in *ai.DownloadFileReq, opts ...grpc.CallOption) (*ai.DownloadFileResp, error)
 	// ── 插件的**展示资源** → hiai/pub/,**公开读**(透传 hi.ai.Source 的同名方法)──
 	// 图标/简介图是网页 <img src> 直接加载的,不公开读就是 403;它们**不是商户私产**。
 	// 曾与脚本 zip 混在 hiai/plugin/ 一个前缀,而那个桶不能整个开公开(开了白送源码),故单开 pub/。
@@ -297,6 +301,26 @@ func (c *sourceClient) DownloadScript(ctx context.Context, in *ai.DownloadScript
 	return out, nil
 }
 
+func (c *sourceClient) UploadTrainingFile(ctx context.Context, in *ai.UploadFileReq, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, Source_UploadTrainingFile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sourceClient) DownloadTrainingFile(ctx context.Context, in *ai.DownloadFileReq, opts ...grpc.CallOption) (*ai.DownloadFileResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ai.DownloadFileResp)
+	err := c.cc.Invoke(ctx, Source_DownloadTrainingFile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sourceClient) UploadLogo(ctx context.Context, in *hi.UploadReq, opts ...grpc.CallOption) (*hi.UploadResp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(hi.UploadResp)
@@ -371,12 +395,12 @@ type SourceServer interface {
 	//
 	//	能读私有桶,若在这里无条件转发,任意用户拿个 hiai/… 的脚本 url 就绕过了
 	//	DownloadScript 的 ORIGINAL 门禁。私有资源一律走 DownloadScript /
-	//	DownloadScript，那里有归属校验。这不是"靠校验保安全",是划定方法边界:
+	//	DownloadTrainingFile,那里有归属校验。这不是"靠校验保安全",是划定方法边界:
 	//	本方法只对"本就人人可匿名 GET"的对象开放,grpc 只是省掉设备端的 http 栈。
 	Download(context.Context, *DownloadResourceReq) (*DownloadResourceResp, error)
 	// DownloadStream 流式取**公开桶**媒体,带 offset/limit 支持 range/断点续传 ——
 	// 语音、视频这类边下边播、可拖动的场景用它,别用 Download 把整包读进内存。
-	// 桶边界与 Download 一致(只放 temp/hiclub/hidid 公开桶),私有资源仍走 DownloadScript。
+	// 桶边界与 Download 一致(只放 temp/hiclub/hidid 公开桶),私有资源仍走 DownloadScript / DownloadTrainingFile。
 	// 透传 hi-source 的 File.DownloadStream。
 	DownloadStream(*source.DownloadStreamReq, grpc.ServerStreamingServer[source.DownloadStreamResp]) error
 	// ── 视频。两个方法都只认**公开桶**的 url(桶边界同 Download),产物落 temp 桶(14 天过期,与视频本身一样)──
@@ -401,6 +425,8 @@ type SourceServer interface {
 	UploadScript(context.Context, *hi.UploadReq) (*hi.UploadResp, error)
 	UploadScriptStream(grpc.ClientStreamingServer[hi.UploadStreamReq, hi.UploadResp]) error
 	DownloadScript(context.Context, *ai.DownloadScriptReq) (*ai.DownloadScriptResp, error)
+	UploadTrainingFile(context.Context, *ai.UploadFileReq) (*emptypb.Empty, error)
+	DownloadTrainingFile(context.Context, *ai.DownloadFileReq) (*ai.DownloadFileResp, error)
 	// ── 插件的**展示资源** → hiai/pub/,**公开读**(透传 hi.ai.Source 的同名方法)──
 	// 图标/简介图是网页 <img src> 直接加载的,不公开读就是 403;它们**不是商户私产**。
 	// 曾与脚本 zip 混在 hiai/plugin/ 一个前缀,而那个桶不能整个开公开(开了白送源码),故单开 pub/。
@@ -467,6 +493,12 @@ func (UnimplementedSourceServer) UploadScriptStream(grpc.ClientStreamingServer[h
 }
 func (UnimplementedSourceServer) DownloadScript(context.Context, *ai.DownloadScriptReq) (*ai.DownloadScriptResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method DownloadScript not implemented")
+}
+func (UnimplementedSourceServer) UploadTrainingFile(context.Context, *ai.UploadFileReq) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadTrainingFile not implemented")
+}
+func (UnimplementedSourceServer) DownloadTrainingFile(context.Context, *ai.DownloadFileReq) (*ai.DownloadFileResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadTrainingFile not implemented")
 }
 func (UnimplementedSourceServer) UploadLogo(context.Context, *hi.UploadReq) (*hi.UploadResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method UploadLogo not implemented")
@@ -720,6 +752,42 @@ func _Source_DownloadScript_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Source_UploadTrainingFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ai.UploadFileReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SourceServer).UploadTrainingFile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Source_UploadTrainingFile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SourceServer).UploadTrainingFile(ctx, req.(*ai.UploadFileReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Source_DownloadTrainingFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ai.DownloadFileReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SourceServer).DownloadTrainingFile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Source_DownloadTrainingFile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SourceServer).DownloadTrainingFile(ctx, req.(*ai.DownloadFileReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Source_UploadLogo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(hi.UploadReq)
 	if err := dec(in); err != nil {
@@ -824,6 +892,14 @@ var Source_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DownloadScript",
 			Handler:    _Source_DownloadScript_Handler,
+		},
+		{
+			MethodName: "UploadTrainingFile",
+			Handler:    _Source_UploadTrainingFile_Handler,
+		},
+		{
+			MethodName: "DownloadTrainingFile",
+			Handler:    _Source_DownloadTrainingFile_Handler,
 		},
 		{
 			MethodName: "UploadLogo",

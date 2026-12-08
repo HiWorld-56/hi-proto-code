@@ -4,6 +4,7 @@ import grpc
 
 from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
 from hi.ai import plugin_pb2 as hi_dot_ai_dot_plugin__pb2
+from hi.ai import training_pb2 as hi_dot_ai_dot_training__pb2
 from hi.club import source_pb2 as hi_dot_club_dot_source__pb2
 from hi import common_pb2 as hi_dot_common__pb2
 from hi.source import source_pb2 as hi_dot_source_dot_source__pb2
@@ -107,6 +108,16 @@ class SourceStub(object):
                 request_serializer=hi_dot_ai_dot_plugin__pb2.DownloadScriptReq.SerializeToString,
                 response_deserializer=hi_dot_ai_dot_plugin__pb2.DownloadScriptResp.FromString,
                 _registered_method=True)
+        self.UploadTrainingFile = channel.unary_unary(
+                '/hi.club.Source/UploadTrainingFile',
+                request_serializer=hi_dot_ai_dot_training__pb2.UploadFileReq.SerializeToString,
+                response_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                _registered_method=True)
+        self.DownloadTrainingFile = channel.unary_unary(
+                '/hi.club.Source/DownloadTrainingFile',
+                request_serializer=hi_dot_ai_dot_training__pb2.DownloadFileReq.SerializeToString,
+                response_deserializer=hi_dot_ai_dot_training__pb2.DownloadFileResp.FromString,
+                _registered_method=True)
         self.UploadLogo = channel.unary_unary(
                 '/hi.club.Source/UploadLogo',
                 request_serializer=hi_dot_common__pb2.UploadReq.SerializeToString,
@@ -184,7 +195,7 @@ class SourceServicer(object):
         ⚠️ **只放公开桶**(temp/hiclub/hidid):hi-source 的 Download 带 minio 凭据、
         能读私有桶,若在这里无条件转发,任意用户拿个 hiai/… 的脚本 url 就绕过了
         DownloadScript 的 ORIGINAL 门禁。私有资源一律走 DownloadScript /
-        DownloadScript，那里有归属校验。这不是"靠校验保安全",是划定方法边界:
+        DownloadTrainingFile,那里有归属校验。这不是"靠校验保安全",是划定方法边界:
         本方法只对"本就人人可匿名 GET"的对象开放,grpc 只是省掉设备端的 http 栈。
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -194,7 +205,7 @@ class SourceServicer(object):
     def DownloadStream(self, request, context):
         """DownloadStream 流式取**公开桶**媒体,带 offset/limit 支持 range/断点续传 ——
         语音、视频这类边下边播、可拖动的场景用它,别用 Download 把整包读进内存。
-        桶边界与 Download 一致(只放 temp/hiclub/hidid 公开桶),私有资源仍走 DownloadScript。
+        桶边界与 Download 一致(只放 temp/hiclub/hidid 公开桶),私有资源仍走 DownloadScript / DownloadTrainingFile。
         透传 hi-source 的 File.DownloadStream。
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -257,6 +268,18 @@ class SourceServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def DownloadScript(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UploadTrainingFile(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DownloadTrainingFile(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -364,6 +387,16 @@ def add_SourceServicer_to_server(servicer, server):
                     servicer.DownloadScript,
                     request_deserializer=hi_dot_ai_dot_plugin__pb2.DownloadScriptReq.FromString,
                     response_serializer=hi_dot_ai_dot_plugin__pb2.DownloadScriptResp.SerializeToString,
+            ),
+            'UploadTrainingFile': grpc.unary_unary_rpc_method_handler(
+                    servicer.UploadTrainingFile,
+                    request_deserializer=hi_dot_ai_dot_training__pb2.UploadFileReq.FromString,
+                    response_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+            ),
+            'DownloadTrainingFile': grpc.unary_unary_rpc_method_handler(
+                    servicer.DownloadTrainingFile,
+                    request_deserializer=hi_dot_ai_dot_training__pb2.DownloadFileReq.FromString,
+                    response_serializer=hi_dot_ai_dot_training__pb2.DownloadFileResp.SerializeToString,
             ),
             'UploadLogo': grpc.unary_unary_rpc_method_handler(
                     servicer.UploadLogo,
@@ -778,6 +811,60 @@ class Source(object):
             '/hi.club.Source/DownloadScript',
             hi_dot_ai_dot_plugin__pb2.DownloadScriptReq.SerializeToString,
             hi_dot_ai_dot_plugin__pb2.DownloadScriptResp.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UploadTrainingFile(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hi.club.Source/UploadTrainingFile',
+            hi_dot_ai_dot_training__pb2.UploadFileReq.SerializeToString,
+            google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DownloadTrainingFile(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/hi.club.Source/DownloadTrainingFile',
+            hi_dot_ai_dot_training__pb2.DownloadFileReq.SerializeToString,
+            hi_dot_ai_dot_training__pb2.DownloadFileResp.FromString,
             options,
             channel_credentials,
             insecure,

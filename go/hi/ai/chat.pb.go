@@ -228,7 +228,7 @@ func (x *NewSessionResp) GetCid() string {
 //
 // ⚠️ `caller` / `master` 是**商户替用户说的话**,hi-ai 信商户、不信用户 —— 所以 hi.club 的同名入参
 //
-//	**故意没有**此字段(club 用自己的 Req 类型,由服务端按登录主体与 masterOf 现填)。
+//	**故意没有**这两个字段(club 用自己的 Req 类型,由服务端按登录主体与 masterOf 现填)。
 //
 // 清空时 caller 不传表示商户操作：机器人格式 cid 只校验该机器人属于本商户。
 // 商户负责自己的用户/群权限；传 caller 仍按上述本人/主人判据，普通 cid 仍校验归属。
@@ -583,6 +583,7 @@ type ChatReq struct {
 	//	**从请求里漏掉过**,而读它们的代码原样留着 → 恒 false → 回显帧与记忆片段
 	//	从此再没发出去过,**不报错、类型也对,只是值永远是零值**。搬家时别再漏第二次。
 	EchoToolCalls *bool `protobuf:"varint,9,opt,name=echo_tool_calls,json=echoToolCalls,proto3,oneof" json:"echo_tool_calls,omitempty"` // 发 type="echoToolCalls" 帧:模型调了哪个函数、传了什么参数、工具返回什么
+	EchoMemory    *bool `protobuf:"varint,10,opt,name=echo_memory,json=echoMemory,proto3,oneof" json:"echo_memory,omitempty"`           // 发 type="echoMemory" 帧:本轮命中的记忆片段(旧名 return_training_data)
 	// 发 type="echoContext" 帧:**这次真正喂给模型的那份上下文**(系统提示词,已含【插件】段 +
 	// 按 qa_num 截出的历史;**不含本轮提问**),即 GetCompleteMessage 产物里本轮提问之前的那部分。调不准的时候要看的就是它 ——
 	// 光看历史列表看不出实际截了几轮、系统提示词长什么样、记忆片段拼没拼进去。
@@ -617,10 +618,11 @@ type ChatReq struct {
 	// ── 这一轮能用哪些能力(**调用方定**;hi.ai 没有权限概念,照做不判)──────────────
 	//
 	// 权限是商户自己的规则(多个商户各管各的),hi.ai 只是机器人容器。club 按它自己存的机器人权限,
-	// **每一条 ChatReq 都显式填**此字段(见 hi/club/permission.proto)。
+	// **每一条 ChatReq 都显式填**这两个字段(见 hi/club/permission.proto)。
 	// **不传 = 允许**:商户直接调 hi.ai 时,机器人就是它自己的,用不用由它自己决定。
 	// 只管这一轮;续跑(Resume)沿用发起那一轮的结论。
 	AllowPlugins  *bool `protobuf:"varint,16,opt,name=allow_plugins,json=allowPlugins,proto3,oneof" json:"allow_plugins,omitempty"` // false:插件不挂进 tools(撤了插件权限)
+	AllowMem      *bool `protobuf:"varint,17,opt,name=allow_mem,json=allowMem,proto3,oneof" json:"allow_mem,omitempty"`             // false:记忆片段不拼进上下文(撤了记忆权限)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -718,6 +720,13 @@ func (x *ChatReq) GetEchoToolCalls() bool {
 	return false
 }
 
+func (x *ChatReq) GetEchoMemory() bool {
+	if x != nil && x.EchoMemory != nil {
+		return *x.EchoMemory
+	}
+	return false
+}
+
 func (x *ChatReq) GetEchoContext() bool {
 	if x != nil && x.EchoContext != nil {
 		return *x.EchoContext
@@ -756,6 +765,13 @@ func (x *ChatReq) GetAttachments() []*Attachment {
 func (x *ChatReq) GetAllowPlugins() bool {
 	if x != nil && x.AllowPlugins != nil {
 		return *x.AllowPlugins
+	}
+	return false
+}
+
+func (x *ChatReq) GetAllowMem() bool {
+	if x != nil && x.AllowMem != nil {
+		return *x.AllowMem
 	}
 	return false
 }
@@ -1093,6 +1109,7 @@ func (x *ChatResp) GetQuestion() []*Content {
 //	event         —— 进度提示("正在执行插件..."),给人看的,别拿它做流程判断
 //	toolCalls     —— **指令**:轮到客户端执行工具了。见下,不可关
 //	echoToolCalls —— 回显:模型调了哪个函数、传了什么参数、工具返回什么(由 echo_tool_calls 打开)
+//	echoMemory    —— 回显:本轮命中的记忆片段(由 echo_memory 打开)
 //	echoContext   —— 回显:这次真正喂给模型的上下文(系统提示词含【插件】段 + 截出的历史,不含本轮提问;由 echo_context 打开)
 //
 // ⚠️ **`msg` 里是完整答复,不是 token 分片。** 服务端跑完整个循环、Finish 之后
@@ -1367,7 +1384,7 @@ const file_hi_ai_chat_proto_rawDesc = "" +
 	"\x01q\x18\x02 \x03(\v2\x0e.hi.ai.ContentB\x04\x90\xb5\x18\x03R\x01q:\x04\x98\xb5\x18\x03B\x04\n" +
 	"\x02_a\";\n" +
 	"\x0eGetContextResp\x12#\n" +
-	"\x04list\x18\x01 \x03(\v2\t.hi.ai.QAB\x04\x90\xb5\x18\x03R\x04list:\x04\x98\xb5\x18\x03\"\xa4\x05\n" +
+	"\x04list\x18\x01 \x03(\v2\t.hi.ai.QAB\x04\x90\xb5\x18\x03R\x04list:\x04\x98\xb5\x18\x03\"\x8a\x06\n" +
 	"\aChatReq\x12\x19\n" +
 	"\x05agent\x18\x01 \x01(\tH\x00R\x05agent\x88\x01\x01\x12\x15\n" +
 	"\x03cid\x18\x02 \x01(\tH\x01R\x03cid\x88\x01\x01\x12$\n" +
@@ -1378,26 +1395,33 @@ const file_hi_ai_chat_proto_rawDesc = "" +
 	"\x06custom\x18\x06 \x01(\tH\x03R\x06custom\x88\x01\x01\x12\x19\n" +
 	"\x05state\x18\a \x01(\tH\x04R\x05state\x88\x01\x01\x12\x19\n" +
 	"\x05style\x18\b \x01(\tH\x05R\x05style\x88\x01\x01\x12+\n" +
-	"\x0fecho_tool_calls\x18\t \x01(\bH\x06R\rechoToolCalls\x88\x01\x01\x12&\n" +
-	"\fecho_context\x18\v \x01(\bH\aR\vechoContext\x88\x01\x01\x12\x19\n" +
-	"\x05asker\x18\f \x01(\tH\bR\x05asker\x88\x01\x01\x12\x1b\n" +
-	"\x06master\x18\r \x01(\tH\tR\x06master\x88\x01\x01\x12\x1b\n" +
-	"\x06caller\x18\x0e \x01(\tH\n" +
-	"R\x06caller\x88\x01\x01\x123\n" +
+	"\x0fecho_tool_calls\x18\t \x01(\bH\x06R\rechoToolCalls\x88\x01\x01\x12$\n" +
+	"\vecho_memory\x18\n" +
+	" \x01(\bH\aR\n" +
+	"echoMemory\x88\x01\x01\x12&\n" +
+	"\fecho_context\x18\v \x01(\bH\bR\vechoContext\x88\x01\x01\x12\x19\n" +
+	"\x05asker\x18\f \x01(\tH\tR\x05asker\x88\x01\x01\x12\x1b\n" +
+	"\x06master\x18\r \x01(\tH\n" +
+	"R\x06master\x88\x01\x01\x12\x1b\n" +
+	"\x06caller\x18\x0e \x01(\tH\vR\x06caller\x88\x01\x01\x123\n" +
 	"\vattachments\x18\x0f \x03(\v2\x11.hi.ai.AttachmentR\vattachments\x12(\n" +
-	"\rallow_plugins\x18\x10 \x01(\bH\vR\fallowPlugins\x88\x01\x01B\b\n" +
+	"\rallow_plugins\x18\x10 \x01(\bH\fR\fallowPlugins\x88\x01\x01\x12 \n" +
+	"\tallow_mem\x18\x11 \x01(\bH\rR\ballowMem\x88\x01\x01B\b\n" +
 	"\x06_agentB\x06\n" +
 	"\x04_cidB\x0e\n" +
 	"\f_tool_choiceB\t\n" +
 	"\a_customB\b\n" +
 	"\x06_stateB\b\n" +
 	"\x06_styleB\x12\n" +
-	"\x10_echo_tool_callsB\x0f\n" +
+	"\x10_echo_tool_callsB\x0e\n" +
+	"\f_echo_memoryB\x0f\n" +
 	"\r_echo_contextB\b\n" +
 	"\x06_askerB\t\n" +
 	"\a_masterB\t\n" +
 	"\a_callerB\x10\n" +
-	"\x0e_allow_plugins\"\x87\x01\n" +
+	"\x0e_allow_pluginsB\f\n" +
+	"\n" +
+	"_allow_mem\"\x87\x01\n" +
 	"\x0eToolCallResult\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12$\n" +
 	"\x05conts\x18\x02 \x03(\v2\x0e.hi.ai.ContentR\x05conts\x123\n" +

@@ -166,16 +166,25 @@ const ChatReq$json = {
       '17': true
     },
     {
+      '1': 'echo_memory',
+      '3': 10,
+      '4': 1,
+      '5': 8,
+      '9': 7,
+      '10': 'echoMemory',
+      '17': true
+    },
+    {
       '1': 'echo_context',
       '3': 11,
       '4': 1,
       '5': 8,
-      '9': 7,
+      '9': 8,
       '10': 'echoContext',
       '17': true
     },
-    {'1': 'asker', '3': 12, '4': 1, '5': 9, '9': 8, '10': 'asker', '17': true},
-    {'1': 'uuid', '3': 13, '4': 1, '5': 9, '9': 9, '10': 'uuid', '17': true},
+    {'1': 'asker', '3': 12, '4': 1, '5': 9, '9': 9, '10': 'asker', '17': true},
+    {'1': 'uuid', '3': 13, '4': 1, '5': 9, '9': 10, '10': 'uuid', '17': true},
   ],
   '8': [
     {'1': '_agent'},
@@ -185,6 +194,7 @@ const ChatReq$json = {
     {'1': '_state'},
     {'1': '_style'},
     {'1': '_echo_tool_calls'},
+    {'1': '_echo_memory'},
     {'1': '_echo_context'},
     {'1': '_asker'},
     {'1': '_uuid'},
@@ -198,11 +208,12 @@ final $typed_data.Uint8List chatReqDescriptor = $convert.base64Decode(
     'AygLMhEuaGkuYWkuVG9vbFN1cHBseVIFdG9vbHMSJAoLdG9vbF9jaG9pY2UYBSABKAlIAlIKdG'
     '9vbENob2ljZYgBARIbCgZjdXN0b20YBiABKAlIA1IGY3VzdG9tiAEBEhkKBXN0YXRlGAcgASgJ'
     'SARSBXN0YXRliAEBEhkKBXN0eWxlGAggASgJSAVSBXN0eWxliAEBEisKD2VjaG9fdG9vbF9jYW'
-    'xscxgJIAEoCEgGUg1lY2hvVG9vbENhbGxziAEBEiYKDGVjaG9fY29udGV4dBgLIAEoCEgHUgtl'
-    'Y2hvQ29udGV4dIgBARIZCgVhc2tlchgMIAEoCUgIUgVhc2tlcogBARIXCgR1dWlkGA0gASgJSA'
-    'lSBHV1aWSIAQFCCAoGX2FnZW50QgYKBF9jaWRCDgoMX3Rvb2xfY2hvaWNlQgkKB19jdXN0b21C'
-    'CAoGX3N0YXRlQggKBl9zdHlsZUISChBfZWNob190b29sX2NhbGxzQg8KDV9lY2hvX2NvbnRleH'
-    'RCCAoGX2Fza2VyQgcKBV91dWlk');
+    'xscxgJIAEoCEgGUg1lY2hvVG9vbENhbGxziAEBEiQKC2VjaG9fbWVtb3J5GAogASgISAdSCmVj'
+    'aG9NZW1vcnmIAQESJgoMZWNob19jb250ZXh0GAsgASgISAhSC2VjaG9Db250ZXh0iAEBEhkKBW'
+    'Fza2VyGAwgASgJSAlSBWFza2VyiAEBEhcKBHV1aWQYDSABKAlIClIEdXVpZIgBAUIICgZfYWdl'
+    'bnRCBgoEX2NpZEIOCgxfdG9vbF9jaG9pY2VCCQoHX2N1c3RvbUIICgZfc3RhdGVCCAoGX3N0eW'
+    'xlQhIKEF9lY2hvX3Rvb2xfY2FsbHNCDgoMX2VjaG9fbWVtb3J5Qg8KDV9lY2hvX2NvbnRleHRC'
+    'CAoGX2Fza2VyQgcKBV91dWlk');
 
 @$core.Deprecated('Use toolCallResultDescriptor instead')
 const ToolCallResult$json = {

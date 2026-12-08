@@ -43,6 +43,13 @@ class ModelClient extends $grpc.Client {
     return $createUnaryCall(_$listLlms, request, options: options);
   }
 
+  $grpc.ResponseFuture<$1.ModelListResp> listEmbeddings(
+    $0.Empty request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listEmbeddings, request, options: options);
+  }
+
   $grpc.ResponseFuture<$1.ListSTTResp> listStts(
     $0.Empty request, {
     $grpc.CallOptions? options,
@@ -63,6 +70,11 @@ class ModelClient extends $grpc.Client {
       '/hi.ai.Model/ListLlms',
       ($0.Empty value) => value.writeToBuffer(),
       $1.LlmModelListResp.fromBuffer);
+  static final _$listEmbeddings =
+      $grpc.ClientMethod<$0.Empty, $1.ModelListResp>(
+          '/hi.ai.Model/ListEmbeddings',
+          ($0.Empty value) => value.writeToBuffer(),
+          $1.ModelListResp.fromBuffer);
   static final _$listStts = $grpc.ClientMethod<$0.Empty, $1.ListSTTResp>(
       '/hi.ai.Model/ListStts',
       ($0.Empty value) => value.writeToBuffer(),
@@ -85,6 +97,13 @@ abstract class ModelServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.Empty.fromBuffer(value),
         ($1.LlmModelListResp value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.Empty, $1.ModelListResp>(
+        'ListEmbeddings',
+        listEmbeddings_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.Empty.fromBuffer(value),
+        ($1.ModelListResp value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.Empty, $1.ListSTTResp>(
         'ListStts',
         listStts_Pre,
@@ -107,6 +126,14 @@ abstract class ModelServiceBase extends $grpc.Service {
   }
 
   $async.Future<$1.LlmModelListResp> listLlms(
+      $grpc.ServiceCall call, $0.Empty request);
+
+  $async.Future<$1.ModelListResp> listEmbeddings_Pre(
+      $grpc.ServiceCall $call, $async.Future<$0.Empty> $request) async {
+    return listEmbeddings($call, await $request);
+  }
+
+  $async.Future<$1.ModelListResp> listEmbeddings(
       $grpc.ServiceCall call, $0.Empty request);
 
   $async.Future<$1.ListSTTResp> listStts_Pre(

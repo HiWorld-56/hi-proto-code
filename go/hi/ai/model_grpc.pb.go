@@ -20,9 +20,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Model_ListLlms_FullMethodName = "/hi.ai.Model/ListLlms"
-	Model_ListStts_FullMethodName = "/hi.ai.Model/ListStts"
-	Model_ListTts_FullMethodName  = "/hi.ai.Model/ListTts"
+	Model_ListLlms_FullMethodName       = "/hi.ai.Model/ListLlms"
+	Model_ListEmbeddings_FullMethodName = "/hi.ai.Model/ListEmbeddings"
+	Model_ListStts_FullMethodName       = "/hi.ai.Model/ListStts"
+	Model_ListTts_FullMethodName        = "/hi.ai.Model/ListTts"
 )
 
 // ModelClient is the client API for Model service.
@@ -34,6 +35,7 @@ const (
 // 商户档:hiai web 与商户后台服务都会调。
 type ModelClient interface {
 	ListLlms(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*LlmModelListResp, error)
+	ListEmbeddings(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ModelListResp, error)
 	ListStts(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ListSTTResp, error)
 	ListTts(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ModelListResp, error)
 }
@@ -50,6 +52,16 @@ func (c *modelClient) ListLlms(ctx context.Context, in *emptypb.Empty, opts ...g
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(LlmModelListResp)
 	err := c.cc.Invoke(ctx, Model_ListLlms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *modelClient) ListEmbeddings(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ModelListResp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelListResp)
+	err := c.cc.Invoke(ctx, Model_ListEmbeddings_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -85,6 +97,7 @@ func (c *modelClient) ListTts(ctx context.Context, in *emptypb.Empty, opts ...gr
 // 商户档:hiai web 与商户后台服务都会调。
 type ModelServer interface {
 	ListLlms(context.Context, *emptypb.Empty) (*LlmModelListResp, error)
+	ListEmbeddings(context.Context, *emptypb.Empty) (*ModelListResp, error)
 	ListStts(context.Context, *emptypb.Empty) (*ListSTTResp, error)
 	ListTts(context.Context, *emptypb.Empty) (*ModelListResp, error)
 }
@@ -98,6 +111,9 @@ type UnimplementedModelServer struct{}
 
 func (UnimplementedModelServer) ListLlms(context.Context, *emptypb.Empty) (*LlmModelListResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListLlms not implemented")
+}
+func (UnimplementedModelServer) ListEmbeddings(context.Context, *emptypb.Empty) (*ModelListResp, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListEmbeddings not implemented")
 }
 func (UnimplementedModelServer) ListStts(context.Context, *emptypb.Empty) (*ListSTTResp, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListStts not implemented")
@@ -139,6 +155,24 @@ func _Model_ListLlms_Handler(srv interface{}, ctx context.Context, dec func(inte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ModelServer).ListLlms(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Model_ListEmbeddings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ModelServer).ListEmbeddings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Model_ListEmbeddings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ModelServer).ListEmbeddings(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -189,6 +223,10 @@ var Model_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListLlms",
 			Handler:    _Model_ListLlms_Handler,
+		},
+		{
+			MethodName: "ListEmbeddings",
+			Handler:    _Model_ListEmbeddings_Handler,
 		},
 		{
 			MethodName: "ListStts",

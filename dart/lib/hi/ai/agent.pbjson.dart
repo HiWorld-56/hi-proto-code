@@ -86,20 +86,44 @@ const ModelSet$json = {
       '10': 'tts',
       '17': true
     },
+    {
+      '1': 'embedding',
+      '3': 4,
+      '4': 1,
+      '5': 9,
+      '8': {},
+      '9': 3,
+      '10': 'embedding',
+      '17': true
+    },
+    {
+      '1': 'mem_model',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '8': {},
+      '9': 4,
+      '10': 'memModel',
+      '17': true
+    },
   ],
   '7': {},
   '8': [
     {'1': '_llm'},
     {'1': '_stt'},
     {'1': '_tts'},
+    {'1': '_embedding'},
+    {'1': '_mem_model'},
   ],
 };
 
 /// Descriptor for `ModelSet`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List modelSetDescriptor = $convert.base64Decode(
     'CghNb2RlbFNldBIbCgNsbG0YASABKAlCBJC1GANIAFIDbGxtiAEBEhsKA3N0dBgCIAEoCUIEkL'
-    'UYA0gBUgNzdHSIAQESGwoDdHRzGAMgASgJQgSQtRgDSAJSA3R0c4gBAToEmLUYA0IGCgRfbGxt'
-    'QgYKBF9zdHRCBgoEX3R0cw==');
+    'UYA0gBUgNzdHSIAQESGwoDdHRzGAMgASgJQgSQtRgDSAJSA3R0c4gBARInCgllbWJlZGRpbmcY'
+    'BCABKAlCBJC1GANIA1IJZW1iZWRkaW5niAEBEiYKCW1lbV9tb2RlbBgFIAEoCUIEkLUYA0gEUg'
+    'htZW1Nb2RlbIgBAToEmLUYA0IGCgRfbGxtQgYKBF9zdHRCBgoEX3R0c0IMCgpfZW1iZWRkaW5n'
+    'QgwKCl9tZW1fbW9kZWw=');
 
 @$core.Deprecated('Use agentConfigDescriptor instead')
 const AgentConfig$json = {
@@ -144,13 +168,23 @@ const AgentConfig$json = {
       '17': true
     },
     {
+      '1': 'use_mem',
+      '3': 5,
+      '4': 1,
+      '5': 8,
+      '8': {},
+      '9': 2,
+      '10': 'useMem',
+      '17': true
+    },
+    {
       '1': 'reasoning_level',
       '3': 6,
       '4': 1,
       '5': 14,
       '6': '.hi.ai.ReasoningLevel',
       '8': {},
-      '9': 2,
+      '9': 3,
       '10': 'reasoningLevel',
       '17': true
     },
@@ -159,6 +193,7 @@ const AgentConfig$json = {
   '8': [
     {'1': '_freedom'},
     {'1': '_qa_num'},
+    {'1': '_use_mem'},
     {'1': '_reasoning_level'},
   ],
 };
@@ -168,9 +203,10 @@ final $typed_data.Uint8List agentConfigDescriptor = $convert.base64Decode(
     'CgtBZ2VudENvbmZpZxIrCgZwcm9tcHQYASABKAsyDS5oaS5haS5Qcm9tcHRCBJC1GANSBnByb2'
     '1wdBIjCgdmcmVlZG9tGAIgASgCQgSQtRgDSABSB2ZyZWVkb22IAQESKwoFbW9kZWwYAyABKAsy'
     'Dy5oaS5haS5Nb2RlbFNldEIEkLUYA1IFbW9kZWwSIAoGcWFfbnVtGAQgASgFQgSQtRgDSAFSBX'
-    'FhTnVtiAEBElMKD3JlYXNvbmluZ19sZXZlbBgGIAEoDjIVLmhpLmFpLlJlYXNvbmluZ0xldmVs'
-    'Qg66SAeCAQQQASAAkLUYA0gCUg5yZWFzb25pbmdMZXZlbIgBAToEmLUYA0IKCghfZnJlZWRvbU'
-    'IJCgdfcWFfbnVtQhIKEF9yZWFzb25pbmdfbGV2ZWw=');
+    'FhTnVtiAEBEiIKB3VzZV9tZW0YBSABKAhCBJC1GANIAlIGdXNlTWVtiAEBElMKD3JlYXNvbmlu'
+    'Z19sZXZlbBgGIAEoDjIVLmhpLmFpLlJlYXNvbmluZ0xldmVsQg66SAeCAQQQASAAkLUYA0gDUg'
+    '5yZWFzb25pbmdMZXZlbIgBAToEmLUYA0IKCghfZnJlZWRvbUIJCgdfcWFfbnVtQgoKCF91c2Vf'
+    'bWVtQhIKEF9yZWFzb25pbmdfbGV2ZWw=');
 
 @$core.Deprecated('Use tokenUsageDescriptor instead')
 const TokenUsage$json = {
@@ -196,18 +232,30 @@ const TokenUsage$json = {
       '10': 'input',
       '17': true
     },
+    {
+      '1': 'mem',
+      '3': 3,
+      '4': 1,
+      '5': 5,
+      '8': {},
+      '9': 2,
+      '10': 'mem',
+      '17': true
+    },
   ],
   '7': {},
   '8': [
     {'1': '_output'},
     {'1': '_input'},
+    {'1': '_mem'},
   ],
 };
 
 /// Descriptor for `TokenUsage`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List tokenUsageDescriptor = $convert.base64Decode(
     'CgpUb2tlblVzYWdlEiEKBm91dHB1dBgBIAEoBUIEkLUYA0gAUgZvdXRwdXSIAQESHwoFaW5wdX'
-    'QYAiABKAVCBJC1GANIAVIFaW5wdXSIAQE6BJi1GANCCQoHX291dHB1dEIICgZfaW5wdXQ=');
+    'QYAiABKAVCBJC1GANIAVIFaW5wdXSIAQESGwoDbWVtGAMgASgFQgSQtRgDSAJSA21lbYgBAToE'
+    'mLUYA0IJCgdfb3V0cHV0QggKBl9pbnB1dEIGCgRfbWVt');
 
 @$core.Deprecated('Use agentInfoDescriptor instead')
 const AgentInfo$json = {

@@ -1662,6 +1662,494 @@ pub mod plugin_client {
     }
 }
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct StartReq {
+    /// 训练文件 uuid 列表(禁用数据表自增 id 跨端流转)
+    #[prost(string, repeated, tag = "1")]
+    pub uuids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// 智能体did
+    #[prost(string, optional, tag = "2")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct StatusReq {
+    /// 智能体did
+    #[prost(string, optional, tag = "1")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct StatusResp {
+    /// 训练状态,success-训练成功,failed-训练失败
+    #[prost(string, optional, tag = "1")]
+    pub status: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(int32, optional, tag = "2")]
+    pub mem_count: ::core::option::Option<i32>,
+    #[prost(int32, optional, tag = "3")]
+    pub slice_count: ::core::option::Option<i32>,
+    /// 训练状态描述
+    #[prost(string, optional, tag = "4")]
+    pub message: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ClearReq {
+    /// 智能体did
+    #[prost(string, optional, tag = "1")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct UploadFileReq {
+    /// 智能体did
+    #[prost(string, optional, tag = "1")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+    /// 文件名
+    #[prost(string, optional, tag = "2")]
+    pub filename: ::core::option::Option<::prost::alloc::string::String>,
+    /// 文件内容
+    #[prost(bytes = "vec", optional, tag = "3")]
+    pub content: ::core::option::Option<::prost::alloc::vec::Vec<u8>>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct TrainingFile {
+    /// 训练文件稳定标识(uuid;不暴露数据表自增 id)
+    #[prost(string, optional, tag = "1")]
+    pub uuid: ::core::option::Option<::prost::alloc::string::String>,
+    /// content（文件内容） / path / url
+    #[prost(string, optional, tag = "2")]
+    pub content: ::core::option::Option<::prost::alloc::string::String>,
+    /// 智能体did
+    #[prost(string, optional, tag = "3")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+    /// 文件名
+    #[prost(string, optional, tag = "4")]
+    pub title: ::core::option::Option<::prost::alloc::string::String>,
+    /// 文件大小
+    #[prost(int32, optional, tag = "5")]
+    pub size: ::core::option::Option<i32>,
+    /// 文件类型
+    #[prost(string, optional, tag = "6")]
+    pub r#type: ::core::option::Option<::prost::alloc::string::String>,
+    /// 是否已经训练
+    #[prost(bool, optional, tag = "7")]
+    pub is_use: ::core::option::Option<bool>,
+    /// 文件摘要
+    #[prost(string, optional, tag = "8")]
+    pub digest: ::core::option::Option<::prost::alloc::string::String>,
+    /// 训练时间
+    #[prost(int64, optional, tag = "9")]
+    pub training_time: ::core::option::Option<i64>,
+    /// 创建时间
+    #[prost(int64, optional, tag = "10")]
+    pub created_at: ::core::option::Option<i64>,
+    /// 更新时间
+    #[prost(int64, optional, tag = "11")]
+    pub updated_at: ::core::option::Option<i64>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ListFilesReq {
+    /// 智能体did
+    #[prost(string, optional, tag = "1")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+    /// true-返回已训练的文件, false-返回所有文件
+    #[prost(bool, optional, tag = "2")]
+    pub r#use: ::core::option::Option<bool>,
+    #[prost(message, optional, tag = "3")]
+    pub pagination: ::core::option::Option<super::Pagination>,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListFilesResp {
+    #[prost(int32, optional, tag = "1")]
+    pub total: ::core::option::Option<i32>,
+    #[prost(message, repeated, tag = "2")]
+    pub list: ::prost::alloc::vec::Vec<TrainingFile>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DeleteFilesReq {
+    /// 智能体did
+    #[prost(string, optional, tag = "1")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+    /// 训练文件 uuid 列表
+    #[prost(string, repeated, tag = "2")]
+    pub uuids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DeleteFilesByAgentsReq {
+    /// 智能体did列表
+    #[prost(string, repeated, tag = "1")]
+    pub agents: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+/// 下载训练文件原件。训练资料存**私有桶**(商户私产,不公开读),所以拿不到可直下的 url,
+/// 必须经这里带归属校验取字节 —— 与插件脚本的 DownloadScript 同一套路。
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DownloadFileReq {
+    /// agent did(校验归属)
+    #[prost(string, optional, tag = "1")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+    /// 训练文件 uuid
+    #[prost(string, optional, tag = "2")]
+    pub uuid: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DownloadFileResp {
+    #[prost(bytes = "vec", optional, tag = "1")]
+    pub content: ::core::option::Option<::prost::alloc::vec::Vec<u8>>,
+    /// 建议的文件名
+    #[prost(string, optional, tag = "2")]
+    pub name: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetFileReq {
+    /// 训练文件 uuid
+    #[prost(string, optional, tag = "1")]
+    pub uuid: ::core::option::Option<::prost::alloc::string::String>,
+    /// 智能体did(供 club/ai 两级归属校验;club 按 agent 查本方用户是否拥有该 agent)
+    #[prost(string, optional, tag = "2")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct GetFileResp {
+    #[prost(message, optional, tag = "1")]
+    pub file: ::core::option::Option<TrainingFile>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct UpdateContentReq {
+    #[prost(string, optional, tag = "1")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+    /// 训练文件 uuid
+    #[prost(string, optional, tag = "2")]
+    pub uuid: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "3")]
+    pub content: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CreateContentReq {
+    #[prost(string, optional, tag = "1")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "2")]
+    pub content: ::core::option::Option<::prost::alloc::string::String>,
+    /// 文件名。**可不传** —— 不传时后端按内容前 10 字派生一个。
+    ///
+    /// 为什么要收:文本训练在前端是让用户自己起名的(上传文件那条路天然带文件名),
+    /// 而派生出来的"前10字…"在列表里全是一个样,用户根本认不出自己传的是哪份。
+    /// 之前这一栏前端一直在传,后端没有这个字段 —— 请求照发、**字段静默丢掉**,
+    /// 谁都没发现(这正是 codegen/check_web_routes.py 存在的理由)。
+    #[prost(string, optional, tag = "3")]
+    pub title: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CreateContentResp {
+    #[prost(message, optional, tag = "1")]
+    pub file: ::core::option::Option<TrainingFile>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct EditDigestReq {
+    /// 训练文件 uuid
+    #[prost(string, optional, tag = "1")]
+    pub uuid: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "2")]
+    pub agent: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "3")]
+    pub digest: ::core::option::Option<::prost::alloc::string::String>,
+}
+/// Generated client implementations.
+pub mod training_client {
+    #![allow(
+        unused_variables,
+        dead_code,
+        missing_docs,
+        clippy::wildcard_imports,
+        clippy::let_unit_value,
+    )]
+    use tonic::codegen::*;
+    use tonic::codegen::http::Uri;
+    /// 训练/记忆(主体=训练)。商户档:**hiai 自己的 web 与三方商户后台都会调**,
+    /// 故 token 与 apikey 都要收,两者解出同一个商户 did。
+    ///
+    /// 去 stutter:Training.TrainingAgent/TrainingStatus/TrainingClear → Start/Status/Clear;
+    /// 文件类方法的 "Agent" 是入参不是主体 → ListAgentFiles → ListFiles 等。
+    ///
+    /// ⚠️ 后端接线必修(越权):DeleteFile 按 req.id 取到就删,**不校验该文件 UserDid == 调用者**。
+    #[derive(Debug, Clone)]
+    pub struct TrainingClient<T> {
+        inner: tonic::client::Grpc<T>,
+    }
+    impl TrainingClient<tonic::transport::Channel> {
+        /// Attempt to create a new client by connecting to a given endpoint.
+        pub async fn connect<D>(dst: D) -> Result<Self, tonic::transport::Error>
+        where
+            D: TryInto<tonic::transport::Endpoint>,
+            D::Error: Into<StdError>,
+        {
+            let conn = tonic::transport::Endpoint::new(dst)?.connect().await?;
+            Ok(Self::new(conn))
+        }
+    }
+    impl<T> TrainingClient<T>
+    where
+        T: tonic::client::GrpcService<tonic::body::Body>,
+        T::Error: Into<StdError>,
+        T::ResponseBody: Body<Data = Bytes> + std::marker::Send + 'static,
+        <T::ResponseBody as Body>::Error: Into<StdError> + std::marker::Send,
+    {
+        pub fn new(inner: T) -> Self {
+            let inner = tonic::client::Grpc::new(inner);
+            Self { inner }
+        }
+        pub fn with_origin(inner: T, origin: Uri) -> Self {
+            let inner = tonic::client::Grpc::with_origin(inner, origin);
+            Self { inner }
+        }
+        pub fn with_interceptor<F>(
+            inner: T,
+            interceptor: F,
+        ) -> TrainingClient<InterceptedService<T, F>>
+        where
+            F: tonic::service::Interceptor,
+            T::ResponseBody: Default,
+            T: tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+                Response = http::Response<
+                    <T as tonic::client::GrpcService<tonic::body::Body>>::ResponseBody,
+                >,
+            >,
+            <T as tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+            >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
+        {
+            TrainingClient::new(InterceptedService::new(inner, interceptor))
+        }
+        /// Compress requests with the given encoding.
+        ///
+        /// This requires the server to support it otherwise it might respond with an
+        /// error.
+        #[must_use]
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.send_compressed(encoding);
+            self
+        }
+        /// Enable decompressing responses.
+        #[must_use]
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.accept_compressed(encoding);
+            self
+        }
+        /// Limits the maximum size of a decoded message.
+        ///
+        /// Default: `4MB`
+        #[must_use]
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_decoding_message_size(limit);
+            self
+        }
+        /// Limits the maximum size of an encoded message.
+        ///
+        /// Default: `usize::MAX`
+        #[must_use]
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_encoding_message_size(limit);
+            self
+        }
+        /// ── 训练任务 ──
+        pub async fn start(
+            &mut self,
+            request: impl tonic::IntoRequest<super::StartReq>,
+        ) -> std::result::Result<tonic::Response<::pbjson_types::Empty>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static("/hi.ai.Training/Start");
+            let mut req = request.into_request();
+            req.extensions_mut().insert(GrpcMethod::new("hi.ai.Training", "Start"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn status(
+            &mut self,
+            request: impl tonic::IntoRequest<super::StatusReq>,
+        ) -> std::result::Result<tonic::Response<super::StatusResp>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static("/hi.ai.Training/Status");
+            let mut req = request.into_request();
+            req.extensions_mut().insert(GrpcMethod::new("hi.ai.Training", "Status"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn clear(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ClearReq>,
+        ) -> std::result::Result<tonic::Response<::pbjson_types::Empty>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static("/hi.ai.Training/Clear");
+            let mut req = request.into_request();
+            req.extensions_mut().insert(GrpcMethod::new("hi.ai.Training", "Clear"));
+            self.inner.unary(req, path, codec).await
+        }
+        /// ── 训练文件 ──
+        pub async fn list_files(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListFilesReq>,
+        ) -> std::result::Result<tonic::Response<super::ListFilesResp>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static("/hi.ai.Training/ListFiles");
+            let mut req = request.into_request();
+            req.extensions_mut().insert(GrpcMethod::new("hi.ai.Training", "ListFiles"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn get_file(
+            &mut self,
+            request: impl tonic::IntoRequest<super::GetFileReq>,
+        ) -> std::result::Result<tonic::Response<super::GetFileResp>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static("/hi.ai.Training/GetFile");
+            let mut req = request.into_request();
+            req.extensions_mut().insert(GrpcMethod::new("hi.ai.Training", "GetFile"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn delete_files(
+            &mut self,
+            request: impl tonic::IntoRequest<super::DeleteFilesReq>,
+        ) -> std::result::Result<tonic::Response<::pbjson_types::Empty>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/hi.ai.Training/DeleteFiles",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("hi.ai.Training", "DeleteFiles"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn delete_files_by_agents(
+            &mut self,
+            request: impl tonic::IntoRequest<super::DeleteFilesByAgentsReq>,
+        ) -> std::result::Result<tonic::Response<::pbjson_types::Empty>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/hi.ai.Training/DeleteFilesByAgents",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("hi.ai.Training", "DeleteFilesByAgents"));
+            self.inner.unary(req, path, codec).await
+        }
+        /// ── 文本记忆条目 ──
+        pub async fn create_content(
+            &mut self,
+            request: impl tonic::IntoRequest<super::CreateContentReq>,
+        ) -> std::result::Result<
+            tonic::Response<super::CreateContentResp>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/hi.ai.Training/CreateContent",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("hi.ai.Training", "CreateContent"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn update_content(
+            &mut self,
+            request: impl tonic::IntoRequest<super::UpdateContentReq>,
+        ) -> std::result::Result<tonic::Response<::pbjson_types::Empty>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/hi.ai.Training/UpdateContent",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("hi.ai.Training", "UpdateContent"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn edit_digest(
+            &mut self,
+            request: impl tonic::IntoRequest<super::EditDigestReq>,
+        ) -> std::result::Result<tonic::Response<::pbjson_types::Empty>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/hi.ai.Training/EditDigest",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut().insert(GrpcMethod::new("hi.ai.Training", "EditDigest"));
+            self.inner.unary(req, path, codec).await
+        }
+    }
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SynthesizeReq {
     #[prost(string, optional, tag = "1")]
     pub text: ::core::option::Option<::prost::alloc::string::String>,
@@ -1903,7 +2391,7 @@ pub struct LlmModelListResp {
     #[prost(message, repeated, tag = "1")]
     pub models: ::prost::alloc::vec::Vec<LlmModel>,
 }
-/// 通用模型列表(TTS 使用 —— 都只是一串模型名)。
+/// 通用模型列表(LLM/Embedding/TTS 共用 —— 都只是一串模型名)。
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ModelListResp {
     #[prost(string, repeated, tag = "1")]
@@ -2074,6 +2562,27 @@ pub mod model_client {
             req.extensions_mut().insert(GrpcMethod::new("hi.ai.Model", "ListLlms"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn list_embeddings(
+            &mut self,
+            request: impl tonic::IntoRequest<::pbjson_types::Empty>,
+        ) -> std::result::Result<tonic::Response<super::ModelListResp>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/hi.ai.Model/ListEmbeddings",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("hi.ai.Model", "ListEmbeddings"));
+            self.inner.unary(req, path, codec).await
+        }
         pub async fn list_stts(
             &mut self,
             request: impl tonic::IntoRequest<::pbjson_types::Empty>,
@@ -2130,10 +2639,16 @@ pub struct ModelSet {
     pub stt: ::core::option::Option<::prost::alloc::string::String>,
     #[prost(string, optional, tag = "3")]
     pub tts: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, optional, tag = "4")]
+    pub embedding: ::core::option::Option<::prost::alloc::string::String>,
+    /// 记忆模型:与其它模型配置同处,经 Agent.Edit 设置(原 Training.SetMemModel/GetMemModel 已删,别再开第二条写路径)
+    #[prost(string, optional, tag = "5")]
+    pub mem_model: ::core::option::Option<::prost::alloc::string::String>,
 }
 /// 智能体配置。
 ///
 /// ⚠️ **插件没有总开关**:有 plugin 权限 = 插件模块就是开的;是否生效由每个脚本自己的 enabled 决定
+/// (原 use_plugin 已删)。故这里只剩 use_mem 一个总开关 —— 记忆模块待重构,重构前暂留。
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AgentConfig {
     #[prost(message, optional, tag = "1")]
@@ -2146,6 +2661,10 @@ pub struct AgentConfig {
     /// 上下文组数
     #[prost(int32, optional, tag = "4")]
     pub qa_num: ::core::option::Option<i32>,
+    /// 启用记忆（启用训练数据）。optional:Edit 局部更新——不传=不动,避免只改别的字段时把记忆误关。
+    #[prost(bool, optional, tag = "5")]
+    pub use_mem: ::core::option::Option<bool>,
+    /// 启用需 mem 权限(use-side 判);记忆开关的唯一写入口就是 Agent.Edit(原 SetSwitches 已移除)。
     /// 不传=不改；NONE 表示明确关闭。模型允许哪些等级由 Model.ListLlms 返回，不能用 UNSPECIFIED 代替未传。
     #[prost(enumeration = "ReasoningLevel", optional, tag = "6")]
     pub reasoning_level: ::core::option::Option<i32>,
@@ -2159,6 +2678,9 @@ pub struct TokenUsage {
     /// 模型输入时消耗的token数
     #[prost(int32, optional, tag = "2")]
     pub input: ::core::option::Option<i32>,
+    /// 训练消耗的token数
+    #[prost(int32, optional, tag = "3")]
+    pub mem: ::core::option::Option<i32>,
 }
 /// 机器人本身的信息。
 ///
@@ -2790,7 +3312,7 @@ pub struct NewSessionResp {
 /// · 不满足 → **NotFound**「会话不存在」(不替人确认别人的会话存在)。
 ///
 /// ⚠️ `caller` / `master` 是**商户替用户说的话**,hi-ai 信商户、不信用户 —— 所以 hi.club 的同名入参
-/// **故意没有**此字段(club 用自己的 Req 类型,由服务端按登录主体与 masterOf 现填)。
+/// **故意没有**这两个字段(club 用自己的 Req 类型,由服务端按登录主体与 masterOf 现填)。
 /// 清空时 caller 不传表示商户操作：机器人格式 cid 只校验该机器人属于本商户。
 /// 商户负责自己的用户/群权限；传 caller 仍按上述本人/主人判据，普通 cid 仍校验归属。
 /// 此授权仅用于清空，不放宽读取、追加、生成或续跑。
@@ -2914,6 +3436,9 @@ pub struct ChatReq {
     /// 发 type="echoToolCalls" 帧:模型调了哪个函数、传了什么参数、工具返回什么
     #[prost(bool, optional, tag = "9")]
     pub echo_tool_calls: ::core::option::Option<bool>,
+    /// 发 type="echoMemory" 帧:本轮命中的记忆片段(旧名 return_training_data)
+    #[prost(bool, optional, tag = "10")]
+    pub echo_memory: ::core::option::Option<bool>,
     /// 发 type="echoContext" 帧:**这次真正喂给模型的那份上下文**(系统提示词,已含【插件】段 +
     /// 按 qa_num 截出的历史;**不含本轮提问**),即 GetCompleteMessage 产物里本轮提问之前的那部分。调不准的时候要看的就是它 ——
     /// 光看历史列表看不出实际截了几轮、系统提示词长什么样、记忆片段拼没拼进去。
@@ -2960,13 +3485,16 @@ pub struct ChatReq {
     /// ── 这一轮能用哪些能力(**调用方定**;hi.ai 没有权限概念,照做不判)──────────────
     ///
     /// 权限是商户自己的规则(多个商户各管各的),hi.ai 只是机器人容器。club 按它自己存的机器人权限,
-    /// **每一条 ChatReq 都显式填**此字段(见 hi/club/permission.proto)。
+    /// **每一条 ChatReq 都显式填**这两个字段(见 hi/club/permission.proto)。
     /// **不传 = 允许**:商户直接调 hi.ai 时,机器人就是它自己的,用不用由它自己决定。
     /// 只管这一轮;续跑(Resume)沿用发起那一轮的结论。
     ///
     /// false:插件不挂进 tools(撤了插件权限)
     #[prost(bool, optional, tag = "16")]
     pub allow_plugins: ::core::option::Option<bool>,
+    /// false:记忆片段不拼进上下文(撤了记忆权限)
+    #[prost(bool, optional, tag = "17")]
+    pub allow_mem: ::core::option::Option<bool>,
 }
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ToolCallResult {
@@ -3066,6 +3594,7 @@ pub struct ChatResp {
 /// event         —— 进度提示("正在执行插件..."),给人看的,别拿它做流程判断
 /// toolCalls     —— **指令**:轮到客户端执行工具了。见下,不可关
 /// echoToolCalls —— 回显:模型调了哪个函数、传了什么参数、工具返回什么(由 echo_tool_calls 打开)
+/// echoMemory    —— 回显:本轮命中的记忆片段(由 echo_memory 打开)
 /// echoContext   —— 回显:这次真正喂给模型的上下文(系统提示词含【插件】段 + 截出的历史,不含本轮提问;由 echo_context 打开)
 ///
 /// ⚠️ **`msg` 里是完整答复,不是 token 分片。** 服务端跑完整个循环、Finish 之后
@@ -3572,7 +4101,7 @@ pub mod source_client {
     ///
     /// hi.ai 的资源分两类:
     ///
-    /// 1. **商户私产**(插件脚本):落 hiai 私有桶,不公开读,取用经 Download 带归属校验;
+    /// 1. **商户私产**(插件脚本、训练资料):落 hiai 私有桶,不公开读,取用经 Download 带归属校验;
     /// 1. **临时媒体**(聊天/AI 产出的图等):落共享 temp 桶,14 天自动过期、公开读,与 hiclub 同桶。
     ///   桶/目录/命名是 handler 内部封装,对 hi-source 只用其原子 Put(不外泄 hi-source 的接口)。
     #[derive(Debug, Clone)]
@@ -3729,6 +4258,27 @@ pub mod source_client {
                 .insert(GrpcMethod::new("hi.ai.Source", "DownloadScript"));
             self.inner.unary(req, path, codec).await
         }
+        pub async fn upload_training_file(
+            &mut self,
+            request: impl tonic::IntoRequest<super::UploadFileReq>,
+        ) -> std::result::Result<tonic::Response<::pbjson_types::Empty>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/hi.ai.Source/UploadTrainingFile",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("hi.ai.Source", "UploadTrainingFile"));
+            self.inner.unary(req, path, codec).await
+        }
         /// ── 插件的**展示资源** → hiai/pub/,**公开读** ────────────────────────────
         /// 图标和简介图是网页上 <img src> 直接加载的,不公开读就是 403。它们**不是商户私产**,
         /// 分类的依据是"给谁看",不是"都属于插件" —— 曾经和脚本 zip 混在同一个 hiai/plugin/ 前缀里,
@@ -3777,6 +4327,30 @@ pub mod source_client {
             let mut req = request.into_request();
             req.extensions_mut()
                 .insert(GrpcMethod::new("hi.ai.Source", "UploadSummary"));
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn download_training_file(
+            &mut self,
+            request: impl tonic::IntoRequest<super::DownloadFileReq>,
+        ) -> std::result::Result<
+            tonic::Response<super::DownloadFileResp>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/hi.ai.Source/DownloadTrainingFile",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(GrpcMethod::new("hi.ai.Source", "DownloadTrainingFile"));
             self.inner.unary(req, path, codec).await
         }
         pub async fn upload_temp(

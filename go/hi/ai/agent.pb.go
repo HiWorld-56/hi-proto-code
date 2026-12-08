@@ -84,6 +84,8 @@ type ModelSet struct {
 	Llm           *string                `protobuf:"bytes,1,opt,name=llm,proto3,oneof" json:"llm,omitempty"`
 	Stt           *string                `protobuf:"bytes,2,opt,name=stt,proto3,oneof" json:"stt,omitempty"`
 	Tts           *string                `protobuf:"bytes,3,opt,name=tts,proto3,oneof" json:"tts,omitempty"`
+	Embedding     *string                `protobuf:"bytes,4,opt,name=embedding,proto3,oneof" json:"embedding,omitempty"`
+	MemModel      *string                `protobuf:"bytes,5,opt,name=mem_model,json=memModel,proto3,oneof" json:"mem_model,omitempty"` // 记忆模型:与其它模型配置同处,经 Agent.Edit 设置(原 Training.SetMemModel/GetMemModel 已删,别再开第二条写路径)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -139,15 +141,33 @@ func (x *ModelSet) GetTts() string {
 	return ""
 }
 
+func (x *ModelSet) GetEmbedding() string {
+	if x != nil && x.Embedding != nil {
+		return *x.Embedding
+	}
+	return ""
+}
+
+func (x *ModelSet) GetMemModel() string {
+	if x != nil && x.MemModel != nil {
+		return *x.MemModel
+	}
+	return ""
+}
+
 // 智能体配置。
 //
 // ⚠️ **插件没有总开关**:有 plugin 权限 = 插件模块就是开的;是否生效由每个脚本自己的 enabled 决定
+//
+//	(原 use_plugin 已删)。故这里只剩 use_mem 一个总开关 —— 记忆模块待重构,重构前暂留。
 type AgentConfig struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	Prompt  *Prompt                `protobuf:"bytes,1,opt,name=prompt,proto3" json:"prompt,omitempty"`
 	Freedom *float32               `protobuf:"fixed32,2,opt,name=freedom,proto3,oneof" json:"freedom,omitempty"` // 控制模型输出的随机性，值越大越随机
 	Model   *ModelSet              `protobuf:"bytes,3,opt,name=model,proto3" json:"model,omitempty"`
-	QaNum   *int32                 `protobuf:"varint,4,opt,name=qa_num,json=qaNum,proto3,oneof" json:"qa_num,omitempty"` // 上下文组数
+	QaNum   *int32                 `protobuf:"varint,4,opt,name=qa_num,json=qaNum,proto3,oneof" json:"qa_num,omitempty"`    // 上下文组数
+	UseMem  *bool                  `protobuf:"varint,5,opt,name=use_mem,json=useMem,proto3,oneof" json:"use_mem,omitempty"` // 启用记忆（启用训练数据）。optional:Edit 局部更新——不传=不动,避免只改别的字段时把记忆误关。
+	// 启用需 mem 权限(use-side 判);记忆开关的唯一写入口就是 Agent.Edit(原 SetSwitches 已移除)。
 	// 不传=不改；NONE 表示明确关闭。模型允许哪些等级由 Model.ListLlms 返回，不能用 UNSPECIFIED 代替未传。
 	ReasoningLevel *ReasoningLevel `protobuf:"varint,6,opt,name=reasoning_level,json=reasoningLevel,proto3,enum=hi.ai.ReasoningLevel,oneof" json:"reasoning_level,omitempty"`
 	unknownFields  protoimpl.UnknownFields
@@ -212,6 +232,13 @@ func (x *AgentConfig) GetQaNum() int32 {
 	return 0
 }
 
+func (x *AgentConfig) GetUseMem() bool {
+	if x != nil && x.UseMem != nil {
+		return *x.UseMem
+	}
+	return false
+}
+
 func (x *AgentConfig) GetReasoningLevel() ReasoningLevel {
 	if x != nil && x.ReasoningLevel != nil {
 		return *x.ReasoningLevel
@@ -224,6 +251,7 @@ type TokenUsage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Output        *int32                 `protobuf:"varint,1,opt,name=output,proto3,oneof" json:"output,omitempty"` // 模型生成输出时消耗的token数。
 	Input         *int32                 `protobuf:"varint,2,opt,name=input,proto3,oneof" json:"input,omitempty"`   // 模型输入时消耗的token数
+	Mem           *int32                 `protobuf:"varint,3,opt,name=mem,proto3,oneof" json:"mem,omitempty"`       // 训练消耗的token数
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -268,6 +296,13 @@ func (x *TokenUsage) GetOutput() int32 {
 func (x *TokenUsage) GetInput() int32 {
 	if x != nil && x.Input != nil {
 		return *x.Input
+	}
+	return 0
+}
+
+func (x *TokenUsage) GetMem() int32 {
+	if x != nil && x.Mem != nil {
+		return *x.Mem
 	}
 	return 0
 }
@@ -1117,30 +1152,41 @@ const file_hi_ai_agent_proto_rawDesc = "" +
 	"\x06system\x18\x01 \x01(\tB\x04\x90\xb5\x18\x03H\x00R\x06system\x88\x01\x01\x12\x1d\n" +
 	"\x04user\x18\x02 \x01(\tB\x04\x90\xb5\x18\x03H\x01R\x04user\x88\x01\x01:\x04\x98\xb5\x18\x03B\t\n" +
 	"\a_systemB\a\n" +
-	"\x05_user\"\x7f\n" +
+	"\x05_user\"\xec\x01\n" +
 	"\bModelSet\x12\x1b\n" +
 	"\x03llm\x18\x01 \x01(\tB\x04\x90\xb5\x18\x03H\x00R\x03llm\x88\x01\x01\x12\x1b\n" +
 	"\x03stt\x18\x02 \x01(\tB\x04\x90\xb5\x18\x03H\x01R\x03stt\x88\x01\x01\x12\x1b\n" +
-	"\x03tts\x18\x03 \x01(\tB\x04\x90\xb5\x18\x03H\x02R\x03tts\x88\x01\x01:\x04\x98\xb5\x18\x03B\x06\n" +
+	"\x03tts\x18\x03 \x01(\tB\x04\x90\xb5\x18\x03H\x02R\x03tts\x88\x01\x01\x12'\n" +
+	"\tembedding\x18\x04 \x01(\tB\x04\x90\xb5\x18\x03H\x03R\tembedding\x88\x01\x01\x12&\n" +
+	"\tmem_model\x18\x05 \x01(\tB\x04\x90\xb5\x18\x03H\x04R\bmemModel\x88\x01\x01:\x04\x98\xb5\x18\x03B\x06\n" +
 	"\x04_llmB\x06\n" +
 	"\x04_sttB\x06\n" +
-	"\x04_tts\"\xb4\x02\n" +
+	"\x04_ttsB\f\n" +
+	"\n" +
+	"_embeddingB\f\n" +
+	"\n" +
+	"_mem_model\"\xe4\x02\n" +
 	"\vAgentConfig\x12+\n" +
 	"\x06prompt\x18\x01 \x01(\v2\r.hi.ai.PromptB\x04\x90\xb5\x18\x03R\x06prompt\x12#\n" +
 	"\afreedom\x18\x02 \x01(\x02B\x04\x90\xb5\x18\x03H\x00R\afreedom\x88\x01\x01\x12+\n" +
 	"\x05model\x18\x03 \x01(\v2\x0f.hi.ai.ModelSetB\x04\x90\xb5\x18\x03R\x05model\x12 \n" +
-	"\x06qa_num\x18\x04 \x01(\x05B\x04\x90\xb5\x18\x03H\x01R\x05qaNum\x88\x01\x01\x12S\n" +
-	"\x0freasoning_level\x18\x06 \x01(\x0e2\x15.hi.ai.ReasoningLevelB\x0e\xbaH\a\x82\x01\x04\x10\x01 \x00\x90\xb5\x18\x03H\x02R\x0ereasoningLevel\x88\x01\x01:\x04\x98\xb5\x18\x03B\n" +
+	"\x06qa_num\x18\x04 \x01(\x05B\x04\x90\xb5\x18\x03H\x01R\x05qaNum\x88\x01\x01\x12\"\n" +
+	"\ause_mem\x18\x05 \x01(\bB\x04\x90\xb5\x18\x03H\x02R\x06useMem\x88\x01\x01\x12S\n" +
+	"\x0freasoning_level\x18\x06 \x01(\x0e2\x15.hi.ai.ReasoningLevelB\x0e\xbaH\a\x82\x01\x04\x10\x01 \x00\x90\xb5\x18\x03H\x03R\x0ereasoningLevel\x88\x01\x01:\x04\x98\xb5\x18\x03B\n" +
 	"\n" +
 	"\b_freedomB\t\n" +
-	"\a_qa_numB\x12\n" +
-	"\x10_reasoning_level\"k\n" +
+	"\a_qa_numB\n" +
+	"\n" +
+	"\b_use_memB\x12\n" +
+	"\x10_reasoning_level\"\x90\x01\n" +
 	"\n" +
 	"TokenUsage\x12!\n" +
 	"\x06output\x18\x01 \x01(\x05B\x04\x90\xb5\x18\x03H\x00R\x06output\x88\x01\x01\x12\x1f\n" +
-	"\x05input\x18\x02 \x01(\x05B\x04\x90\xb5\x18\x03H\x01R\x05input\x88\x01\x01:\x04\x98\xb5\x18\x03B\t\n" +
+	"\x05input\x18\x02 \x01(\x05B\x04\x90\xb5\x18\x03H\x01R\x05input\x88\x01\x01\x12\x1b\n" +
+	"\x03mem\x18\x03 \x01(\x05B\x04\x90\xb5\x18\x03H\x02R\x03mem\x88\x01\x01:\x04\x98\xb5\x18\x03B\t\n" +
 	"\a_outputB\b\n" +
-	"\x06_input\"\xaa\x02\n" +
+	"\x06_inputB\x06\n" +
+	"\x04_mem\"\xaa\x02\n" +
 	"\tAgentInfo\x12$\n" +
 	"\x04base\x18\x01 \x01(\v2\n" +
 	".hi.EntityB\x04\x90\xb5\x18\x01R\x04base\x120\n" +

@@ -26,14 +26,16 @@ var File_hi_ai_source_proto protoreflect.FileDescriptor
 
 const file_hi_ai_source_proto_rawDesc = "" +
 	"\n" +
-	"\x12hi/ai/source.proto\x12\x05hi.ai\x1a\x1bgoogle/protobuf/empty.proto\x1a\x12hi/ai/plugin.proto\x1a\x0fhi/common.proto\x1a\x10hi/options.proto2\xaf\x03\n" +
+	"\x12hi/ai/source.proto\x12\x05hi.ai\x1a\x1bgoogle/protobuf/empty.proto\x1a\x12hi/ai/plugin.proto\x1a\x14hi/ai/training.proto\x1a\x0fhi/common.proto\x1a\x10hi/options.proto2\xca\x04\n" +
 	"\x06Source\x124\n" +
 	"\fUploadScript\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12B\n" +
 	"\x12UploadScriptStream\x12\x13.hi.UploadStreamReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03(\x01\x12L\n" +
-	"\x0eDownloadScript\x12\x18.hi.ai.DownloadScriptReq\x1a\x19.hi.ai.DownloadScriptResp\"\x05\x8a\xb5\x18\x01\x03\x122\n" +
+	"\x0eDownloadScript\x12\x18.hi.ai.DownloadScriptReq\x1a\x19.hi.ai.DownloadScriptResp\"\x05\x8a\xb5\x18\x01\x03\x12I\n" +
+	"\x12UploadTrainingFile\x12\x14.hi.ai.UploadFileReq\x1a\x16.google.protobuf.Empty\"\x05\x8a\xb5\x18\x01\x03\x122\n" +
 	"\n" +
 	"UploadLogo\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x125\n" +
-	"\rUploadSummary\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x122\n" +
+	"\rUploadSummary\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12N\n" +
+	"\x14DownloadTrainingFile\x12\x16.hi.ai.DownloadFileReq\x1a\x17.hi.ai.DownloadFileResp\"\x05\x8a\xb5\x18\x01\x03\x122\n" +
 	"\n" +
 	"UploadTemp\x12\r.hi.UploadReq\x1a\x0e.hi.UploadResp\"\x05\x8a\xb5\x18\x01\x03\x12>\n" +
 	"\x06Delete\x12\x15.hi.DeleteResourceReq\x1a\x16.google.protobuf.Empty\"\x05\x8a\xb5\x18\x01\x03Bv\n" +
@@ -43,28 +45,35 @@ var file_hi_ai_source_proto_goTypes = []any{
 	(*hi.UploadReq)(nil),         // 0: hi.UploadReq
 	(*hi.UploadStreamReq)(nil),   // 1: hi.UploadStreamReq
 	(*DownloadScriptReq)(nil),    // 2: hi.ai.DownloadScriptReq
-	(*hi.DeleteResourceReq)(nil), // 3: hi.DeleteResourceReq
-	(*hi.UploadResp)(nil),        // 4: hi.UploadResp
-	(*DownloadScriptResp)(nil),   // 5: hi.ai.DownloadScriptResp
-	(*emptypb.Empty)(nil),        // 6: google.protobuf.Empty
+	(*UploadFileReq)(nil),        // 3: hi.ai.UploadFileReq
+	(*DownloadFileReq)(nil),      // 4: hi.ai.DownloadFileReq
+	(*hi.DeleteResourceReq)(nil), // 5: hi.DeleteResourceReq
+	(*hi.UploadResp)(nil),        // 6: hi.UploadResp
+	(*DownloadScriptResp)(nil),   // 7: hi.ai.DownloadScriptResp
+	(*emptypb.Empty)(nil),        // 8: google.protobuf.Empty
+	(*DownloadFileResp)(nil),     // 9: hi.ai.DownloadFileResp
 }
 var file_hi_ai_source_proto_depIdxs = []int32{
 	0, // 0: hi.ai.Source.UploadScript:input_type -> hi.UploadReq
 	1, // 1: hi.ai.Source.UploadScriptStream:input_type -> hi.UploadStreamReq
 	2, // 2: hi.ai.Source.DownloadScript:input_type -> hi.ai.DownloadScriptReq
-	0, // 3: hi.ai.Source.UploadLogo:input_type -> hi.UploadReq
-	0, // 4: hi.ai.Source.UploadSummary:input_type -> hi.UploadReq
-	0, // 5: hi.ai.Source.UploadTemp:input_type -> hi.UploadReq
-	3, // 6: hi.ai.Source.Delete:input_type -> hi.DeleteResourceReq
-	4, // 7: hi.ai.Source.UploadScript:output_type -> hi.UploadResp
-	4, // 8: hi.ai.Source.UploadScriptStream:output_type -> hi.UploadResp
-	5, // 9: hi.ai.Source.DownloadScript:output_type -> hi.ai.DownloadScriptResp
-	4, // 10: hi.ai.Source.UploadLogo:output_type -> hi.UploadResp
-	4, // 11: hi.ai.Source.UploadSummary:output_type -> hi.UploadResp
-	4, // 12: hi.ai.Source.UploadTemp:output_type -> hi.UploadResp
-	6, // 13: hi.ai.Source.Delete:output_type -> google.protobuf.Empty
-	7, // [7:14] is the sub-list for method output_type
-	0, // [0:7] is the sub-list for method input_type
+	3, // 3: hi.ai.Source.UploadTrainingFile:input_type -> hi.ai.UploadFileReq
+	0, // 4: hi.ai.Source.UploadLogo:input_type -> hi.UploadReq
+	0, // 5: hi.ai.Source.UploadSummary:input_type -> hi.UploadReq
+	4, // 6: hi.ai.Source.DownloadTrainingFile:input_type -> hi.ai.DownloadFileReq
+	0, // 7: hi.ai.Source.UploadTemp:input_type -> hi.UploadReq
+	5, // 8: hi.ai.Source.Delete:input_type -> hi.DeleteResourceReq
+	6, // 9: hi.ai.Source.UploadScript:output_type -> hi.UploadResp
+	6, // 10: hi.ai.Source.UploadScriptStream:output_type -> hi.UploadResp
+	7, // 11: hi.ai.Source.DownloadScript:output_type -> hi.ai.DownloadScriptResp
+	8, // 12: hi.ai.Source.UploadTrainingFile:output_type -> google.protobuf.Empty
+	6, // 13: hi.ai.Source.UploadLogo:output_type -> hi.UploadResp
+	6, // 14: hi.ai.Source.UploadSummary:output_type -> hi.UploadResp
+	9, // 15: hi.ai.Source.DownloadTrainingFile:output_type -> hi.ai.DownloadFileResp
+	6, // 16: hi.ai.Source.UploadTemp:output_type -> hi.UploadResp
+	8, // 17: hi.ai.Source.Delete:output_type -> google.protobuf.Empty
+	9, // [9:18] is the sub-list for method output_type
+	0, // [0:9] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -76,6 +85,7 @@ func file_hi_ai_source_proto_init() {
 		return
 	}
 	file_hi_ai_plugin_proto_init()
+	file_hi_ai_training_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
