@@ -2558,3 +2558,117 @@ impl Emotion {
         }
     }
 }
+/// Local node configuration, not a cloud service or a brain module command.
+/// The executor runs on the node whose network is being configured.
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct WifiConfiguration {
+    #[prost(string, optional, tag = "1")]
+    pub ssid: ::core::option::Option<::prost::alloc::string::String>,
+    /// Absent keeps the saved PSK only when the SSID is unchanged.
+    /// Empty is not a substitute for absent; open/enterprise networks are not supported.
+    #[prost(string, optional, tag = "2")]
+    pub password: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct WifiState {
+    #[prost(string, optional, tag = "1")]
+    pub configured_ssid: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(bool, optional, tag = "2")]
+    pub has_password: ::core::option::Option<bool>,
+    #[prost(string, optional, tag = "3")]
+    pub active_ssid: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(enumeration = "wifi_state::Link", optional, tag = "4")]
+    pub link: ::core::option::Option<i32>,
+}
+/// Nested message and enum types in `WifiState`.
+pub mod wifi_state {
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum Link {
+        Unknown = 0,
+        Disconnected = 1,
+        Connecting = 2,
+        Connected = 3,
+        Unavailable = 4,
+    }
+    impl Link {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unknown => "LINK_UNKNOWN",
+                Self::Disconnected => "LINK_DISCONNECTED",
+                Self::Connecting => "LINK_CONNECTING",
+                Self::Connected => "LINK_CONNECTED",
+                Self::Unavailable => "LINK_UNAVAILABLE",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "LINK_UNKNOWN" => Some(Self::Unknown),
+                "LINK_DISCONNECTED" => Some(Self::Disconnected),
+                "LINK_CONNECTING" => Some(Self::Connecting),
+                "LINK_CONNECTED" => Some(Self::Connected),
+                "LINK_UNAVAILABLE" => Some(Self::Unavailable),
+                _ => None,
+            }
+        }
+    }
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct WifiSaved {
+    #[prost(message, optional, tag = "1")]
+    pub state: ::core::option::Option<WifiState>,
+    /// Persistence is not activation. Saving never disconnects/reapplies the live link.
+    #[prost(bool, optional, tag = "2")]
+    pub reboot_required: ::core::option::Option<bool>,
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct WifiRequest {
+    #[prost(string, optional, tag = "1")]
+    pub request_id: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(oneof = "wifi_request::Operation", tags = "2, 3")]
+    pub operation: ::core::option::Option<wifi_request::Operation>,
+}
+/// Nested message and enum types in `WifiRequest`.
+pub mod wifi_request {
+    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
+    pub enum Operation {
+        #[prost(message, tag = "2")]
+        Get(::pbjson_types::Empty),
+        #[prost(message, tag = "3")]
+        Save(super::WifiConfiguration),
+    }
+}
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct WifiResponse {
+    #[prost(string, optional, tag = "1")]
+    pub request_id: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(oneof = "wifi_response::Result", tags = "2, 3, 4")]
+    pub result: ::core::option::Option<wifi_response::Result>,
+}
+/// Nested message and enum types in `WifiResponse`.
+pub mod wifi_response {
+    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
+    pub enum Result {
+        #[prost(message, tag = "2")]
+        State(super::WifiState),
+        #[prost(message, tag = "3")]
+        Saved(super::WifiSaved),
+        #[prost(message, tag = "4")]
+        Failure(super::ModuleFailure),
+    }
+}

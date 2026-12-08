@@ -15544,3 +15544,714 @@ impl<'de> serde::Deserialize<'de> for voice_turn::Phase {
         deserializer.deserialize_any(GeneratedVisitor)
     }
 }
+impl serde::Serialize for WifiConfiguration {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.ssid.is_some() {
+            len += 1;
+        }
+        if self.password.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("hi.ninja.WifiConfiguration", len)?;
+        if let Some(v) = self.ssid.as_ref() {
+            struct_ser.serialize_field("ssid", v)?;
+        }
+        if let Some(v) = self.password.as_ref() {
+            struct_ser.serialize_field("password", v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for WifiConfiguration {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "ssid",
+            "password",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Ssid,
+            Password,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl serde::de::Visitor<'_> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "ssid" => Ok(GeneratedField::Ssid),
+                            "password" => Ok(GeneratedField::Password),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = WifiConfiguration;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct hi.ninja.WifiConfiguration")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<WifiConfiguration, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut ssid__ = None;
+                let mut password__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Ssid => {
+                            if ssid__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("ssid"));
+                            }
+                            ssid__ = map_.next_value()?;
+                        }
+                        GeneratedField::Password => {
+                            if password__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("password"));
+                            }
+                            password__ = map_.next_value()?;
+                        }
+                    }
+                }
+                Ok(WifiConfiguration {
+                    ssid: ssid__,
+                    password: password__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("hi.ninja.WifiConfiguration", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for WifiRequest {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.request_id.is_some() {
+            len += 1;
+        }
+        if self.operation.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("hi.ninja.WifiRequest", len)?;
+        if let Some(v) = self.request_id.as_ref() {
+            struct_ser.serialize_field("requestId", v)?;
+        }
+        if let Some(v) = self.operation.as_ref() {
+            match v {
+                wifi_request::Operation::Get(v) => {
+                    struct_ser.serialize_field("get", v)?;
+                }
+                wifi_request::Operation::Save(v) => {
+                    struct_ser.serialize_field("save", v)?;
+                }
+            }
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for WifiRequest {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "request_id",
+            "requestId",
+            "get",
+            "save",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            RequestId,
+            Get,
+            Save,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl serde::de::Visitor<'_> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "requestId" | "request_id" => Ok(GeneratedField::RequestId),
+                            "get" => Ok(GeneratedField::Get),
+                            "save" => Ok(GeneratedField::Save),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = WifiRequest;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct hi.ninja.WifiRequest")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<WifiRequest, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut request_id__ = None;
+                let mut operation__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::RequestId => {
+                            if request_id__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("requestId"));
+                            }
+                            request_id__ = map_.next_value()?;
+                        }
+                        GeneratedField::Get => {
+                            if operation__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("get"));
+                            }
+                            operation__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_request::Operation::Get)
+;
+                        }
+                        GeneratedField::Save => {
+                            if operation__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("save"));
+                            }
+                            operation__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_request::Operation::Save)
+;
+                        }
+                    }
+                }
+                Ok(WifiRequest {
+                    request_id: request_id__,
+                    operation: operation__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("hi.ninja.WifiRequest", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for WifiResponse {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.request_id.is_some() {
+            len += 1;
+        }
+        if self.result.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("hi.ninja.WifiResponse", len)?;
+        if let Some(v) = self.request_id.as_ref() {
+            struct_ser.serialize_field("requestId", v)?;
+        }
+        if let Some(v) = self.result.as_ref() {
+            match v {
+                wifi_response::Result::State(v) => {
+                    struct_ser.serialize_field("state", v)?;
+                }
+                wifi_response::Result::Saved(v) => {
+                    struct_ser.serialize_field("saved", v)?;
+                }
+                wifi_response::Result::Failure(v) => {
+                    struct_ser.serialize_field("failure", v)?;
+                }
+            }
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for WifiResponse {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "request_id",
+            "requestId",
+            "state",
+            "saved",
+            "failure",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            RequestId,
+            State,
+            Saved,
+            Failure,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl serde::de::Visitor<'_> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "requestId" | "request_id" => Ok(GeneratedField::RequestId),
+                            "state" => Ok(GeneratedField::State),
+                            "saved" => Ok(GeneratedField::Saved),
+                            "failure" => Ok(GeneratedField::Failure),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = WifiResponse;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct hi.ninja.WifiResponse")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<WifiResponse, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut request_id__ = None;
+                let mut result__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::RequestId => {
+                            if request_id__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("requestId"));
+                            }
+                            request_id__ = map_.next_value()?;
+                        }
+                        GeneratedField::State => {
+                            if result__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("state"));
+                            }
+                            result__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_response::Result::State)
+;
+                        }
+                        GeneratedField::Saved => {
+                            if result__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("saved"));
+                            }
+                            result__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_response::Result::Saved)
+;
+                        }
+                        GeneratedField::Failure => {
+                            if result__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("failure"));
+                            }
+                            result__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_response::Result::Failure)
+;
+                        }
+                    }
+                }
+                Ok(WifiResponse {
+                    request_id: request_id__,
+                    result: result__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("hi.ninja.WifiResponse", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for WifiSaved {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.state.is_some() {
+            len += 1;
+        }
+        if self.reboot_required.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("hi.ninja.WifiSaved", len)?;
+        if let Some(v) = self.state.as_ref() {
+            struct_ser.serialize_field("state", v)?;
+        }
+        if let Some(v) = self.reboot_required.as_ref() {
+            struct_ser.serialize_field("rebootRequired", v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for WifiSaved {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "state",
+            "reboot_required",
+            "rebootRequired",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            State,
+            RebootRequired,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl serde::de::Visitor<'_> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "state" => Ok(GeneratedField::State),
+                            "rebootRequired" | "reboot_required" => Ok(GeneratedField::RebootRequired),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = WifiSaved;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct hi.ninja.WifiSaved")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<WifiSaved, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut state__ = None;
+                let mut reboot_required__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::State => {
+                            if state__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("state"));
+                            }
+                            state__ = map_.next_value()?;
+                        }
+                        GeneratedField::RebootRequired => {
+                            if reboot_required__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("rebootRequired"));
+                            }
+                            reboot_required__ = map_.next_value()?;
+                        }
+                    }
+                }
+                Ok(WifiSaved {
+                    state: state__,
+                    reboot_required: reboot_required__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("hi.ninja.WifiSaved", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for WifiState {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.configured_ssid.is_some() {
+            len += 1;
+        }
+        if self.has_password.is_some() {
+            len += 1;
+        }
+        if self.active_ssid.is_some() {
+            len += 1;
+        }
+        if self.link.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("hi.ninja.WifiState", len)?;
+        if let Some(v) = self.configured_ssid.as_ref() {
+            struct_ser.serialize_field("configuredSsid", v)?;
+        }
+        if let Some(v) = self.has_password.as_ref() {
+            struct_ser.serialize_field("hasPassword", v)?;
+        }
+        if let Some(v) = self.active_ssid.as_ref() {
+            struct_ser.serialize_field("activeSsid", v)?;
+        }
+        if let Some(v) = self.link.as_ref() {
+            let v = wifi_state::Link::try_from(*v)
+                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", *v)))?;
+            struct_ser.serialize_field("link", &v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for WifiState {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "configured_ssid",
+            "configuredSsid",
+            "has_password",
+            "hasPassword",
+            "active_ssid",
+            "activeSsid",
+            "link",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            ConfiguredSsid,
+            HasPassword,
+            ActiveSsid,
+            Link,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl serde::de::Visitor<'_> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "configuredSsid" | "configured_ssid" => Ok(GeneratedField::ConfiguredSsid),
+                            "hasPassword" | "has_password" => Ok(GeneratedField::HasPassword),
+                            "activeSsid" | "active_ssid" => Ok(GeneratedField::ActiveSsid),
+                            "link" => Ok(GeneratedField::Link),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = WifiState;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct hi.ninja.WifiState")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<WifiState, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut configured_ssid__ = None;
+                let mut has_password__ = None;
+                let mut active_ssid__ = None;
+                let mut link__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::ConfiguredSsid => {
+                            if configured_ssid__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("configuredSsid"));
+                            }
+                            configured_ssid__ = map_.next_value()?;
+                        }
+                        GeneratedField::HasPassword => {
+                            if has_password__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("hasPassword"));
+                            }
+                            has_password__ = map_.next_value()?;
+                        }
+                        GeneratedField::ActiveSsid => {
+                            if active_ssid__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("activeSsid"));
+                            }
+                            active_ssid__ = map_.next_value()?;
+                        }
+                        GeneratedField::Link => {
+                            if link__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("link"));
+                            }
+                            link__ = map_.next_value::<::std::option::Option<wifi_state::Link>>()?.map(|x| x as i32);
+                        }
+                    }
+                }
+                Ok(WifiState {
+                    configured_ssid: configured_ssid__,
+                    has_password: has_password__,
+                    active_ssid: active_ssid__,
+                    link: link__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("hi.ninja.WifiState", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for wifi_state::Link {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        let variant = match self {
+            Self::Unknown => "LINK_UNKNOWN",
+            Self::Disconnected => "LINK_DISCONNECTED",
+            Self::Connecting => "LINK_CONNECTING",
+            Self::Connected => "LINK_CONNECTED",
+            Self::Unavailable => "LINK_UNAVAILABLE",
+        };
+        serializer.serialize_str(variant)
+    }
+}
+impl<'de> serde::Deserialize<'de> for wifi_state::Link {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "LINK_UNKNOWN",
+            "LINK_DISCONNECTED",
+            "LINK_CONNECTING",
+            "LINK_CONNECTED",
+            "LINK_UNAVAILABLE",
+        ];
+
+        struct GeneratedVisitor;
+
+        impl serde::de::Visitor<'_> for GeneratedVisitor {
+            type Value = wifi_state::Link;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                write!(formatter, "expected one of: {:?}", &FIELDS)
+            }
+
+            fn visit_i64<E>(self, v: i64) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                i32::try_from(v)
+                    .ok()
+                    .and_then(|x| x.try_into().ok())
+                    .ok_or_else(|| {
+                        serde::de::Error::invalid_value(serde::de::Unexpected::Signed(v), &self)
+                    })
+            }
+
+            fn visit_u64<E>(self, v: u64) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                i32::try_from(v)
+                    .ok()
+                    .and_then(|x| x.try_into().ok())
+                    .ok_or_else(|| {
+                        serde::de::Error::invalid_value(serde::de::Unexpected::Unsigned(v), &self)
+                    })
+            }
+
+            fn visit_str<E>(self, value: &str) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                match value {
+                    "LINK_UNKNOWN" => Ok(wifi_state::Link::Unknown),
+                    "LINK_DISCONNECTED" => Ok(wifi_state::Link::Disconnected),
+                    "LINK_CONNECTING" => Ok(wifi_state::Link::Connecting),
+                    "LINK_CONNECTED" => Ok(wifi_state::Link::Connected),
+                    "LINK_UNAVAILABLE" => Ok(wifi_state::Link::Unavailable),
+                    _ => Err(serde::de::Error::unknown_variant(value, FIELDS)),
+                }
+            }
+        }
+        deserializer.deserialize_any(GeneratedVisitor)
+    }
+}
