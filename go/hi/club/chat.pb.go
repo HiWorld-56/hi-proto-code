@@ -319,7 +319,6 @@ type ChatReq struct {
 	//	自己没有字段,转发给 ai 时自然也带不上,于是经 club 进来的调用方(app / hiclub web)
 	//	即便 ai 修好了也永远拿不到回显帧。搬家时别再漏第二次。
 	EchoToolCalls *bool `protobuf:"varint,9,opt,name=echo_tool_calls,json=echoToolCalls,proto3,oneof" json:"echo_tool_calls,omitempty"` // 发 type="echoToolCalls" 帧:模型调了哪个函数、传了什么参数、工具返回什么
-	EchoMemory    *bool `protobuf:"varint,10,opt,name=echo_memory,json=echoMemory,proto3,oneof" json:"echo_memory,omitempty"`           // 发 type="echoMemory" 帧:本轮命中的记忆片段(旧名 return_training_data)
 	EchoContext   *bool `protobuf:"varint,11,opt,name=echo_context,json=echoContext,proto3,oneof" json:"echo_context,omitempty"`        // 发 type="echoContext" 帧:这次真正喂给模型的那份上下文(系统提示词含【插件】段 + 截出的历史;**不含本轮提问**)
 	// ── 这句话是谁说的 ─────────────────────────────────────────────────────────
 	//
@@ -435,13 +434,6 @@ func (x *ChatReq) GetStyle() string {
 func (x *ChatReq) GetEchoToolCalls() bool {
 	if x != nil && x.EchoToolCalls != nil {
 		return *x.EchoToolCalls
-	}
-	return false
-}
-
-func (x *ChatReq) GetEchoMemory() bool {
-	if x != nil && x.EchoMemory != nil {
-		return *x.EchoMemory
 	}
 	return false
 }
@@ -607,7 +599,7 @@ const file_hi_club_chat_proto_rawDesc = "" +
 	"\x04_cidB\a\n" +
 	"\x05_userB\f\n" +
 	"\n" +
-	"_assistant\"\xbd\x04\n" +
+	"_assistant\"\x87\x04\n" +
 	"\aChatReq\x12\x19\n" +
 	"\x05agent\x18\x01 \x01(\tH\x00R\x05agent\x88\x01\x01\x12\x15\n" +
 	"\x03cid\x18\x02 \x01(\tH\x01R\x03cid\x88\x01\x01\x12&\n" +
@@ -618,22 +610,17 @@ const file_hi_club_chat_proto_rawDesc = "" +
 	"\x06custom\x18\x06 \x01(\tH\x03R\x06custom\x88\x01\x01\x12\x19\n" +
 	"\x05state\x18\a \x01(\tH\x04R\x05state\x88\x01\x01\x12\x19\n" +
 	"\x05style\x18\b \x01(\tH\x05R\x05style\x88\x01\x01\x12+\n" +
-	"\x0fecho_tool_calls\x18\t \x01(\bH\x06R\rechoToolCalls\x88\x01\x01\x12$\n" +
-	"\vecho_memory\x18\n" +
-	" \x01(\bH\aR\n" +
-	"echoMemory\x88\x01\x01\x12&\n" +
-	"\fecho_context\x18\v \x01(\bH\bR\vechoContext\x88\x01\x01\x12\x19\n" +
-	"\x05asker\x18\f \x01(\tH\tR\x05asker\x88\x01\x01\x12\x17\n" +
-	"\x04uuid\x18\r \x01(\tH\n" +
-	"R\x04uuid\x88\x01\x01B\b\n" +
+	"\x0fecho_tool_calls\x18\t \x01(\bH\x06R\rechoToolCalls\x88\x01\x01\x12&\n" +
+	"\fecho_context\x18\v \x01(\bH\aR\vechoContext\x88\x01\x01\x12\x19\n" +
+	"\x05asker\x18\f \x01(\tH\bR\x05asker\x88\x01\x01\x12\x17\n" +
+	"\x04uuid\x18\r \x01(\tH\tR\x04uuid\x88\x01\x01B\b\n" +
 	"\x06_agentB\x06\n" +
 	"\x04_cidB\x0e\n" +
 	"\f_tool_choiceB\t\n" +
 	"\a_customB\b\n" +
 	"\x06_stateB\b\n" +
 	"\x06_styleB\x12\n" +
-	"\x10_echo_tool_callsB\x0e\n" +
-	"\f_echo_memoryB\x0f\n" +
+	"\x10_echo_tool_callsB\x0f\n" +
 	"\r_echo_contextB\b\n" +
 	"\x06_askerB\a\n" +
 	"\x05_uuid\"\x89\x01\n" +

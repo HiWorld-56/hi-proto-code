@@ -33,8 +33,7 @@ const (
 	//	normal 位,按它筛天然等于不过滤。
 	PermissionType_PERMISSION_UNSPECIFIED PermissionType = 0
 	PermissionType_PERMISSION_NORMAL      PermissionType = 1 // 普通:自由度/系统提示词/用户提示词。**所有机器人默认持有**
-	PermissionType_PERMISSION_ADVANCED    PermissionType = 2 // 高级:上下文数/对话模型/嵌入模型/STT 模型。**默认不给**
-	PermissionType_PERMISSION_MEM         PermissionType = 3 // 记忆:上传资料/训练记忆;**撤掉后记忆不再进推理**
+	PermissionType_PERMISSION_ADVANCED    PermissionType = 2 // 高级:上下文数/对话模型/STT 模型。**默认不给**
 	PermissionType_PERMISSION_PLUGIN      PermissionType = 4 // 插件:启用插件;**撤掉后插件不再挂进 tools**
 )
 
@@ -44,14 +43,12 @@ var (
 		0: "PERMISSION_UNSPECIFIED",
 		1: "PERMISSION_NORMAL",
 		2: "PERMISSION_ADVANCED",
-		3: "PERMISSION_MEM",
 		4: "PERMISSION_PLUGIN",
 	}
 	PermissionType_value = map[string]int32{
 		"PERMISSION_UNSPECIFIED": 0,
 		"PERMISSION_NORMAL":      1,
 		"PERMISSION_ADVANCED":    2,
-		"PERMISSION_MEM":         3,
 		"PERMISSION_PLUGIN":      4,
 	}
 )
@@ -537,12 +534,11 @@ const file_hi_club_permission_proto_rawDesc = "" +
 	"\x11PermissionEditReq\x12\x1e\n" +
 	"\x03did\x18\x01 \x01(\tB\f\xbaH\tr\a2\x05^\\S+$R\x03did\x12\x17\n" +
 	"\x04note\x18\x02 \x01(\tH\x00R\x04note\x88\x01\x01B\a\n" +
-	"\x05_note*\x87\x01\n" +
+	"\x05_note*s\n" +
 	"\x0ePermissionType\x12\x1a\n" +
 	"\x16PERMISSION_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11PERMISSION_NORMAL\x10\x01\x12\x17\n" +
-	"\x13PERMISSION_ADVANCED\x10\x02\x12\x12\n" +
-	"\x0ePERMISSION_MEM\x10\x03\x12\x15\n" +
+	"\x13PERMISSION_ADVANCED\x10\x02\x12\x15\n" +
 	"\x11PERMISSION_PLUGIN\x10\x042\x9f\x01\n" +
 	"\n" +
 	"Permission\x12=\n" +
