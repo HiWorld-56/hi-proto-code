@@ -251,18 +251,176 @@ class WifiSaved extends $pb.GeneratedMessage {
   void clearRebootRequired() => $_clearField(2);
 }
 
-enum WifiRequest_Operation { get, save, notSet }
+/// A visible network, grouped by exact SSID and security (multiple radios may advertise it).
+class WifiAccessPoint extends $pb.GeneratedMessage {
+  factory WifiAccessPoint({
+    $core.String? ssid,
+    $core.int? signal,
+    WifiAccessPoint_Security? security,
+    $core.bool? active,
+  }) {
+    final result = create();
+    if (ssid != null) result.ssid = ssid;
+    if (signal != null) result.signal = signal;
+    if (security != null) result.security = security;
+    if (active != null) result.active = active;
+    return result;
+  }
+
+  WifiAccessPoint._();
+
+  factory WifiAccessPoint.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory WifiAccessPoint.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WifiAccessPoint',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'hi.ninja'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'ssid')
+    ..aI(2, _omitFieldNames ? '' : 'signal', fieldType: $pb.PbFieldType.OU3)
+    ..aE<WifiAccessPoint_Security>(3, _omitFieldNames ? '' : 'security',
+        enumValues: WifiAccessPoint_Security.values)
+    ..aOB(4, _omitFieldNames ? '' : 'active')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WifiAccessPoint clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WifiAccessPoint copyWith(void Function(WifiAccessPoint) updates) =>
+      super.copyWith((message) => updates(message as WifiAccessPoint))
+          as WifiAccessPoint;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static WifiAccessPoint create() => WifiAccessPoint._();
+  @$core.override
+  WifiAccessPoint createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static WifiAccessPoint getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<WifiAccessPoint>(create);
+  static WifiAccessPoint? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get ssid => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set ssid($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSsid() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSsid() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get signal => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set signal($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSignal() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSignal() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  WifiAccessPoint_Security get security => $_getN(2);
+  @$pb.TagNumber(3)
+  set security(WifiAccessPoint_Security value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSecurity() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSecurity() => $_clearField(3);
+
+  /// True when one of the grouped access points is actually associated, not merely configured.
+  @$pb.TagNumber(4)
+  $core.bool get active => $_getBF(3);
+  @$pb.TagNumber(4)
+  set active($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasActive() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearActive() => $_clearField(4);
+}
+
+class WifiScan extends $pb.GeneratedMessage {
+  factory WifiScan({
+    $core.Iterable<WifiAccessPoint>? accessPoints,
+    $core.bool? truncated,
+  }) {
+    final result = create();
+    if (accessPoints != null) result.accessPoints.addAll(accessPoints);
+    if (truncated != null) result.truncated = truncated;
+    return result;
+  }
+
+  WifiScan._();
+
+  factory WifiScan.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory WifiScan.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WifiScan',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'hi.ninja'),
+      createEmptyInstance: create)
+    ..pPM<WifiAccessPoint>(1, _omitFieldNames ? '' : 'accessPoints',
+        subBuilder: WifiAccessPoint.create)
+    ..aOB(2, _omitFieldNames ? '' : 'truncated')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WifiScan clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WifiScan copyWith(void Function(WifiScan) updates) =>
+      super.copyWith((message) => updates(message as WifiScan)) as WifiScan;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static WifiScan create() => WifiScan._();
+  @$core.override
+  WifiScan createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static WifiScan getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<WifiScan>(create);
+  static WifiScan? _defaultInstance;
+
+  /// Fresh scan only; errors are failures, never a successful empty list or an old cache.
+  /// Hidden, non-UTF-8 and control-character SSIDs cannot be selected by this text UI.
+  /// Strongest signal first, at most 64 networks. Equal SSIDs with different security stay separate.
+  @$pb.TagNumber(1)
+  $pb.PbList<WifiAccessPoint> get accessPoints => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $core.bool get truncated => $_getBF(1);
+  @$pb.TagNumber(2)
+  set truncated($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTruncated() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTruncated() => $_clearField(2);
+}
+
+enum WifiRequest_Operation { get, save, scan, notSet }
 
 class WifiRequest extends $pb.GeneratedMessage {
   factory WifiRequest({
     $core.String? requestId,
     $0.Empty? get,
     WifiConfiguration? save,
+    $0.Empty? scan,
   }) {
     final result = create();
     if (requestId != null) result.requestId = requestId;
     if (get != null) result.get = get;
     if (save != null) result.save = save;
+    if (scan != null) result.scan = scan;
     return result;
   }
 
@@ -279,18 +437,21 @@ class WifiRequest extends $pb.GeneratedMessage {
       _WifiRequest_OperationByTag = {
     2: WifiRequest_Operation.get,
     3: WifiRequest_Operation.save,
+    4: WifiRequest_Operation.scan,
     0: WifiRequest_Operation.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'WifiRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'hi.ninja'),
       createEmptyInstance: create)
-    ..oo(0, [2, 3])
+    ..oo(0, [2, 3, 4])
     ..aOS(1, _omitFieldNames ? '' : 'requestId')
     ..aOM<$0.Empty>(2, _omitFieldNames ? '' : 'get',
         subBuilder: $0.Empty.create)
     ..aOM<WifiConfiguration>(3, _omitFieldNames ? '' : 'save',
         subBuilder: WifiConfiguration.create)
+    ..aOM<$0.Empty>(4, _omitFieldNames ? '' : 'scan',
+        subBuilder: $0.Empty.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -314,10 +475,12 @@ class WifiRequest extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(2)
   @$pb.TagNumber(3)
+  @$pb.TagNumber(4)
   WifiRequest_Operation whichOperation() =>
       _WifiRequest_OperationByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(2)
   @$pb.TagNumber(3)
+  @$pb.TagNumber(4)
   void clearOperation() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -350,9 +513,20 @@ class WifiRequest extends $pb.GeneratedMessage {
   void clearSave() => $_clearField(3);
   @$pb.TagNumber(3)
   WifiConfiguration ensureSave() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $0.Empty get scan => $_getN(3);
+  @$pb.TagNumber(4)
+  set scan($0.Empty value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasScan() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearScan() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $0.Empty ensureScan() => $_ensure(3);
 }
 
-enum WifiResponse_Result { state, saved, failure, notSet }
+enum WifiResponse_Result { state, saved, failure, scan, notSet }
 
 class WifiResponse extends $pb.GeneratedMessage {
   factory WifiResponse({
@@ -360,12 +534,14 @@ class WifiResponse extends $pb.GeneratedMessage {
     WifiState? state,
     WifiSaved? saved,
     $1.ModuleFailure? failure,
+    WifiScan? scan,
   }) {
     final result = create();
     if (requestId != null) result.requestId = requestId;
     if (state != null) result.state = state;
     if (saved != null) result.saved = saved;
     if (failure != null) result.failure = failure;
+    if (scan != null) result.scan = scan;
     return result;
   }
 
@@ -383,13 +559,14 @@ class WifiResponse extends $pb.GeneratedMessage {
     2: WifiResponse_Result.state,
     3: WifiResponse_Result.saved,
     4: WifiResponse_Result.failure,
+    5: WifiResponse_Result.scan,
     0: WifiResponse_Result.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'WifiResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'hi.ninja'),
       createEmptyInstance: create)
-    ..oo(0, [2, 3, 4])
+    ..oo(0, [2, 3, 4, 5])
     ..aOS(1, _omitFieldNames ? '' : 'requestId')
     ..aOM<WifiState>(2, _omitFieldNames ? '' : 'state',
         subBuilder: WifiState.create)
@@ -397,6 +574,8 @@ class WifiResponse extends $pb.GeneratedMessage {
         subBuilder: WifiSaved.create)
     ..aOM<$1.ModuleFailure>(4, _omitFieldNames ? '' : 'failure',
         subBuilder: $1.ModuleFailure.create)
+    ..aOM<WifiScan>(5, _omitFieldNames ? '' : 'scan',
+        subBuilder: WifiScan.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -421,11 +600,13 @@ class WifiResponse extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   @$pb.TagNumber(3)
   @$pb.TagNumber(4)
+  @$pb.TagNumber(5)
   WifiResponse_Result whichResult() =>
       _WifiResponse_ResultByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(2)
   @$pb.TagNumber(3)
   @$pb.TagNumber(4)
+  @$pb.TagNumber(5)
   void clearResult() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -469,6 +650,17 @@ class WifiResponse extends $pb.GeneratedMessage {
   void clearFailure() => $_clearField(4);
   @$pb.TagNumber(4)
   $1.ModuleFailure ensureFailure() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  WifiScan get scan => $_getN(4);
+  @$pb.TagNumber(5)
+  set scan(WifiScan value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasScan() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearScan() => $_clearField(5);
+  @$pb.TagNumber(5)
+  WifiScan ensureScan() => $_ensure(4);
 }
 
 const $core.bool _omitFieldNames =

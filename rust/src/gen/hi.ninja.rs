@@ -2636,11 +2636,88 @@ pub struct WifiSaved {
     #[prost(bool, optional, tag = "2")]
     pub reboot_required: ::core::option::Option<bool>,
 }
+/// A visible network, grouped by exact SSID and security (multiple radios may advertise it).
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct WifiAccessPoint {
+    #[prost(string, optional, tag = "1")]
+    pub ssid: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(uint32, optional, tag = "2")]
+    pub signal: ::core::option::Option<u32>,
+    #[prost(enumeration = "wifi_access_point::Security", optional, tag = "3")]
+    pub security: ::core::option::Option<i32>,
+    /// True when one of the grouped access points is actually associated, not merely configured.
+    #[prost(bool, optional, tag = "4")]
+    pub active: ::core::option::Option<bool>,
+}
+/// Nested message and enum types in `WifiAccessPoint`.
+pub mod wifi_access_point {
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum Security {
+        Unknown = 0,
+        Open = 1,
+        Wep = 2,
+        WpaPersonal = 3,
+        Wpa3Personal = 4,
+        Enterprise = 5,
+        EnhancedOpen = 6,
+    }
+    impl Security {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unknown => "SECURITY_UNKNOWN",
+                Self::Open => "SECURITY_OPEN",
+                Self::Wep => "SECURITY_WEP",
+                Self::WpaPersonal => "SECURITY_WPA_PERSONAL",
+                Self::Wpa3Personal => "SECURITY_WPA3_PERSONAL",
+                Self::Enterprise => "SECURITY_ENTERPRISE",
+                Self::EnhancedOpen => "SECURITY_ENHANCED_OPEN",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "SECURITY_UNKNOWN" => Some(Self::Unknown),
+                "SECURITY_OPEN" => Some(Self::Open),
+                "SECURITY_WEP" => Some(Self::Wep),
+                "SECURITY_WPA_PERSONAL" => Some(Self::WpaPersonal),
+                "SECURITY_WPA3_PERSONAL" => Some(Self::Wpa3Personal),
+                "SECURITY_ENTERPRISE" => Some(Self::Enterprise),
+                "SECURITY_ENHANCED_OPEN" => Some(Self::EnhancedOpen),
+                _ => None,
+            }
+        }
+    }
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct WifiScan {
+    /// Fresh scan only; errors are failures, never a successful empty list or an old cache.
+    /// Hidden, non-UTF-8 and control-character SSIDs cannot be selected by this text UI.
+    /// Strongest signal first, at most 64 networks. Equal SSIDs with different security stay separate.
+    #[prost(message, repeated, tag = "1")]
+    pub access_points: ::prost::alloc::vec::Vec<WifiAccessPoint>,
+    #[prost(bool, optional, tag = "2")]
+    pub truncated: ::core::option::Option<bool>,
+}
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct WifiRequest {
     #[prost(string, optional, tag = "1")]
     pub request_id: ::core::option::Option<::prost::alloc::string::String>,
-    #[prost(oneof = "wifi_request::Operation", tags = "2, 3")]
+    #[prost(oneof = "wifi_request::Operation", tags = "2, 3, 4")]
     pub operation: ::core::option::Option<wifi_request::Operation>,
 }
 /// Nested message and enum types in `WifiRequest`.
@@ -2651,18 +2728,20 @@ pub mod wifi_request {
         Get(::pbjson_types::Empty),
         #[prost(message, tag = "3")]
         Save(super::WifiConfiguration),
+        #[prost(message, tag = "4")]
+        Scan(::pbjson_types::Empty),
     }
 }
-#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct WifiResponse {
     #[prost(string, optional, tag = "1")]
     pub request_id: ::core::option::Option<::prost::alloc::string::String>,
-    #[prost(oneof = "wifi_response::Result", tags = "2, 3, 4")]
+    #[prost(oneof = "wifi_response::Result", tags = "2, 3, 4, 5")]
     pub result: ::core::option::Option<wifi_response::Result>,
 }
 /// Nested message and enum types in `WifiResponse`.
 pub mod wifi_response {
-    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum Result {
         #[prost(message, tag = "2")]
         State(super::WifiState),
@@ -2670,5 +2749,7 @@ pub mod wifi_response {
         Saved(super::WifiSaved),
         #[prost(message, tag = "4")]
         Failure(super::ModuleFailure),
+        #[prost(message, tag = "5")]
+        Scan(super::WifiScan),
     }
 }

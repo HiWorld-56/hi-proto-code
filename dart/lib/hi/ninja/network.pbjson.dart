@@ -162,6 +162,121 @@ final $typed_data.Uint8List wifiSavedDescriptor = $convert.base64Decode(
     'IFc3RhdGUSNAoPcmVib290X3JlcXVpcmVkGAIgASgIQga6SAPIAQFIAFIOcmVib290UmVxdWly'
     'ZWSIAQFCEgoQX3JlYm9vdF9yZXF1aXJlZA==');
 
+@$core.Deprecated('Use wifiAccessPointDescriptor instead')
+const WifiAccessPoint$json = {
+  '1': 'WifiAccessPoint',
+  '2': [
+    {
+      '1': 'ssid',
+      '3': 1,
+      '4': 1,
+      '5': 9,
+      '8': {},
+      '9': 0,
+      '10': 'ssid',
+      '17': true
+    },
+    {
+      '1': 'signal',
+      '3': 2,
+      '4': 1,
+      '5': 13,
+      '8': {},
+      '9': 1,
+      '10': 'signal',
+      '17': true
+    },
+    {
+      '1': 'security',
+      '3': 3,
+      '4': 1,
+      '5': 14,
+      '6': '.hi.ninja.WifiAccessPoint.Security',
+      '8': {},
+      '9': 2,
+      '10': 'security',
+      '17': true
+    },
+    {
+      '1': 'active',
+      '3': 4,
+      '4': 1,
+      '5': 8,
+      '8': {},
+      '9': 3,
+      '10': 'active',
+      '17': true
+    },
+  ],
+  '4': [WifiAccessPoint_Security$json],
+  '8': [
+    {'1': '_ssid'},
+    {'1': '_signal'},
+    {'1': '_security'},
+    {'1': '_active'},
+  ],
+};
+
+@$core.Deprecated('Use wifiAccessPointDescriptor instead')
+const WifiAccessPoint_Security$json = {
+  '1': 'Security',
+  '2': [
+    {'1': 'SECURITY_UNKNOWN', '2': 0},
+    {'1': 'SECURITY_OPEN', '2': 1},
+    {'1': 'SECURITY_WEP', '2': 2},
+    {'1': 'SECURITY_WPA_PERSONAL', '2': 3},
+    {'1': 'SECURITY_WPA3_PERSONAL', '2': 4},
+    {'1': 'SECURITY_ENTERPRISE', '2': 5},
+    {'1': 'SECURITY_ENHANCED_OPEN', '2': 6},
+  ],
+};
+
+/// Descriptor for `WifiAccessPoint`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List wifiAccessPointDescriptor = $convert.base64Decode(
+    'Cg9XaWZpQWNjZXNzUG9pbnQSJQoEc3NpZBgBIAEoCUIMukgJyAEBcgQgASggSABSBHNzaWSIAQ'
+    'ESJwoGc2lnbmFsGAIgASgNQgq6SAfIAQEqAhhkSAFSBnNpZ25hbIgBARJQCghzZWN1cml0eRgD'
+    'IAEoDjIiLmhpLm5pbmphLldpZmlBY2Nlc3NQb2ludC5TZWN1cml0eUILukgIyAEBggECEAFIAl'
+    'IIc2VjdXJpdHmIAQESIwoGYWN0aXZlGAQgASgIQga6SAPIAQFIA1IGYWN0aXZliAEBIrEBCghT'
+    'ZWN1cml0eRIUChBTRUNVUklUWV9VTktOT1dOEAASEQoNU0VDVVJJVFlfT1BFThABEhAKDFNFQ1'
+    'VSSVRZX1dFUBACEhkKFVNFQ1VSSVRZX1dQQV9QRVJTT05BTBADEhoKFlNFQ1VSSVRZX1dQQTNf'
+    'UEVSU09OQUwQBBIXChNTRUNVUklUWV9FTlRFUlBSSVNFEAUSGgoWU0VDVVJJVFlfRU5IQU5DRU'
+    'RfT1BFThAGQgcKBV9zc2lkQgkKB19zaWduYWxCCwoJX3NlY3VyaXR5QgkKB19hY3RpdmU=');
+
+@$core.Deprecated('Use wifiScanDescriptor instead')
+const WifiScan$json = {
+  '1': 'WifiScan',
+  '2': [
+    {
+      '1': 'access_points',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.hi.ninja.WifiAccessPoint',
+      '8': {},
+      '10': 'accessPoints'
+    },
+    {
+      '1': 'truncated',
+      '3': 2,
+      '4': 1,
+      '5': 8,
+      '8': {},
+      '9': 0,
+      '10': 'truncated',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_truncated'},
+  ],
+};
+
+/// Descriptor for `WifiScan`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List wifiScanDescriptor = $convert.base64Decode(
+    'CghXaWZpU2NhbhJICg1hY2Nlc3NfcG9pbnRzGAEgAygLMhkuaGkubmluamEuV2lmaUFjY2Vzc1'
+    'BvaW50Qgi6SAWSAQIQQFIMYWNjZXNzUG9pbnRzEikKCXRydW5jYXRlZBgCIAEoCEIGukgDyAEB'
+    'SABSCXRydW5jYXRlZIgBAUIMCgpfdHJ1bmNhdGVk');
+
 @$core.Deprecated('Use wifiRequestDescriptor instead')
 const WifiRequest$json = {
   '1': 'WifiRequest',
@@ -194,6 +309,15 @@ const WifiRequest$json = {
       '9': 0,
       '10': 'save'
     },
+    {
+      '1': 'scan',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Empty',
+      '9': 0,
+      '10': 'scan'
+    },
   ],
   '8': [
     {'1': 'operation', '2': {}},
@@ -206,7 +330,8 @@ final $typed_data.Uint8List wifiRequestDescriptor = $convert.base64Decode(
     'CgtXaWZpUmVxdWVzdBJFCgpyZXF1ZXN0X2lkGAEgASgJQiG6SB7IAQFyGTIXXltBLVphLXowLT'
     'lfLi1dezEsMTI4fSRIAVIJcmVxdWVzdElkiAEBEioKA2dldBgCIAEoCzIWLmdvb2dsZS5wcm90'
     'b2J1Zi5FbXB0eUgAUgNnZXQSMQoEc2F2ZRgDIAEoCzIbLmhpLm5pbmphLldpZmlDb25maWd1cm'
-    'F0aW9uSABSBHNhdmVCEgoJb3BlcmF0aW9uEgW6SAIIAUINCgtfcmVxdWVzdF9pZA==');
+    'F0aW9uSABSBHNhdmUSLAoEc2NhbhgEIAEoCzIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eUgAUgRz'
+    'Y2FuQhIKCW9wZXJhdGlvbhIFukgCCAFCDQoLX3JlcXVlc3RfaWQ=');
 
 @$core.Deprecated('Use wifiResponseDescriptor instead')
 const WifiResponse$json = {
@@ -249,6 +374,15 @@ const WifiResponse$json = {
       '9': 0,
       '10': 'failure'
     },
+    {
+      '1': 'scan',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.hi.ninja.WifiScan',
+      '9': 0,
+      '10': 'scan'
+    },
   ],
   '8': [
     {'1': 'result', '2': {}},
@@ -262,4 +396,5 @@ final $typed_data.Uint8List wifiResponseDescriptor = $convert.base64Decode(
     '05Xy4tXXsxLDEyOH0kSAFSCXJlcXVlc3RJZIgBARIrCgVzdGF0ZRgCIAEoCzITLmhpLm5pbmph'
     'LldpZmlTdGF0ZUgAUgVzdGF0ZRIrCgVzYXZlZBgDIAEoCzITLmhpLm5pbmphLldpZmlTYXZlZE'
     'gAUgVzYXZlZBIzCgdmYWlsdXJlGAQgASgLMhcuaGkubmluamEuTW9kdWxlRmFpbHVyZUgAUgdm'
-    'YWlsdXJlQg8KBnJlc3VsdBIFukgCCAFCDQoLX3JlcXVlc3RfaWQ=');
+    'YWlsdXJlEigKBHNjYW4YBSABKAsyEi5oaS5uaW5qYS5XaWZpU2NhbkgAUgRzY2FuQg8KBnJlc3'
+    'VsdBIFukgCCAFCDQoLX3JlcXVlc3RfaWQ=');

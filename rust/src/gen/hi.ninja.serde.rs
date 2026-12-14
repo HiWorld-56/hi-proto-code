@@ -15544,6 +15544,238 @@ impl<'de> serde::Deserialize<'de> for voice_turn::Phase {
         deserializer.deserialize_any(GeneratedVisitor)
     }
 }
+impl serde::Serialize for WifiAccessPoint {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.ssid.is_some() {
+            len += 1;
+        }
+        if self.signal.is_some() {
+            len += 1;
+        }
+        if self.security.is_some() {
+            len += 1;
+        }
+        if self.active.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("hi.ninja.WifiAccessPoint", len)?;
+        if let Some(v) = self.ssid.as_ref() {
+            struct_ser.serialize_field("ssid", v)?;
+        }
+        if let Some(v) = self.signal.as_ref() {
+            struct_ser.serialize_field("signal", v)?;
+        }
+        if let Some(v) = self.security.as_ref() {
+            let v = wifi_access_point::Security::try_from(*v)
+                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", *v)))?;
+            struct_ser.serialize_field("security", &v)?;
+        }
+        if let Some(v) = self.active.as_ref() {
+            struct_ser.serialize_field("active", v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for WifiAccessPoint {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "ssid",
+            "signal",
+            "security",
+            "active",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Ssid,
+            Signal,
+            Security,
+            Active,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl serde::de::Visitor<'_> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "ssid" => Ok(GeneratedField::Ssid),
+                            "signal" => Ok(GeneratedField::Signal),
+                            "security" => Ok(GeneratedField::Security),
+                            "active" => Ok(GeneratedField::Active),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = WifiAccessPoint;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct hi.ninja.WifiAccessPoint")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<WifiAccessPoint, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut ssid__ = None;
+                let mut signal__ = None;
+                let mut security__ = None;
+                let mut active__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Ssid => {
+                            if ssid__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("ssid"));
+                            }
+                            ssid__ = map_.next_value()?;
+                        }
+                        GeneratedField::Signal => {
+                            if signal__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("signal"));
+                            }
+                            signal__ = 
+                                map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
+                            ;
+                        }
+                        GeneratedField::Security => {
+                            if security__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("security"));
+                            }
+                            security__ = map_.next_value::<::std::option::Option<wifi_access_point::Security>>()?.map(|x| x as i32);
+                        }
+                        GeneratedField::Active => {
+                            if active__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("active"));
+                            }
+                            active__ = map_.next_value()?;
+                        }
+                    }
+                }
+                Ok(WifiAccessPoint {
+                    ssid: ssid__,
+                    signal: signal__,
+                    security: security__,
+                    active: active__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("hi.ninja.WifiAccessPoint", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for wifi_access_point::Security {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        let variant = match self {
+            Self::Unknown => "SECURITY_UNKNOWN",
+            Self::Open => "SECURITY_OPEN",
+            Self::Wep => "SECURITY_WEP",
+            Self::WpaPersonal => "SECURITY_WPA_PERSONAL",
+            Self::Wpa3Personal => "SECURITY_WPA3_PERSONAL",
+            Self::Enterprise => "SECURITY_ENTERPRISE",
+            Self::EnhancedOpen => "SECURITY_ENHANCED_OPEN",
+        };
+        serializer.serialize_str(variant)
+    }
+}
+impl<'de> serde::Deserialize<'de> for wifi_access_point::Security {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "SECURITY_UNKNOWN",
+            "SECURITY_OPEN",
+            "SECURITY_WEP",
+            "SECURITY_WPA_PERSONAL",
+            "SECURITY_WPA3_PERSONAL",
+            "SECURITY_ENTERPRISE",
+            "SECURITY_ENHANCED_OPEN",
+        ];
+
+        struct GeneratedVisitor;
+
+        impl serde::de::Visitor<'_> for GeneratedVisitor {
+            type Value = wifi_access_point::Security;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                write!(formatter, "expected one of: {:?}", &FIELDS)
+            }
+
+            fn visit_i64<E>(self, v: i64) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                i32::try_from(v)
+                    .ok()
+                    .and_then(|x| x.try_into().ok())
+                    .ok_or_else(|| {
+                        serde::de::Error::invalid_value(serde::de::Unexpected::Signed(v), &self)
+                    })
+            }
+
+            fn visit_u64<E>(self, v: u64) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                i32::try_from(v)
+                    .ok()
+                    .and_then(|x| x.try_into().ok())
+                    .ok_or_else(|| {
+                        serde::de::Error::invalid_value(serde::de::Unexpected::Unsigned(v), &self)
+                    })
+            }
+
+            fn visit_str<E>(self, value: &str) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                match value {
+                    "SECURITY_UNKNOWN" => Ok(wifi_access_point::Security::Unknown),
+                    "SECURITY_OPEN" => Ok(wifi_access_point::Security::Open),
+                    "SECURITY_WEP" => Ok(wifi_access_point::Security::Wep),
+                    "SECURITY_WPA_PERSONAL" => Ok(wifi_access_point::Security::WpaPersonal),
+                    "SECURITY_WPA3_PERSONAL" => Ok(wifi_access_point::Security::Wpa3Personal),
+                    "SECURITY_ENTERPRISE" => Ok(wifi_access_point::Security::Enterprise),
+                    "SECURITY_ENHANCED_OPEN" => Ok(wifi_access_point::Security::EnhancedOpen),
+                    _ => Err(serde::de::Error::unknown_variant(value, FIELDS)),
+                }
+            }
+        }
+        deserializer.deserialize_any(GeneratedVisitor)
+    }
+}
 impl serde::Serialize for WifiConfiguration {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
@@ -15678,6 +15910,9 @@ impl serde::Serialize for WifiRequest {
                 wifi_request::Operation::Save(v) => {
                     struct_ser.serialize_field("save", v)?;
                 }
+                wifi_request::Operation::Scan(v) => {
+                    struct_ser.serialize_field("scan", v)?;
+                }
             }
         }
         struct_ser.end()
@@ -15694,6 +15929,7 @@ impl<'de> serde::Deserialize<'de> for WifiRequest {
             "requestId",
             "get",
             "save",
+            "scan",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -15701,6 +15937,7 @@ impl<'de> serde::Deserialize<'de> for WifiRequest {
             RequestId,
             Get,
             Save,
+            Scan,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
             fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
@@ -15725,6 +15962,7 @@ impl<'de> serde::Deserialize<'de> for WifiRequest {
                             "requestId" | "request_id" => Ok(GeneratedField::RequestId),
                             "get" => Ok(GeneratedField::Get),
                             "save" => Ok(GeneratedField::Save),
+                            "scan" => Ok(GeneratedField::Scan),
                             _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
                         }
                     }
@@ -15768,6 +16006,13 @@ impl<'de> serde::Deserialize<'de> for WifiRequest {
                             operation__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_request::Operation::Save)
 ;
                         }
+                        GeneratedField::Scan => {
+                            if operation__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("scan"));
+                            }
+                            operation__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_request::Operation::Scan)
+;
+                        }
                     }
                 }
                 Ok(WifiRequest {
@@ -15808,6 +16053,9 @@ impl serde::Serialize for WifiResponse {
                 wifi_response::Result::Failure(v) => {
                     struct_ser.serialize_field("failure", v)?;
                 }
+                wifi_response::Result::Scan(v) => {
+                    struct_ser.serialize_field("scan", v)?;
+                }
             }
         }
         struct_ser.end()
@@ -15825,6 +16073,7 @@ impl<'de> serde::Deserialize<'de> for WifiResponse {
             "state",
             "saved",
             "failure",
+            "scan",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -15833,6 +16082,7 @@ impl<'de> serde::Deserialize<'de> for WifiResponse {
             State,
             Saved,
             Failure,
+            Scan,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
             fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
@@ -15858,6 +16108,7 @@ impl<'de> serde::Deserialize<'de> for WifiResponse {
                             "state" => Ok(GeneratedField::State),
                             "saved" => Ok(GeneratedField::Saved),
                             "failure" => Ok(GeneratedField::Failure),
+                            "scan" => Ok(GeneratedField::Scan),
                             _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
                         }
                     }
@@ -15906,6 +16157,13 @@ impl<'de> serde::Deserialize<'de> for WifiResponse {
                                 return Err(serde::de::Error::duplicate_field("failure"));
                             }
                             result__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_response::Result::Failure)
+;
+                        }
+                        GeneratedField::Scan => {
+                            if result__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("scan"));
+                            }
+                            result__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_response::Result::Scan)
 ;
                         }
                     }
@@ -16026,6 +16284,115 @@ impl<'de> serde::Deserialize<'de> for WifiSaved {
             }
         }
         deserializer.deserialize_struct("hi.ninja.WifiSaved", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for WifiScan {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if !self.access_points.is_empty() {
+            len += 1;
+        }
+        if self.truncated.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("hi.ninja.WifiScan", len)?;
+        if !self.access_points.is_empty() {
+            struct_ser.serialize_field("accessPoints", &self.access_points)?;
+        }
+        if let Some(v) = self.truncated.as_ref() {
+            struct_ser.serialize_field("truncated", v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for WifiScan {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "access_points",
+            "accessPoints",
+            "truncated",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            AccessPoints,
+            Truncated,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl serde::de::Visitor<'_> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "accessPoints" | "access_points" => Ok(GeneratedField::AccessPoints),
+                            "truncated" => Ok(GeneratedField::Truncated),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = WifiScan;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct hi.ninja.WifiScan")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<WifiScan, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut access_points__ = None;
+                let mut truncated__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::AccessPoints => {
+                            if access_points__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("accessPoints"));
+                            }
+                            access_points__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Truncated => {
+                            if truncated__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("truncated"));
+                            }
+                            truncated__ = map_.next_value()?;
+                        }
+                    }
+                }
+                Ok(WifiScan {
+                    access_points: access_points__.unwrap_or_default(),
+                    truncated: truncated__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("hi.ninja.WifiScan", FIELDS, GeneratedVisitor)
     }
 }
 impl serde::Serialize for WifiState {
