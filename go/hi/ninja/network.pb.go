@@ -23,6 +23,65 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Radio availability is distinct from saved credentials and association.
+type WifiState_Radio int32
+
+const (
+	WifiState_RADIO_UNKNOWN             WifiState_Radio = 0
+	WifiState_RADIO_ENABLED             WifiState_Radio = 1
+	WifiState_RADIO_DISABLED            WifiState_Radio = 2
+	WifiState_RADIO_HARDWARE_BLOCKED    WifiState_Radio = 3
+	WifiState_RADIO_UNAVAILABLE         WifiState_Radio = 4
+	WifiState_RADIO_NETWORKING_DISABLED WifiState_Radio = 5
+)
+
+// Enum value maps for WifiState_Radio.
+var (
+	WifiState_Radio_name = map[int32]string{
+		0: "RADIO_UNKNOWN",
+		1: "RADIO_ENABLED",
+		2: "RADIO_DISABLED",
+		3: "RADIO_HARDWARE_BLOCKED",
+		4: "RADIO_UNAVAILABLE",
+		5: "RADIO_NETWORKING_DISABLED",
+	}
+	WifiState_Radio_value = map[string]int32{
+		"RADIO_UNKNOWN":             0,
+		"RADIO_ENABLED":             1,
+		"RADIO_DISABLED":            2,
+		"RADIO_HARDWARE_BLOCKED":    3,
+		"RADIO_UNAVAILABLE":         4,
+		"RADIO_NETWORKING_DISABLED": 5,
+	}
+)
+
+func (x WifiState_Radio) Enum() *WifiState_Radio {
+	p := new(WifiState_Radio)
+	*p = x
+	return p
+}
+
+func (x WifiState_Radio) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (WifiState_Radio) Descriptor() protoreflect.EnumDescriptor {
+	return file_hi_ninja_network_proto_enumTypes[0].Descriptor()
+}
+
+func (WifiState_Radio) Type() protoreflect.EnumType {
+	return &file_hi_ninja_network_proto_enumTypes[0]
+}
+
+func (x WifiState_Radio) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use WifiState_Radio.Descriptor instead.
+func (WifiState_Radio) EnumDescriptor() ([]byte, []int) {
+	return file_hi_ninja_network_proto_rawDescGZIP(), []int{1, 0}
+}
+
 type WifiState_Link int32
 
 const (
@@ -62,11 +121,11 @@ func (x WifiState_Link) String() string {
 }
 
 func (WifiState_Link) Descriptor() protoreflect.EnumDescriptor {
-	return file_hi_ninja_network_proto_enumTypes[0].Descriptor()
+	return file_hi_ninja_network_proto_enumTypes[1].Descriptor()
 }
 
 func (WifiState_Link) Type() protoreflect.EnumType {
-	return &file_hi_ninja_network_proto_enumTypes[0]
+	return &file_hi_ninja_network_proto_enumTypes[1]
 }
 
 func (x WifiState_Link) Number() protoreflect.EnumNumber {
@@ -75,7 +134,7 @@ func (x WifiState_Link) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WifiState_Link.Descriptor instead.
 func (WifiState_Link) EnumDescriptor() ([]byte, []int) {
-	return file_hi_ninja_network_proto_rawDescGZIP(), []int{1, 0}
+	return file_hi_ninja_network_proto_rawDescGZIP(), []int{1, 1}
 }
 
 type WifiAccessPoint_Security int32
@@ -123,11 +182,11 @@ func (x WifiAccessPoint_Security) String() string {
 }
 
 func (WifiAccessPoint_Security) Descriptor() protoreflect.EnumDescriptor {
-	return file_hi_ninja_network_proto_enumTypes[1].Descriptor()
+	return file_hi_ninja_network_proto_enumTypes[2].Descriptor()
 }
 
 func (WifiAccessPoint_Security) Type() protoreflect.EnumType {
-	return &file_hi_ninja_network_proto_enumTypes[1]
+	return &file_hi_ninja_network_proto_enumTypes[2]
 }
 
 func (x WifiAccessPoint_Security) Number() protoreflect.EnumNumber {
@@ -201,6 +260,7 @@ type WifiState struct {
 	HasPassword    *bool                  `protobuf:"varint,2,opt,name=has_password,json=hasPassword,proto3,oneof" json:"has_password,omitempty"`
 	ActiveSsid     *string                `protobuf:"bytes,3,opt,name=active_ssid,json=activeSsid,proto3,oneof" json:"active_ssid,omitempty"`
 	Link           *WifiState_Link        `protobuf:"varint,4,opt,name=link,proto3,enum=hi.ninja.WifiState_Link,oneof" json:"link,omitempty"`
+	Radio          *WifiState_Radio       `protobuf:"varint,5,opt,name=radio,proto3,enum=hi.ninja.WifiState_Radio,oneof" json:"radio,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -261,6 +321,13 @@ func (x *WifiState) GetLink() WifiState_Link {
 		return *x.Link
 	}
 	return WifiState_LINK_UNKNOWN
+}
+
+func (x *WifiState) GetRadio() WifiState_Radio {
+	if x != nil && x.Radio != nil {
+		return *x.Radio
+	}
+	return WifiState_RADIO_UNKNOWN
 }
 
 type WifiSaved struct {
@@ -449,6 +516,7 @@ type WifiRequest struct {
 	//	*WifiRequest_Get
 	//	*WifiRequest_Save
 	//	*WifiRequest_Scan
+	//	*WifiRequest_Enable
 	Operation     isWifiRequest_Operation `protobuf_oneof:"operation"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -525,6 +593,15 @@ func (x *WifiRequest) GetScan() *emptypb.Empty {
 	return nil
 }
 
+func (x *WifiRequest) GetEnable() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.Operation.(*WifiRequest_Enable); ok {
+			return x.Enable
+		}
+	}
+	return nil
+}
+
 type isWifiRequest_Operation interface {
 	isWifiRequest_Operation()
 }
@@ -541,11 +618,20 @@ type WifiRequest_Scan struct {
 	Scan *emptypb.Empty `protobuf:"bytes,4,opt,name=scan,proto3,oneof"`
 }
 
+type WifiRequest_Enable struct {
+	// Explicit user action only. Enables the local software radio; may auto-connect
+	// an existing profile. Does not save credentials, clear hardware blocks or
+	// enable overall networking. Returns a read-back WifiState, never an assumed success.
+	Enable *emptypb.Empty `protobuf:"bytes,5,opt,name=enable,proto3,oneof"`
+}
+
 func (*WifiRequest_Get) isWifiRequest_Operation() {}
 
 func (*WifiRequest_Save) isWifiRequest_Operation() {}
 
 func (*WifiRequest_Scan) isWifiRequest_Operation() {}
+
+func (*WifiRequest_Enable) isWifiRequest_Operation() {}
 
 type WifiResponse struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
@@ -678,13 +764,21 @@ const file_hi_ninja_network_proto_rawDesc = "" +
 	"\x04ssid\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01( H\x00R\x04ssid\x88\x01\x01\x12(\n" +
 	"\bpassword\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@H\x01R\bpassword\x88\x01\x01B\a\n" +
 	"\x05_ssidB\v\n" +
-	"\t_password\"\xfd\x02\n" +
+	"\t_password\"\xe0\x04\n" +
 	"\tWifiState\x12,\n" +
 	"\x0fconfigured_ssid\x18\x01 \x01(\tH\x00R\x0econfiguredSsid\x88\x01\x01\x12.\n" +
 	"\fhas_password\x18\x02 \x01(\bB\x06\xbaH\x03\xc8\x01\x01H\x01R\vhasPassword\x88\x01\x01\x12$\n" +
 	"\vactive_ssid\x18\x03 \x01(\tH\x02R\n" +
 	"activeSsid\x88\x01\x01\x12>\n" +
-	"\x04link\x18\x04 \x01(\x0e2\x18.hi.ninja.WifiState.LinkB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01H\x03R\x04link\x88\x01\x01\"n\n" +
+	"\x04link\x18\x04 \x01(\x0e2\x18.hi.ninja.WifiState.LinkB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01H\x03R\x04link\x88\x01\x01\x12A\n" +
+	"\x05radio\x18\x05 \x01(\x0e2\x19.hi.ninja.WifiState.RadioB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01H\x04R\x05radio\x88\x01\x01\"\x93\x01\n" +
+	"\x05Radio\x12\x11\n" +
+	"\rRADIO_UNKNOWN\x10\x00\x12\x11\n" +
+	"\rRADIO_ENABLED\x10\x01\x12\x12\n" +
+	"\x0eRADIO_DISABLED\x10\x02\x12\x1a\n" +
+	"\x16RADIO_HARDWARE_BLOCKED\x10\x03\x12\x15\n" +
+	"\x11RADIO_UNAVAILABLE\x10\x04\x12\x1d\n" +
+	"\x19RADIO_NETWORKING_DISABLED\x10\x05\"n\n" +
 	"\x04Link\x12\x10\n" +
 	"\fLINK_UNKNOWN\x10\x00\x12\x15\n" +
 	"\x11LINK_DISCONNECTED\x10\x01\x12\x13\n" +
@@ -694,7 +788,8 @@ const file_hi_ninja_network_proto_rawDesc = "" +
 	"\x10_configured_ssidB\x0f\n" +
 	"\r_has_passwordB\x0e\n" +
 	"\f_active_ssidB\a\n" +
-	"\x05_link\"\x88\x01\n" +
+	"\x05_linkB\b\n" +
+	"\x06_radio\"\x88\x01\n" +
 	"\tWifiSaved\x121\n" +
 	"\x05state\x18\x01 \x01(\v2\x13.hi.ninja.WifiStateB\x06\xbaH\x03\xc8\x01\x01R\x05state\x124\n" +
 	"\x0freboot_required\x18\x02 \x01(\bB\x06\xbaH\x03\xc8\x01\x01H\x00R\x0erebootRequired\x88\x01\x01B\x12\n" +
@@ -721,13 +816,14 @@ const file_hi_ninja_network_proto_rawDesc = "" +
 	"\raccess_points\x18\x01 \x03(\v2\x19.hi.ninja.WifiAccessPointB\b\xbaH\x05\x92\x01\x02\x10@R\faccessPoints\x12)\n" +
 	"\ttruncated\x18\x02 \x01(\bB\x06\xbaH\x03\xc8\x01\x01H\x00R\ttruncated\x88\x01\x01B\f\n" +
 	"\n" +
-	"_truncated\"\x84\x02\n" +
+	"_truncated\"\xb6\x02\n" +
 	"\vWifiRequest\x12E\n" +
 	"\n" +
 	"request_id\x18\x01 \x01(\tB!\xbaH\x1e\xc8\x01\x01r\x192\x17^[A-Za-z0-9_.-]{1,128}$H\x01R\trequestId\x88\x01\x01\x12*\n" +
 	"\x03get\x18\x02 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x03get\x121\n" +
 	"\x04save\x18\x03 \x01(\v2\x1b.hi.ninja.WifiConfigurationH\x00R\x04save\x12,\n" +
-	"\x04scan\x18\x04 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x04scanB\x12\n" +
+	"\x04scan\x18\x04 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x04scan\x120\n" +
+	"\x06enable\x18\x05 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x06enableB\x12\n" +
 	"\toperation\x12\x05\xbaH\x02\b\x01B\r\n" +
 	"\v_request_id\"\xae\x02\n" +
 	"\fWifiResponse\x12E\n" +
@@ -753,38 +849,41 @@ func file_hi_ninja_network_proto_rawDescGZIP() []byte {
 	return file_hi_ninja_network_proto_rawDescData
 }
 
-var file_hi_ninja_network_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_hi_ninja_network_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_hi_ninja_network_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_hi_ninja_network_proto_goTypes = []any{
-	(WifiState_Link)(0),           // 0: hi.ninja.WifiState.Link
-	(WifiAccessPoint_Security)(0), // 1: hi.ninja.WifiAccessPoint.Security
-	(*WifiConfiguration)(nil),     // 2: hi.ninja.WifiConfiguration
-	(*WifiState)(nil),             // 3: hi.ninja.WifiState
-	(*WifiSaved)(nil),             // 4: hi.ninja.WifiSaved
-	(*WifiAccessPoint)(nil),       // 5: hi.ninja.WifiAccessPoint
-	(*WifiScan)(nil),              // 6: hi.ninja.WifiScan
-	(*WifiRequest)(nil),           // 7: hi.ninja.WifiRequest
-	(*WifiResponse)(nil),          // 8: hi.ninja.WifiResponse
-	(*emptypb.Empty)(nil),         // 9: google.protobuf.Empty
-	(*ModuleFailure)(nil),         // 10: hi.ninja.ModuleFailure
+	(WifiState_Radio)(0),          // 0: hi.ninja.WifiState.Radio
+	(WifiState_Link)(0),           // 1: hi.ninja.WifiState.Link
+	(WifiAccessPoint_Security)(0), // 2: hi.ninja.WifiAccessPoint.Security
+	(*WifiConfiguration)(nil),     // 3: hi.ninja.WifiConfiguration
+	(*WifiState)(nil),             // 4: hi.ninja.WifiState
+	(*WifiSaved)(nil),             // 5: hi.ninja.WifiSaved
+	(*WifiAccessPoint)(nil),       // 6: hi.ninja.WifiAccessPoint
+	(*WifiScan)(nil),              // 7: hi.ninja.WifiScan
+	(*WifiRequest)(nil),           // 8: hi.ninja.WifiRequest
+	(*WifiResponse)(nil),          // 9: hi.ninja.WifiResponse
+	(*emptypb.Empty)(nil),         // 10: google.protobuf.Empty
+	(*ModuleFailure)(nil),         // 11: hi.ninja.ModuleFailure
 }
 var file_hi_ninja_network_proto_depIdxs = []int32{
-	0,  // 0: hi.ninja.WifiState.link:type_name -> hi.ninja.WifiState.Link
-	3,  // 1: hi.ninja.WifiSaved.state:type_name -> hi.ninja.WifiState
-	1,  // 2: hi.ninja.WifiAccessPoint.security:type_name -> hi.ninja.WifiAccessPoint.Security
-	5,  // 3: hi.ninja.WifiScan.access_points:type_name -> hi.ninja.WifiAccessPoint
-	9,  // 4: hi.ninja.WifiRequest.get:type_name -> google.protobuf.Empty
-	2,  // 5: hi.ninja.WifiRequest.save:type_name -> hi.ninja.WifiConfiguration
-	9,  // 6: hi.ninja.WifiRequest.scan:type_name -> google.protobuf.Empty
-	3,  // 7: hi.ninja.WifiResponse.state:type_name -> hi.ninja.WifiState
-	4,  // 8: hi.ninja.WifiResponse.saved:type_name -> hi.ninja.WifiSaved
-	10, // 9: hi.ninja.WifiResponse.failure:type_name -> hi.ninja.ModuleFailure
-	6,  // 10: hi.ninja.WifiResponse.scan:type_name -> hi.ninja.WifiScan
-	11, // [11:11] is the sub-list for method output_type
-	11, // [11:11] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	1,  // 0: hi.ninja.WifiState.link:type_name -> hi.ninja.WifiState.Link
+	0,  // 1: hi.ninja.WifiState.radio:type_name -> hi.ninja.WifiState.Radio
+	4,  // 2: hi.ninja.WifiSaved.state:type_name -> hi.ninja.WifiState
+	2,  // 3: hi.ninja.WifiAccessPoint.security:type_name -> hi.ninja.WifiAccessPoint.Security
+	6,  // 4: hi.ninja.WifiScan.access_points:type_name -> hi.ninja.WifiAccessPoint
+	10, // 5: hi.ninja.WifiRequest.get:type_name -> google.protobuf.Empty
+	3,  // 6: hi.ninja.WifiRequest.save:type_name -> hi.ninja.WifiConfiguration
+	10, // 7: hi.ninja.WifiRequest.scan:type_name -> google.protobuf.Empty
+	10, // 8: hi.ninja.WifiRequest.enable:type_name -> google.protobuf.Empty
+	4,  // 9: hi.ninja.WifiResponse.state:type_name -> hi.ninja.WifiState
+	5,  // 10: hi.ninja.WifiResponse.saved:type_name -> hi.ninja.WifiSaved
+	11, // 11: hi.ninja.WifiResponse.failure:type_name -> hi.ninja.ModuleFailure
+	7,  // 12: hi.ninja.WifiResponse.scan:type_name -> hi.ninja.WifiScan
+	13, // [13:13] is the sub-list for method output_type
+	13, // [13:13] is the sub-list for method input_type
+	13, // [13:13] is the sub-list for extension type_name
+	13, // [13:13] is the sub-list for extension extendee
+	0,  // [0:13] is the sub-list for field type_name
 }
 
 func init() { file_hi_ninja_network_proto_init() }
@@ -802,6 +901,7 @@ func file_hi_ninja_network_proto_init() {
 		(*WifiRequest_Get)(nil),
 		(*WifiRequest_Save)(nil),
 		(*WifiRequest_Scan)(nil),
+		(*WifiRequest_Enable)(nil),
 	}
 	file_hi_ninja_network_proto_msgTypes[6].OneofWrappers = []any{
 		(*WifiResponse_State)(nil),
@@ -814,7 +914,7 @@ func file_hi_ninja_network_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_hi_ninja_network_proto_rawDesc), len(file_hi_ninja_network_proto_rawDesc)),
-			NumEnums:      2,
+			NumEnums:      3,
 			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   0,

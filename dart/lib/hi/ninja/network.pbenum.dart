@@ -14,6 +14,38 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+/// Radio availability is distinct from saved credentials and association.
+class WifiState_Radio extends $pb.ProtobufEnum {
+  static const WifiState_Radio RADIO_UNKNOWN =
+      WifiState_Radio._(0, _omitEnumNames ? '' : 'RADIO_UNKNOWN');
+  static const WifiState_Radio RADIO_ENABLED =
+      WifiState_Radio._(1, _omitEnumNames ? '' : 'RADIO_ENABLED');
+  static const WifiState_Radio RADIO_DISABLED =
+      WifiState_Radio._(2, _omitEnumNames ? '' : 'RADIO_DISABLED');
+  static const WifiState_Radio RADIO_HARDWARE_BLOCKED =
+      WifiState_Radio._(3, _omitEnumNames ? '' : 'RADIO_HARDWARE_BLOCKED');
+  static const WifiState_Radio RADIO_UNAVAILABLE =
+      WifiState_Radio._(4, _omitEnumNames ? '' : 'RADIO_UNAVAILABLE');
+  static const WifiState_Radio RADIO_NETWORKING_DISABLED =
+      WifiState_Radio._(5, _omitEnumNames ? '' : 'RADIO_NETWORKING_DISABLED');
+
+  static const $core.List<WifiState_Radio> values = <WifiState_Radio>[
+    RADIO_UNKNOWN,
+    RADIO_ENABLED,
+    RADIO_DISABLED,
+    RADIO_HARDWARE_BLOCKED,
+    RADIO_UNAVAILABLE,
+    RADIO_NETWORKING_DISABLED,
+  ];
+
+  static final $core.List<WifiState_Radio?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static WifiState_Radio? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const WifiState_Radio._(super.value, super.name);
+}
+
 class WifiState_Link extends $pb.ProtobufEnum {
   static const WifiState_Link LINK_UNKNOWN =
       WifiState_Link._(0, _omitEnumNames ? '' : 'LINK_UNKNOWN');

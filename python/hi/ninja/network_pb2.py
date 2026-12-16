@@ -27,7 +27,7 @@ from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
 from hi.ninja import common_pb2 as hi_dot_ninja_dot_common__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16hi/ninja/network.proto\x12\x08hi.ninja\x1a\x1b\x62uf/validate/validate.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x15hi/ninja/common.proto\"z\n\x11WifiConfiguration\x12%\n\x04ssid\x18\x01 \x01(\tB\x0c\xbaH\tr\x04 \x01( \xc8\x01\x01H\x00R\x04ssid\x88\x01\x01\x12(\n\x08password\x18\x02 \x01(\tB\x07\xbaH\x04r\x02(@H\x01R\x08password\x88\x01\x01\x42\x07\n\x05_ssidB\x0b\n\t_password\"\xfd\x02\n\tWifiState\x12,\n\x0f\x63onfigured_ssid\x18\x01 \x01(\tH\x00R\x0e\x63onfiguredSsid\x88\x01\x01\x12.\n\x0chas_password\x18\x02 \x01(\x08\x42\x06\xbaH\x03\xc8\x01\x01H\x01R\x0bhasPassword\x88\x01\x01\x12$\n\x0b\x61\x63tive_ssid\x18\x03 \x01(\tH\x02R\nactiveSsid\x88\x01\x01\x12>\n\x04link\x18\x04 \x01(\x0e\x32\x18.hi.ninja.WifiState.LinkB\x0b\xbaH\x08\x82\x01\x02\x10\x01\xc8\x01\x01H\x03R\x04link\x88\x01\x01\"n\n\x04Link\x12\x10\n\x0cLINK_UNKNOWN\x10\x00\x12\x15\n\x11LINK_DISCONNECTED\x10\x01\x12\x13\n\x0fLINK_CONNECTING\x10\x02\x12\x12\n\x0eLINK_CONNECTED\x10\x03\x12\x14\n\x10LINK_UNAVAILABLE\x10\x04\x42\x12\n\x10_configured_ssidB\x0f\n\r_has_passwordB\x0e\n\x0c_active_ssidB\x07\n\x05_link\"\x88\x01\n\tWifiSaved\x12\x31\n\x05state\x18\x01 \x01(\x0b\x32\x13.hi.ninja.WifiStateB\x06\xbaH\x03\xc8\x01\x01R\x05state\x12\x34\n\x0freboot_required\x18\x02 \x01(\x08\x42\x06\xbaH\x03\xc8\x01\x01H\x00R\x0erebootRequired\x88\x01\x01\x42\x12\n\x10_reboot_required\"\xb8\x03\n\x0fWifiAccessPoint\x12%\n\x04ssid\x18\x01 \x01(\tB\x0c\xbaH\tr\x04 \x01( \xc8\x01\x01H\x00R\x04ssid\x88\x01\x01\x12\'\n\x06signal\x18\x02 \x01(\rB\n\xbaH\x07*\x02\x18\x64\xc8\x01\x01H\x01R\x06signal\x88\x01\x01\x12P\n\x08security\x18\x03 \x01(\x0e\x32\".hi.ninja.WifiAccessPoint.SecurityB\x0b\xbaH\x08\x82\x01\x02\x10\x01\xc8\x01\x01H\x02R\x08security\x88\x01\x01\x12#\n\x06\x61\x63tive\x18\x04 \x01(\x08\x42\x06\xbaH\x03\xc8\x01\x01H\x03R\x06\x61\x63tive\x88\x01\x01\"\xb1\x01\n\x08Security\x12\x14\n\x10SECURITY_UNKNOWN\x10\x00\x12\x11\n\rSECURITY_OPEN\x10\x01\x12\x10\n\x0cSECURITY_WEP\x10\x02\x12\x19\n\x15SECURITY_WPA_PERSONAL\x10\x03\x12\x1a\n\x16SECURITY_WPA3_PERSONAL\x10\x04\x12\x17\n\x13SECURITY_ENTERPRISE\x10\x05\x12\x1a\n\x16SECURITY_ENHANCED_OPEN\x10\x06\x42\x07\n\x05_ssidB\t\n\x07_signalB\x0b\n\t_securityB\t\n\x07_active\"\x8d\x01\n\x08WifiScan\x12H\n\raccess_points\x18\x01 \x03(\x0b\x32\x19.hi.ninja.WifiAccessPointB\x08\xbaH\x05\x92\x01\x02\x10@R\x0c\x61\x63\x63\x65ssPoints\x12)\n\ttruncated\x18\x02 \x01(\x08\x42\x06\xbaH\x03\xc8\x01\x01H\x00R\ttruncated\x88\x01\x01\x42\x0c\n\n_truncated\"\x84\x02\n\x0bWifiRequest\x12\x45\n\nrequest_id\x18\x01 \x01(\tB!\xbaH\x1er\x19\x32\x17^[A-Za-z0-9_.-]{1,128}$\xc8\x01\x01H\x01R\trequestId\x88\x01\x01\x12*\n\x03get\x18\x02 \x01(\x0b\x32\x16.google.protobuf.EmptyH\x00R\x03get\x12\x31\n\x04save\x18\x03 \x01(\x0b\x32\x1b.hi.ninja.WifiConfigurationH\x00R\x04save\x12,\n\x04scan\x18\x04 \x01(\x0b\x32\x16.google.protobuf.EmptyH\x00R\x04scanB\x12\n\toperation\x12\x05\xbaH\x02\x08\x01\x42\r\n\x0b_request_id\"\xae\x02\n\x0cWifiResponse\x12\x45\n\nrequest_id\x18\x01 \x01(\tB!\xbaH\x1er\x19\x32\x17^[A-Za-z0-9_.-]{1,128}$\xc8\x01\x01H\x01R\trequestId\x88\x01\x01\x12+\n\x05state\x18\x02 \x01(\x0b\x32\x13.hi.ninja.WifiStateH\x00R\x05state\x12+\n\x05saved\x18\x03 \x01(\x0b\x32\x13.hi.ninja.WifiSavedH\x00R\x05saved\x12\x33\n\x07\x66\x61ilure\x18\x04 \x01(\x0b\x32\x17.hi.ninja.ModuleFailureH\x00R\x07\x66\x61ilure\x12(\n\x04scan\x18\x05 \x01(\x0b\x32\x12.hi.ninja.WifiScanH\x00R\x04scanB\x0f\n\x06result\x12\x05\xbaH\x02\x08\x01\x42\r\n\x0b_request_idB,Z*github.com/HiWorld-56/hi-proto/go/hi/ninjab\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x16hi/ninja/network.proto\x12\x08hi.ninja\x1a\x1b\x62uf/validate/validate.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x15hi/ninja/common.proto\"z\n\x11WifiConfiguration\x12%\n\x04ssid\x18\x01 \x01(\tB\x0c\xbaH\tr\x04 \x01( \xc8\x01\x01H\x00R\x04ssid\x88\x01\x01\x12(\n\x08password\x18\x02 \x01(\tB\x07\xbaH\x04r\x02(@H\x01R\x08password\x88\x01\x01\x42\x07\n\x05_ssidB\x0b\n\t_password\"\xe0\x04\n\tWifiState\x12,\n\x0f\x63onfigured_ssid\x18\x01 \x01(\tH\x00R\x0e\x63onfiguredSsid\x88\x01\x01\x12.\n\x0chas_password\x18\x02 \x01(\x08\x42\x06\xbaH\x03\xc8\x01\x01H\x01R\x0bhasPassword\x88\x01\x01\x12$\n\x0b\x61\x63tive_ssid\x18\x03 \x01(\tH\x02R\nactiveSsid\x88\x01\x01\x12>\n\x04link\x18\x04 \x01(\x0e\x32\x18.hi.ninja.WifiState.LinkB\x0b\xbaH\x08\x82\x01\x02\x10\x01\xc8\x01\x01H\x03R\x04link\x88\x01\x01\x12\x41\n\x05radio\x18\x05 \x01(\x0e\x32\x19.hi.ninja.WifiState.RadioB\x0b\xbaH\x08\x82\x01\x02\x10\x01\xc8\x01\x01H\x04R\x05radio\x88\x01\x01\"\x93\x01\n\x05Radio\x12\x11\n\rRADIO_UNKNOWN\x10\x00\x12\x11\n\rRADIO_ENABLED\x10\x01\x12\x12\n\x0eRADIO_DISABLED\x10\x02\x12\x1a\n\x16RADIO_HARDWARE_BLOCKED\x10\x03\x12\x15\n\x11RADIO_UNAVAILABLE\x10\x04\x12\x1d\n\x19RADIO_NETWORKING_DISABLED\x10\x05\"n\n\x04Link\x12\x10\n\x0cLINK_UNKNOWN\x10\x00\x12\x15\n\x11LINK_DISCONNECTED\x10\x01\x12\x13\n\x0fLINK_CONNECTING\x10\x02\x12\x12\n\x0eLINK_CONNECTED\x10\x03\x12\x14\n\x10LINK_UNAVAILABLE\x10\x04\x42\x12\n\x10_configured_ssidB\x0f\n\r_has_passwordB\x0e\n\x0c_active_ssidB\x07\n\x05_linkB\x08\n\x06_radio\"\x88\x01\n\tWifiSaved\x12\x31\n\x05state\x18\x01 \x01(\x0b\x32\x13.hi.ninja.WifiStateB\x06\xbaH\x03\xc8\x01\x01R\x05state\x12\x34\n\x0freboot_required\x18\x02 \x01(\x08\x42\x06\xbaH\x03\xc8\x01\x01H\x00R\x0erebootRequired\x88\x01\x01\x42\x12\n\x10_reboot_required\"\xb8\x03\n\x0fWifiAccessPoint\x12%\n\x04ssid\x18\x01 \x01(\tB\x0c\xbaH\tr\x04 \x01( \xc8\x01\x01H\x00R\x04ssid\x88\x01\x01\x12\'\n\x06signal\x18\x02 \x01(\rB\n\xbaH\x07*\x02\x18\x64\xc8\x01\x01H\x01R\x06signal\x88\x01\x01\x12P\n\x08security\x18\x03 \x01(\x0e\x32\".hi.ninja.WifiAccessPoint.SecurityB\x0b\xbaH\x08\x82\x01\x02\x10\x01\xc8\x01\x01H\x02R\x08security\x88\x01\x01\x12#\n\x06\x61\x63tive\x18\x04 \x01(\x08\x42\x06\xbaH\x03\xc8\x01\x01H\x03R\x06\x61\x63tive\x88\x01\x01\"\xb1\x01\n\x08Security\x12\x14\n\x10SECURITY_UNKNOWN\x10\x00\x12\x11\n\rSECURITY_OPEN\x10\x01\x12\x10\n\x0cSECURITY_WEP\x10\x02\x12\x19\n\x15SECURITY_WPA_PERSONAL\x10\x03\x12\x1a\n\x16SECURITY_WPA3_PERSONAL\x10\x04\x12\x17\n\x13SECURITY_ENTERPRISE\x10\x05\x12\x1a\n\x16SECURITY_ENHANCED_OPEN\x10\x06\x42\x07\n\x05_ssidB\t\n\x07_signalB\x0b\n\t_securityB\t\n\x07_active\"\x8d\x01\n\x08WifiScan\x12H\n\raccess_points\x18\x01 \x03(\x0b\x32\x19.hi.ninja.WifiAccessPointB\x08\xbaH\x05\x92\x01\x02\x10@R\x0c\x61\x63\x63\x65ssPoints\x12)\n\ttruncated\x18\x02 \x01(\x08\x42\x06\xbaH\x03\xc8\x01\x01H\x00R\ttruncated\x88\x01\x01\x42\x0c\n\n_truncated\"\xb6\x02\n\x0bWifiRequest\x12\x45\n\nrequest_id\x18\x01 \x01(\tB!\xbaH\x1er\x19\x32\x17^[A-Za-z0-9_.-]{1,128}$\xc8\x01\x01H\x01R\trequestId\x88\x01\x01\x12*\n\x03get\x18\x02 \x01(\x0b\x32\x16.google.protobuf.EmptyH\x00R\x03get\x12\x31\n\x04save\x18\x03 \x01(\x0b\x32\x1b.hi.ninja.WifiConfigurationH\x00R\x04save\x12,\n\x04scan\x18\x04 \x01(\x0b\x32\x16.google.protobuf.EmptyH\x00R\x04scan\x12\x30\n\x06\x65nable\x18\x05 \x01(\x0b\x32\x16.google.protobuf.EmptyH\x00R\x06\x65nableB\x12\n\toperation\x12\x05\xbaH\x02\x08\x01\x42\r\n\x0b_request_id\"\xae\x02\n\x0cWifiResponse\x12\x45\n\nrequest_id\x18\x01 \x01(\tB!\xbaH\x1er\x19\x32\x17^[A-Za-z0-9_.-]{1,128}$\xc8\x01\x01H\x01R\trequestId\x88\x01\x01\x12+\n\x05state\x18\x02 \x01(\x0b\x32\x13.hi.ninja.WifiStateH\x00R\x05state\x12+\n\x05saved\x18\x03 \x01(\x0b\x32\x13.hi.ninja.WifiSavedH\x00R\x05saved\x12\x33\n\x07\x66\x61ilure\x18\x04 \x01(\x0b\x32\x17.hi.ninja.ModuleFailureH\x00R\x07\x66\x61ilure\x12(\n\x04scan\x18\x05 \x01(\x0b\x32\x12.hi.ninja.WifiScanH\x00R\x04scanB\x0f\n\x06result\x12\x05\xbaH\x02\x08\x01\x42\r\n\x0b_request_idB,Z*github.com/HiWorld-56/hi-proto/go/hi/ninjab\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -43,6 +43,8 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_WIFISTATE'].fields_by_name['has_password']._serialized_options = b'\272H\003\310\001\001'
   _globals['_WIFISTATE'].fields_by_name['link']._loaded_options = None
   _globals['_WIFISTATE'].fields_by_name['link']._serialized_options = b'\272H\010\202\001\002\020\001\310\001\001'
+  _globals['_WIFISTATE'].fields_by_name['radio']._loaded_options = None
+  _globals['_WIFISTATE'].fields_by_name['radio']._serialized_options = b'\272H\010\202\001\002\020\001\310\001\001'
   _globals['_WIFISAVED'].fields_by_name['state']._loaded_options = None
   _globals['_WIFISAVED'].fields_by_name['state']._serialized_options = b'\272H\003\310\001\001'
   _globals['_WIFISAVED'].fields_by_name['reboot_required']._loaded_options = None
@@ -70,19 +72,21 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_WIFICONFIGURATION']._serialized_start=117
   _globals['_WIFICONFIGURATION']._serialized_end=239
   _globals['_WIFISTATE']._serialized_start=242
-  _globals['_WIFISTATE']._serialized_end=623
-  _globals['_WIFISTATE_LINK']._serialized_start=451
-  _globals['_WIFISTATE_LINK']._serialized_end=561
-  _globals['_WIFISAVED']._serialized_start=626
-  _globals['_WIFISAVED']._serialized_end=762
-  _globals['_WIFIACCESSPOINT']._serialized_start=765
-  _globals['_WIFIACCESSPOINT']._serialized_end=1205
-  _globals['_WIFIACCESSPOINT_SECURITY']._serialized_start=984
-  _globals['_WIFIACCESSPOINT_SECURITY']._serialized_end=1161
-  _globals['_WIFISCAN']._serialized_start=1208
-  _globals['_WIFISCAN']._serialized_end=1349
-  _globals['_WIFIREQUEST']._serialized_start=1352
-  _globals['_WIFIREQUEST']._serialized_end=1612
-  _globals['_WIFIRESPONSE']._serialized_start=1615
-  _globals['_WIFIRESPONSE']._serialized_end=1917
+  _globals['_WIFISTATE']._serialized_end=850
+  _globals['_WIFISTATE_RADIO']._serialized_start=519
+  _globals['_WIFISTATE_RADIO']._serialized_end=666
+  _globals['_WIFISTATE_LINK']._serialized_start=668
+  _globals['_WIFISTATE_LINK']._serialized_end=778
+  _globals['_WIFISAVED']._serialized_start=853
+  _globals['_WIFISAVED']._serialized_end=989
+  _globals['_WIFIACCESSPOINT']._serialized_start=992
+  _globals['_WIFIACCESSPOINT']._serialized_end=1432
+  _globals['_WIFIACCESSPOINT_SECURITY']._serialized_start=1211
+  _globals['_WIFIACCESSPOINT_SECURITY']._serialized_end=1388
+  _globals['_WIFISCAN']._serialized_start=1435
+  _globals['_WIFISCAN']._serialized_end=1576
+  _globals['_WIFIREQUEST']._serialized_start=1579
+  _globals['_WIFIREQUEST']._serialized_end=1889
+  _globals['_WIFIRESPONSE']._serialized_start=1892
+  _globals['_WIFIRESPONSE']._serialized_end=2194
 # @@protoc_insertion_point(module_scope)

@@ -15913,6 +15913,9 @@ impl serde::Serialize for WifiRequest {
                 wifi_request::Operation::Scan(v) => {
                     struct_ser.serialize_field("scan", v)?;
                 }
+                wifi_request::Operation::Enable(v) => {
+                    struct_ser.serialize_field("enable", v)?;
+                }
             }
         }
         struct_ser.end()
@@ -15930,6 +15933,7 @@ impl<'de> serde::Deserialize<'de> for WifiRequest {
             "get",
             "save",
             "scan",
+            "enable",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -15938,6 +15942,7 @@ impl<'de> serde::Deserialize<'de> for WifiRequest {
             Get,
             Save,
             Scan,
+            Enable,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
             fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
@@ -15963,6 +15968,7 @@ impl<'de> serde::Deserialize<'de> for WifiRequest {
                             "get" => Ok(GeneratedField::Get),
                             "save" => Ok(GeneratedField::Save),
                             "scan" => Ok(GeneratedField::Scan),
+                            "enable" => Ok(GeneratedField::Enable),
                             _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
                         }
                     }
@@ -16011,6 +16017,13 @@ impl<'de> serde::Deserialize<'de> for WifiRequest {
                                 return Err(serde::de::Error::duplicate_field("scan"));
                             }
                             operation__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_request::Operation::Scan)
+;
+                        }
+                        GeneratedField::Enable => {
+                            if operation__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("enable"));
+                            }
+                            operation__ = map_.next_value::<::std::option::Option<_>>()?.map(wifi_request::Operation::Enable)
 ;
                         }
                     }
@@ -16415,6 +16428,9 @@ impl serde::Serialize for WifiState {
         if self.link.is_some() {
             len += 1;
         }
+        if self.radio.is_some() {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("hi.ninja.WifiState", len)?;
         if let Some(v) = self.configured_ssid.as_ref() {
             struct_ser.serialize_field("configuredSsid", v)?;
@@ -16429,6 +16445,11 @@ impl serde::Serialize for WifiState {
             let v = wifi_state::Link::try_from(*v)
                 .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", *v)))?;
             struct_ser.serialize_field("link", &v)?;
+        }
+        if let Some(v) = self.radio.as_ref() {
+            let v = wifi_state::Radio::try_from(*v)
+                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", *v)))?;
+            struct_ser.serialize_field("radio", &v)?;
         }
         struct_ser.end()
     }
@@ -16447,6 +16468,7 @@ impl<'de> serde::Deserialize<'de> for WifiState {
             "active_ssid",
             "activeSsid",
             "link",
+            "radio",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -16455,6 +16477,7 @@ impl<'de> serde::Deserialize<'de> for WifiState {
             HasPassword,
             ActiveSsid,
             Link,
+            Radio,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
             fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
@@ -16480,6 +16503,7 @@ impl<'de> serde::Deserialize<'de> for WifiState {
                             "hasPassword" | "has_password" => Ok(GeneratedField::HasPassword),
                             "activeSsid" | "active_ssid" => Ok(GeneratedField::ActiveSsid),
                             "link" => Ok(GeneratedField::Link),
+                            "radio" => Ok(GeneratedField::Radio),
                             _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
                         }
                     }
@@ -16503,6 +16527,7 @@ impl<'de> serde::Deserialize<'de> for WifiState {
                 let mut has_password__ = None;
                 let mut active_ssid__ = None;
                 let mut link__ = None;
+                let mut radio__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::ConfiguredSsid => {
@@ -16529,6 +16554,12 @@ impl<'de> serde::Deserialize<'de> for WifiState {
                             }
                             link__ = map_.next_value::<::std::option::Option<wifi_state::Link>>()?.map(|x| x as i32);
                         }
+                        GeneratedField::Radio => {
+                            if radio__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("radio"));
+                            }
+                            radio__ = map_.next_value::<::std::option::Option<wifi_state::Radio>>()?.map(|x| x as i32);
+                        }
                     }
                 }
                 Ok(WifiState {
@@ -16536,6 +16567,7 @@ impl<'de> serde::Deserialize<'de> for WifiState {
                     has_password: has_password__,
                     active_ssid: active_ssid__,
                     link: link__,
+                    radio: radio__,
                 })
             }
         }
@@ -16615,6 +16647,89 @@ impl<'de> serde::Deserialize<'de> for wifi_state::Link {
                     "LINK_CONNECTING" => Ok(wifi_state::Link::Connecting),
                     "LINK_CONNECTED" => Ok(wifi_state::Link::Connected),
                     "LINK_UNAVAILABLE" => Ok(wifi_state::Link::Unavailable),
+                    _ => Err(serde::de::Error::unknown_variant(value, FIELDS)),
+                }
+            }
+        }
+        deserializer.deserialize_any(GeneratedVisitor)
+    }
+}
+impl serde::Serialize for wifi_state::Radio {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        let variant = match self {
+            Self::Unknown => "RADIO_UNKNOWN",
+            Self::Enabled => "RADIO_ENABLED",
+            Self::Disabled => "RADIO_DISABLED",
+            Self::HardwareBlocked => "RADIO_HARDWARE_BLOCKED",
+            Self::Unavailable => "RADIO_UNAVAILABLE",
+            Self::NetworkingDisabled => "RADIO_NETWORKING_DISABLED",
+        };
+        serializer.serialize_str(variant)
+    }
+}
+impl<'de> serde::Deserialize<'de> for wifi_state::Radio {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "RADIO_UNKNOWN",
+            "RADIO_ENABLED",
+            "RADIO_DISABLED",
+            "RADIO_HARDWARE_BLOCKED",
+            "RADIO_UNAVAILABLE",
+            "RADIO_NETWORKING_DISABLED",
+        ];
+
+        struct GeneratedVisitor;
+
+        impl serde::de::Visitor<'_> for GeneratedVisitor {
+            type Value = wifi_state::Radio;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                write!(formatter, "expected one of: {:?}", &FIELDS)
+            }
+
+            fn visit_i64<E>(self, v: i64) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                i32::try_from(v)
+                    .ok()
+                    .and_then(|x| x.try_into().ok())
+                    .ok_or_else(|| {
+                        serde::de::Error::invalid_value(serde::de::Unexpected::Signed(v), &self)
+                    })
+            }
+
+            fn visit_u64<E>(self, v: u64) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                i32::try_from(v)
+                    .ok()
+                    .and_then(|x| x.try_into().ok())
+                    .ok_or_else(|| {
+                        serde::de::Error::invalid_value(serde::de::Unexpected::Unsigned(v), &self)
+                    })
+            }
+
+            fn visit_str<E>(self, value: &str) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                match value {
+                    "RADIO_UNKNOWN" => Ok(wifi_state::Radio::Unknown),
+                    "RADIO_ENABLED" => Ok(wifi_state::Radio::Enabled),
+                    "RADIO_DISABLED" => Ok(wifi_state::Radio::Disabled),
+                    "RADIO_HARDWARE_BLOCKED" => Ok(wifi_state::Radio::HardwareBlocked),
+                    "RADIO_UNAVAILABLE" => Ok(wifi_state::Radio::Unavailable),
+                    "RADIO_NETWORKING_DISABLED" => Ok(wifi_state::Radio::NetworkingDisabled),
                     _ => Err(serde::de::Error::unknown_variant(value, FIELDS)),
                 }
             }

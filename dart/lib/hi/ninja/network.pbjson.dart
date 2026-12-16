@@ -95,13 +95,38 @@ const WifiState$json = {
       '10': 'link',
       '17': true
     },
+    {
+      '1': 'radio',
+      '3': 5,
+      '4': 1,
+      '5': 14,
+      '6': '.hi.ninja.WifiState.Radio',
+      '8': {},
+      '9': 4,
+      '10': 'radio',
+      '17': true
+    },
   ],
-  '4': [WifiState_Link$json],
+  '4': [WifiState_Radio$json, WifiState_Link$json],
   '8': [
     {'1': '_configured_ssid'},
     {'1': '_has_password'},
     {'1': '_active_ssid'},
     {'1': '_link'},
+    {'1': '_radio'},
+  ],
+};
+
+@$core.Deprecated('Use wifiStateDescriptor instead')
+const WifiState_Radio$json = {
+  '1': 'Radio',
+  '2': [
+    {'1': 'RADIO_UNKNOWN', '2': 0},
+    {'1': 'RADIO_ENABLED', '2': 1},
+    {'1': 'RADIO_DISABLED', '2': 2},
+    {'1': 'RADIO_HARDWARE_BLOCKED', '2': 3},
+    {'1': 'RADIO_UNAVAILABLE', '2': 4},
+    {'1': 'RADIO_NETWORKING_DISABLED', '2': 5},
   ],
 };
 
@@ -122,10 +147,14 @@ final $typed_data.Uint8List wifiStateDescriptor = $convert.base64Decode(
     'CglXaWZpU3RhdGUSLAoPY29uZmlndXJlZF9zc2lkGAEgASgJSABSDmNvbmZpZ3VyZWRTc2lkiA'
     'EBEi4KDGhhc19wYXNzd29yZBgCIAEoCEIGukgDyAEBSAFSC2hhc1Bhc3N3b3JkiAEBEiQKC2Fj'
     'dGl2ZV9zc2lkGAMgASgJSAJSCmFjdGl2ZVNzaWSIAQESPgoEbGluaxgEIAEoDjIYLmhpLm5pbm'
-    'phLldpZmlTdGF0ZS5MaW5rQgu6SAjIAQGCAQIQAUgDUgRsaW5riAEBIm4KBExpbmsSEAoMTElO'
-    'S19VTktOT1dOEAASFQoRTElOS19ESVNDT05ORUNURUQQARITCg9MSU5LX0NPTk5FQ1RJTkcQAh'
-    'ISCg5MSU5LX0NPTk5FQ1RFRBADEhQKEExJTktfVU5BVkFJTEFCTEUQBEISChBfY29uZmlndXJl'
-    'ZF9zc2lkQg8KDV9oYXNfcGFzc3dvcmRCDgoMX2FjdGl2ZV9zc2lkQgcKBV9saW5r');
+    'phLldpZmlTdGF0ZS5MaW5rQgu6SAjIAQGCAQIQAUgDUgRsaW5riAEBEkEKBXJhZGlvGAUgASgO'
+    'MhkuaGkubmluamEuV2lmaVN0YXRlLlJhZGlvQgu6SAjIAQGCAQIQAUgEUgVyYWRpb4gBASKTAQ'
+    'oFUmFkaW8SEQoNUkFESU9fVU5LTk9XThAAEhEKDVJBRElPX0VOQUJMRUQQARISCg5SQURJT19E'
+    'SVNBQkxFRBACEhoKFlJBRElPX0hBUkRXQVJFX0JMT0NLRUQQAxIVChFSQURJT19VTkFWQUlMQU'
+    'JMRRAEEh0KGVJBRElPX05FVFdPUktJTkdfRElTQUJMRUQQBSJuCgRMaW5rEhAKDExJTktfVU5L'
+    'Tk9XThAAEhUKEUxJTktfRElTQ09OTkVDVEVEEAESEwoPTElOS19DT05ORUNUSU5HEAISEgoOTE'
+    'lOS19DT05ORUNURUQQAxIUChBMSU5LX1VOQVZBSUxBQkxFEARCEgoQX2NvbmZpZ3VyZWRfc3Np'
+    'ZEIPCg1faGFzX3Bhc3N3b3JkQg4KDF9hY3RpdmVfc3NpZEIHCgVfbGlua0IICgZfcmFkaW8=');
 
 @$core.Deprecated('Use wifiSavedDescriptor instead')
 const WifiSaved$json = {
@@ -318,6 +347,15 @@ const WifiRequest$json = {
       '9': 0,
       '10': 'scan'
     },
+    {
+      '1': 'enable',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Empty',
+      '9': 0,
+      '10': 'enable'
+    },
   ],
   '8': [
     {'1': 'operation', '2': {}},
@@ -331,7 +369,8 @@ final $typed_data.Uint8List wifiRequestDescriptor = $convert.base64Decode(
     'lfLi1dezEsMTI4fSRIAVIJcmVxdWVzdElkiAEBEioKA2dldBgCIAEoCzIWLmdvb2dsZS5wcm90'
     'b2J1Zi5FbXB0eUgAUgNnZXQSMQoEc2F2ZRgDIAEoCzIbLmhpLm5pbmphLldpZmlDb25maWd1cm'
     'F0aW9uSABSBHNhdmUSLAoEc2NhbhgEIAEoCzIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eUgAUgRz'
-    'Y2FuQhIKCW9wZXJhdGlvbhIFukgCCAFCDQoLX3JlcXVlc3RfaWQ=');
+    'Y2FuEjAKBmVuYWJsZRgFIAEoCzIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eUgAUgZlbmFibGVCEg'
+    'oJb3BlcmF0aW9uEgW6SAIIAUINCgtfcmVxdWVzdF9pZA==');
 
 @$core.Deprecated('Use wifiResponseDescriptor instead')
 const WifiResponse$json = {

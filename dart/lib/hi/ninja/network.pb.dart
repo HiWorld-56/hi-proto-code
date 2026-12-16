@@ -98,12 +98,14 @@ class WifiState extends $pb.GeneratedMessage {
     $core.bool? hasPassword,
     $core.String? activeSsid,
     WifiState_Link? link,
+    WifiState_Radio? radio,
   }) {
     final result = create();
     if (configuredSsid != null) result.configuredSsid = configuredSsid;
     if (hasPassword != null) result.hasPassword = hasPassword;
     if (activeSsid != null) result.activeSsid = activeSsid;
     if (link != null) result.link = link;
+    if (radio != null) result.radio = radio;
     return result;
   }
 
@@ -125,6 +127,8 @@ class WifiState extends $pb.GeneratedMessage {
     ..aOS(3, _omitFieldNames ? '' : 'activeSsid')
     ..aE<WifiState_Link>(4, _omitFieldNames ? '' : 'link',
         enumValues: WifiState_Link.values)
+    ..aE<WifiState_Radio>(5, _omitFieldNames ? '' : 'radio',
+        enumValues: WifiState_Radio.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -180,6 +184,15 @@ class WifiState extends $pb.GeneratedMessage {
   $core.bool hasLink() => $_has(3);
   @$pb.TagNumber(4)
   void clearLink() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  WifiState_Radio get radio => $_getN(4);
+  @$pb.TagNumber(5)
+  set radio(WifiState_Radio value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasRadio() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearRadio() => $_clearField(5);
 }
 
 class WifiSaved extends $pb.GeneratedMessage {
@@ -407,7 +420,7 @@ class WifiScan extends $pb.GeneratedMessage {
   void clearTruncated() => $_clearField(2);
 }
 
-enum WifiRequest_Operation { get, save, scan, notSet }
+enum WifiRequest_Operation { get, save, scan, enable, notSet }
 
 class WifiRequest extends $pb.GeneratedMessage {
   factory WifiRequest({
@@ -415,12 +428,14 @@ class WifiRequest extends $pb.GeneratedMessage {
     $0.Empty? get,
     WifiConfiguration? save,
     $0.Empty? scan,
+    $0.Empty? enable,
   }) {
     final result = create();
     if (requestId != null) result.requestId = requestId;
     if (get != null) result.get = get;
     if (save != null) result.save = save;
     if (scan != null) result.scan = scan;
+    if (enable != null) result.enable = enable;
     return result;
   }
 
@@ -438,19 +453,22 @@ class WifiRequest extends $pb.GeneratedMessage {
     2: WifiRequest_Operation.get,
     3: WifiRequest_Operation.save,
     4: WifiRequest_Operation.scan,
+    5: WifiRequest_Operation.enable,
     0: WifiRequest_Operation.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'WifiRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'hi.ninja'),
       createEmptyInstance: create)
-    ..oo(0, [2, 3, 4])
+    ..oo(0, [2, 3, 4, 5])
     ..aOS(1, _omitFieldNames ? '' : 'requestId')
     ..aOM<$0.Empty>(2, _omitFieldNames ? '' : 'get',
         subBuilder: $0.Empty.create)
     ..aOM<WifiConfiguration>(3, _omitFieldNames ? '' : 'save',
         subBuilder: WifiConfiguration.create)
     ..aOM<$0.Empty>(4, _omitFieldNames ? '' : 'scan',
+        subBuilder: $0.Empty.create)
+    ..aOM<$0.Empty>(5, _omitFieldNames ? '' : 'enable',
         subBuilder: $0.Empty.create)
     ..hasRequiredFields = false;
 
@@ -476,11 +494,13 @@ class WifiRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   @$pb.TagNumber(3)
   @$pb.TagNumber(4)
+  @$pb.TagNumber(5)
   WifiRequest_Operation whichOperation() =>
       _WifiRequest_OperationByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(2)
   @$pb.TagNumber(3)
   @$pb.TagNumber(4)
+  @$pb.TagNumber(5)
   void clearOperation() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -524,6 +544,20 @@ class WifiRequest extends $pb.GeneratedMessage {
   void clearScan() => $_clearField(4);
   @$pb.TagNumber(4)
   $0.Empty ensureScan() => $_ensure(3);
+
+  /// Explicit user action only. Enables the local software radio; may auto-connect
+  /// an existing profile. Does not save credentials, clear hardware blocks or
+  /// enable overall networking. Returns a read-back WifiState, never an assumed success.
+  @$pb.TagNumber(5)
+  $0.Empty get enable => $_getN(4);
+  @$pb.TagNumber(5)
+  set enable($0.Empty value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasEnable() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearEnable() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $0.Empty ensureEnable() => $_ensure(4);
 }
 
 enum WifiResponse_Result { state, saved, failure, scan, notSet }

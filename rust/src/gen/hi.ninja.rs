@@ -2579,9 +2579,60 @@ pub struct WifiState {
     pub active_ssid: ::core::option::Option<::prost::alloc::string::String>,
     #[prost(enumeration = "wifi_state::Link", optional, tag = "4")]
     pub link: ::core::option::Option<i32>,
+    #[prost(enumeration = "wifi_state::Radio", optional, tag = "5")]
+    pub radio: ::core::option::Option<i32>,
 }
 /// Nested message and enum types in `WifiState`.
 pub mod wifi_state {
+    /// Radio availability is distinct from saved credentials and association.
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum Radio {
+        Unknown = 0,
+        Enabled = 1,
+        Disabled = 2,
+        HardwareBlocked = 3,
+        Unavailable = 4,
+        NetworkingDisabled = 5,
+    }
+    impl Radio {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unknown => "RADIO_UNKNOWN",
+                Self::Enabled => "RADIO_ENABLED",
+                Self::Disabled => "RADIO_DISABLED",
+                Self::HardwareBlocked => "RADIO_HARDWARE_BLOCKED",
+                Self::Unavailable => "RADIO_UNAVAILABLE",
+                Self::NetworkingDisabled => "RADIO_NETWORKING_DISABLED",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "RADIO_UNKNOWN" => Some(Self::Unknown),
+                "RADIO_ENABLED" => Some(Self::Enabled),
+                "RADIO_DISABLED" => Some(Self::Disabled),
+                "RADIO_HARDWARE_BLOCKED" => Some(Self::HardwareBlocked),
+                "RADIO_UNAVAILABLE" => Some(Self::Unavailable),
+                "RADIO_NETWORKING_DISABLED" => Some(Self::NetworkingDisabled),
+                _ => None,
+            }
+        }
+    }
     #[derive(
         Clone,
         Copy,
@@ -2717,7 +2768,7 @@ pub struct WifiScan {
 pub struct WifiRequest {
     #[prost(string, optional, tag = "1")]
     pub request_id: ::core::option::Option<::prost::alloc::string::String>,
-    #[prost(oneof = "wifi_request::Operation", tags = "2, 3, 4")]
+    #[prost(oneof = "wifi_request::Operation", tags = "2, 3, 4, 5")]
     pub operation: ::core::option::Option<wifi_request::Operation>,
 }
 /// Nested message and enum types in `WifiRequest`.
@@ -2730,6 +2781,11 @@ pub mod wifi_request {
         Save(super::WifiConfiguration),
         #[prost(message, tag = "4")]
         Scan(::pbjson_types::Empty),
+        /// Explicit user action only. Enables the local software radio; may auto-connect
+        /// an existing profile. Does not save credentials, clear hardware blocks or
+        /// enable overall networking. Returns a read-back WifiState, never an assumed success.
+        #[prost(message, tag = "5")]
+        Enable(::pbjson_types::Empty),
     }
 }
 #[derive(Clone, PartialEq, ::prost::Message)]
